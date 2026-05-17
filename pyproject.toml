@@ -12,6 +12,7 @@ dependencies = [
     "jinja2>=3.1.0",
     "pydantic>=2.0.0",
     "pylatex>=1.4.2",
+    "rvid-tex-runner>=0.2.0",
 ]
 
 [project.scripts]

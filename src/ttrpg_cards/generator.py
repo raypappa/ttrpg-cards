@@ -4,11 +4,18 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
+import subprocess
 from typing import List, Optional
 
 from .data_loader import load_spells, filter_spells, _build_path
 from .models import CardSize, Components, Range, Spell
 from .templates import render_card, render_page
+
+try:
+    from rvid.tex_runner import make_pdf_as_bytestream
+except ImportError:  # pragma: no cover
+    make_pdf_as_bytestream = None  # type: ignore[assignment]
 
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
@@ -108,8 +115,71 @@ def generate_pages(
                     if page_idx <= 2 or page_idx == len(pages):
                         print(f"  ✓ {full_path}")
 
+    pdf_paths = []
+    for _spell, tex_path in generated:
+        base, _ = os.path.splitext(tex_path)
+        pdf_path = base + ".pdf"
+        pdf_paths.append(pdf_path)
+
+    total_pdf = sum(1 for _s, tp in generated if render_pdf(tp, output_dir=output_dir) is not None)
+    if total_pdf:
+        print(f"Rendered {total_pdf} card(s) to PDF in {output_dir}/")
+
     print(f"Generated {len(generated)} spell references in {total_pages} page files in {output_dir}/")
     return generated
+
+
+def render_pdf(
+    tex_path: str,
+    output_dir: str = "cards",
+) -> Optional[str]:
+    """Render a single .tex file to PDF via rvid.tex-runner (fallback: xelatex).
+
+    Args:
+        tex_path: Path to the .tex file.
+        output_dir: Output directory for PDF files.
+
+    Returns:
+        Path to the generated PDF, or None if rendering failed.
+    """
+    # Derive PDF path from tex path (replace .tex with .pdf in-place)
+    pdf_output = tex_path.replace(".tex", ".pdf")
+
+    pdf_dir = os.path.dirname(pdf_output)
+    if pdf_dir:
+        os.makedirs(pdf_dir, exist_ok=True)
+
+    if make_pdf_as_bytestream is not None:
+        try:
+            with open(tex_path, "r", encoding="utf-8") as fh:
+                tex_content = fh.read()
+
+            pdf_bytes = make_pdf_as_bytestream(tex_content, [], silent=True)
+
+            with open(pdf_output, "wb") as fh:
+                fh.write(pdf_bytes)
+
+            return pdf_output
+        except RuntimeError:
+            # rvid raises RuntimeError on non-zero xelatex exit even when PDF
+            # is partially generated.  Fall back to direct compilation.
+            pass
+
+    # Fallback: compile via subprocess + xelatex
+    tex_dir = os.path.dirname(tex_path)
+    base_name = os.path.basename(tex_path).replace(".tex", "")
+    tex_file = os.path.join(tex_dir, os.path.basename(tex_path))
+
+    result = subprocess.run(
+        ["xelatex", "-interaction=nonstopmode", "-output-directory", tex_dir or ".", tex_file],
+        capture_output=True, text=True, timeout=60,
+    )
+    pdf_file = os.path.join(tex_dir, base_name + ".pdf")
+    if os.path.exists(pdf_file):
+        if os.path.abspath(pdf_file) != os.path.abspath(pdf_output):
+            shutil.copy2(pdf_file, pdf_output)
+        return pdf_file
+    return None
 
 
 def _compile_time_pattern() -> re.Pattern:
@@ -245,6 +315,8 @@ def _spell_to_model(raw: dict) -> Spell:
         if isinstance(m_val, dict):
             # {"text": "a diamond worth...", "cost": 5000}
             components_model["m"] = m_val.get("text", "material")
+        elif isinstance(m_val, str):
+            components_model["m"] = m_val if m_val != "false" else False
         else:
             components_model["m"] = bool(m_val)
 
@@ -331,7 +403,9 @@ def generate_spells(
         ct = _get_casting_time_key(s)
         groups.setdefault(lvl, {}).setdefault(src, {}).setdefault(ct, []).append(s)
 
+    cp_page = _CARDS_PER_PAGE[size]
     generated: List[tuple[Spell, str]] = []
+    total_pages = 0
 
     for lvl in sorted(groups.keys()):
         for src in sorted(groups[lvl].keys()):
@@ -343,38 +417,42 @@ def generate_spells(
                 dirname = _build_path(src, lvl)
                 out_path = os.path.join(output_dir, dirname)
 
-                if dry_run:
-                    for i, sp in enumerate(spells_in_group, 1):
-                        model = _spell_to_model(sp)
-                        tex_name = f"spell_{i:04d}_{re.sub(r'[^A-Za-z0-9]', '_', model.name)}.tex"
-                        full_path = os.path.join(out_path, tex_name)
-                        generated.append((model, full_path))
-                        if i <= 3 or i == len(spells_in_group):
-                            print(f"  [dry run] {full_path}")
-                    continue
+                # Convert to models
+                models: List[Spell] = [_spell_to_model(sp) for sp in spells_in_group]
 
-                os.makedirs(out_path, exist_ok=True)
+                # Split into chunks for page layout
+                pages = _chunk(models, cp_page)
+                total_pages += len(pages)
 
-                for i, sp in enumerate(spells_in_group, 1):
-                    model = _spell_to_model(sp)
-                    tex_name = f"spell_{i:04d}_{re.sub(r'[^A-Za-z0-9]', '_', model.name)}.tex"
-                    full_path = os.path.join(out_path, tex_name)
+                for page_idx, page_spells in enumerate(pages, 1):
+                    page_name = f"page_{page_idx:02d}.tex"
+                    full_path = os.path.join(out_path, page_name)
+                    grouping = f"{src}/{lvl}/{ct}/"
 
-                    latex = render_card(
-                        spell=model,
+                    if dry_run:
+                        print(f"  [dry run] {full_path}")
+                        generated.extend((sp, full_path) for sp in page_spells)
+                        continue
+
+                    os.makedirs(out_path, exist_ok=True)
+
+                    latex = render_page(
+                        spells=page_spells,
                         size=size,
-                        casting_time=ct,
-                        index=i,
-                        total=len(spells_in_group),
-                        grouping=f"{src}/{lvl}/{ct}/",
+                        grouping=grouping,
                     )
 
                     with open(full_path, "w", encoding="utf-8") as fh:
                         fh.write(latex)
 
-                    generated.append((model, full_path))
-                    if i <= 3 or i == len(spells_in_group):
+                    generated.extend((sp, full_path) for sp in page_spells)
+                    if page_idx <= 2 or page_idx == len(pages):
                         print(f"  ✓ {full_path}")
 
-    print(f"Generated {len(generated)} card files in {output_dir}/")
+    total_pdf = sum(1 for _s, tp in generated if render_pdf(tp, output_dir=output_dir) is not None)
+    if total_pdf:
+        print(f"Rendered {total_pdf} card(s) to PDF in {output_dir}/")
+
+    print(f"Generated {len(generated)} spell references in {total_pages} page files in {output_dir}/")
     return generated
+

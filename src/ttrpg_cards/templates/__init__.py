@@ -143,14 +143,29 @@ def render_card(
     source_display = source_map.get(spell.source, spell.source)
     latex_entries = _clean_entries(spell.entries)
 
+    m_text = ""
+    comp_data = spell.components
+    if isinstance(comp_data.m, str) and comp_data.m not in ("", "false"):
+        m_text = comp_data.m
+
+    # Build bottom-bar text: "1st level Abjuration" or "Cantrip"
+    if spell.level == 0:
+        level_bar = spell.school_display()
+    else:
+        suffix = "st" if spell.level == 1 else "nd" if spell.level == 2 else "rd" if spell.level == 3 else "th"
+        level_bar = f"{spell.level}{suffix} level {spell.school_display()}"
+
     return _jinja_env.get_template(template_name).render(
         spell=spell,
+        font_path=os.path.expanduser("/usr/share/fonts/opentype/opendyslexic"),
         name=_escape_latex(spell.name),
         level_label=spell.level_display(),
+        level_display=level_bar,
         school_display=_escape_latex(spell.school_display()),
         casting_time=_escape_latex(spell.display_time()),
         range_display=_escape_latex(spell.display_range()),
         components=_escape_latex(spell.components.display()),
+        material_components=_escape_latex(m_text) if m_text else "",
         duration_display=_escape_latex(
             spell.duration[0].display() if spell.duration else "Special"
         ),
@@ -170,8 +185,11 @@ def render_page(
 ) -> str:
     """Render a page of multiple spell cards (for printing).
 
+    Always pads to full page capacity (8 for MTG, 4 for 3×5).
+    Missing card slots render as blank cards.
+
     Args:
-        spells: List of spell models to place on one page.
+        spells: List of spell models to place on one page (may be fewer than page capacity).
         size: Card size (MTG or 3×5).
         grouping: Directory grouping string.
 
@@ -180,34 +198,54 @@ def render_page(
     """
     template_name = get_page_template_path(size)
 
-    # Pre-escape all spell data for template rendering
-    escaped_spells = []
-    for sp in spells:
-        source_map = {
-            "PHB": "Players Handbook",
-            "ToA": "Tome of Adventures",
-            "RMR": "Ravenloft",
-            "PotA": "Planets of Thunder",
-            "TftYP-DiT": "TftYP - DiT",
-        }
-        source_display = source_map.get(sp.source, sp.source)
-        latex_entries = _clean_entries(sp.entries)
-        escaped_spells.append({
-            "name": _escape_latex(sp.name),
-            "level_label": sp.level_display(),
-            "school_display": _escape_latex(sp.school_display()),
-            "casting_time": _escape_latex(sp.display_time()),
-            "range_display": _escape_latex(sp.display_range()),
-            "components": _escape_latex(sp.components.display()),
-            "duration_display": _escape_latex(
-                sp.duration[0].display() if sp.duration else "Special"
-            ),
-            "entries": latex_entries,
-            "source_display": _escape_latex(source_display),
-            "page": sp.page,
-        })
+    # Determine page capacity
+    capacity = 8 if size == CardSize.MTG else 4
 
-    return _jinja_env.get_template(template_name).render(
-        spells=escaped_spells,
-        grouping=grouping,
-    )
+    # Pad spell list to full page capacity
+    source_map = {
+        "PHB": "Players Handbook",
+        "ToA": "Tome of Adventures",
+        "RMR": "Ravenloft",
+        "PotA": "Planets of Thunder",
+        "TftYP-DiT": "TftYP - DiT",
+    }
+
+    def _pad_slot(idx: int):
+        if idx < len(spells):
+            sp = spells[idx]
+            sd = source_map.get(sp.source, sp.source)
+            return {
+                "name": _escape_latex(sp.name),
+                "level": sp.level_display(),
+                "time": _escape_latex(sp.display_time()),
+                "range": _escape_latex(sp.display_range()),
+                "components": _escape_latex(sp.components.display()),
+                "duration": _escape_latex(sp.duration[0].display() if sp.duration else "Special"),
+                "school": _escape_latex(sp.school_display()),
+                "entries": _clean_entries(sp.entries),
+                "source": _escape_latex(sd),
+                "page": str(sp.page),
+            }
+        else:
+            return {
+                "name": "", "level": "", "time": "", "range": "", "components": "",
+                "duration": "", "school": "", "entries": "", "source": "", "page": "",
+            }
+
+    # Build 8 or 4 slots
+    context = {}
+    for i in range(capacity):
+        slot = _pad_slot(i)
+        n = i + 1
+        context[f"name{n}"] = slot["name"]
+        context[f"level{n}"] = slot["level"]
+        context[f"time{n}"] = slot["time"]
+        context[f"range{n}"] = slot["range"]
+        context[f"components{n}"] = slot["components"]
+        context[f"duration{n}"] = slot["duration"]
+        context[f"school{n}"] = slot["school"]
+        context[f"entries{n}"] = slot["entries"]
+        context[f"source{n}"] = slot["source"]
+        context[f"page{n}"] = slot["page"]
+
+    return _jinja_env.get_template(template_name).render(**context)

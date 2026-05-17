@@ -1,105 +1,88 @@
-%% Spell card: 3×5 inch (76.2mm × 127mm)
-\documentclass[border=0mm]{standalone}
-\usepackage[utf8]{inputenc}
+%% Spell card: 3×5 inch (76.2mm x 127mm)
+\documentclass{article}
+\usepackage[margin=0mm,paperwidth=76.2mm,paperheight=127mm]{geometry}
 \usepackage{fontspec}
-\setmainfont{OpenDyslexic}[
-  Path = /usr/share/fonts/truetype/opendyslexic/,
+\setmainfont[
+  Path = <<font_path>>/,
   Extension = .otf,
-  UprightFont = *-Regular,
-  BoldFont = *-Bold,
-  ItalicFont = *-Italic,
-  BoldItalicFont = *-BoldItalic
-]
+  UprightFont = OpenDyslexic-Regular,
+  BoldFont = OpenDyslexic-Bold,
+  ItalicFont = OpenDyslexic-Italic,
+  BoldItalicFont = OpenDyslexic-BoldItalic]{OpenDyslexic-Regular}
 \usepackage{xcolor}
-\usepackage{geometry}
-\usepackage{tcolorbox}
-\usepackage{enumitem}
-\usepackage{microtype}
-\usepackage{ragged2e}
-\usepackage{setspace}
-\usepackage{ifthen}
 \usepackage{calc}
-\usepackage{tabularx}
+\usepackage{ifthen}
 
-\geometry{paperwidth=76.2mm,paperheight=127mm,margin=0mm}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\topmargin}{-1in}
+\setlength{\footskip}{0pt}
 
-\definecolor{cardbg}{HTML}{F5F0E1}
-\definecolor{cardborder}{HTML}{3A3520}
-\definecolor{cardheader}{HTML}{2C2820}
-\definecolor{cardtext}{HTML}{2C2820}
-\definecolor{cardaccent}{HTML}{8B1A1A}
-\definecolor{cardmeta}{HTML}{5C5540}
+\definecolor{cardbg}{HTML}{F2EBD9}
+\definecolor{cardborder}{HTML}{3BAFB1}
+\definecolor{metatext}{HTML}{3BAFB1}
+\definecolor{cardtext}{HTML}{000000}
 
-\newtcbtheorem[number within={}]{spellcard}{Spell Card}{
-  colback=cardbg,
-  colframe=cardborder,
-  coltitle=cardheader,
-  coltext=cardtext,
-  fontupper=\small,
-  fonttitle=\bfseries\small,
-  boxsep=2.5mm,
-  left=2.5mm,right=2.5mm,top=2.5mm,bottom=2.5mm,
-  arc=4mm,
-  outer arc=2mm,
-  lefthand width=0pt,
-  righthand width=0pt,
-}{}
+\newlength{\cardw}
+\setlength{\cardw}{\dimexpr\paperwidth-2\fboxrule\relax}
 
-\newlength{\cardwidth}
-\setlength{\cardwidth}{71.2mm}
-
-\newcommand{\cardtitle}[1]{
-  \raggedright\textbf{\huge #1}\par\nopagebreak
-}
-
-\newcommand{\cardlevel}[1]{
-  \textbf{\large #1}
-}
-
-\newcommand{\cardstatline}[3]{
-  \begin{tabular}[t]{@{}l@{\quad}l@{\quad}l@{}}
-    \textbf{Time:} & #1 & \\
-    \textbf{Range:} & #2 & \\
-    \textbf{Components:} & #3 & \\
-  \end{tabular}
-}
-
-\newcommand{\cardduration}[1]{
-  \textbf{Duration:} #1
-}
-
-\newcommand{\cardschool}[1]{
-  \textbf{School:} #1
-}
+\newlength{\cardinnerheight}
+\setlength{\cardinnerheight}{\dimexpr\paperheight-2\fboxrule\relax}
 
 \newcommand{\cardbody}[1]{
-  \vspace{1.5mm}
+  \vspace{0.5mm}
   \small
-  \setstretch{1.15}
+  \linespread{1.15}
   #1
 }
 
-\newcommand{\cardsources}[1]{
-  \vfill
-  \tiny\textcolor{cardmeta}{#1}
+\newcommand{\materialbox}[1]{
+  \fboxsep=1.5mm
+  \fbox{\parbox{\dimexpr\cardw-2\fboxsep-2\fboxrule\relax}{#1}}
+}
+
+\newcommand{\bottombar}[1]{
+  \vspace{0.5mm}
+  \color{cardtext}
+  \vbox{
+    \hrule height 0.75mm
+    \vspace{0.3mm}
+    \noindent\small #1
+    \hrule height 0.75mm
+    \vspace{0.5mm}
+  }
 }
 
 \begin{document}
-\begin{spellcard}{<<name>>}{}{}
-  \cardtitle{<<name>>}
+\pagestyle{empty}
+\fcolorbox{cardborder}{cardbg}{
+  \parbox{\cardw}{\cardinnerheight}{%
+    \centering\textbf{\huge <<name>>}\par\nopagebreak
+    \vspace{0.5mm}
 
-  \hfill\cardlevel{<<level_label>>}
+    \begin{tabular}{|l|l|}
+      \hline
+      {\color{metatext}\textbf{Casting Time:}} & <<casting_time>> \\
+      \hline
+      {\color{metatext}\textbf{Range:}} & <<range_display>> \\
+      \hline
+      {\color{metatext}\textbf{Components:}} & <<components>> \\
+      \hline
+      {\color{metatext}\textbf{Duration:}} & <<duration_display>> \\
+      \hline
+    \end{tabular}
 
-  \cardstatline{<<casting_time>>}{<<range_display>>}{<<components>>}
+    \vspace{0.5mm}
 
-  \vspace{1.5mm}
-  \cardduration{<<duration_display>>}
+    \ifthenelse{\equal{<<material_components>>}{}}{}{
+      \materialbox{<<material_components>>}
+      \vspace{0.5mm}
+    }
 
-  \vspace{1.5mm}
-  \cardschool{<<school_display>>}
+    \cardbody{<<entries>>}
 
-  \cardbody{<<entries>>}
-
-  \cardsources{Source: <<source_display>> | Page <<page>>}
-\end{spellcard}
+    \bottombar{<<level_display>>}
+  }%
+}
 \end{document}
