@@ -1,0 +1,84 @@
+%% Page layout: 8 MTG cards on letter paper (landscape)
+%% 4 columns × 2 rows
+%% Letter landscape: 279.4mm (w) × 215.9mm (h)
+%% Each card: 63.5mm × 88.9mm
+%% 4 × 63.5 = 254mm width fits in 279.4mm
+%% 2 × 88.9 = 177.8mm height fits in 215.9mm
+
+\documentclass[border=0mm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{OpenDyslexic}[
+  Path = /usr/share/fonts/truetype/opendyslexic/,
+  Extension = .otf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{microtype}
+\usepackage{calc}
+
+% Letter landscape
+\geometry{paperwidth=279.4mm,paperheight=215.9mm,margin=0mm}
+
+% Colors
+\definecolor{cardbg}{HTML}{F5F0E1}
+\definecolor{cardborder}{HTML}{3A3520}
+\definecolor{cardheader}{HTML}{2C2820}
+\definecolor{cardtext}{HTML}{2C2820}
+\definecolor{cardaccent}{HTML}{8B1A1A}
+\definecolor{cardmeta}{HTML}{5C5540}
+
+% Layout: 4 cols × 2 rows, 4mm gap between cards
+\newlength{\cardw}\setlength{\cardw}{63.5mm}
+\newlength{\cardh}\setlength{\cardh}{88.9mm}
+\newlength{\hg}\setlength{\hg}{4mm}
+\newlength{\vg}\setlength{\vg}{4mm}
+
+\newtcbtheorem[number within={}]{spellcard}{Spell Card}{
+  colback=cardbg,
+  colframe=cardborder,
+  coltitle=cardheader,
+  coltext=cardtext,
+  fontupper=\tiny,
+  fonttitle=\bfseries\tiny,
+  boxsep=1mm,
+  left=1mm,right=1mm,top=1mm,bottom=1mm,
+  arc=3mm,outer arc=1.5mm,
+  lefthand width=0pt,righthand width=0pt,
+}{}
+
+\newcommand{\ct}[1]{\raggedright\textbf{\normalsize #1}\par\nopagebreak}
+\newcommand{\cl}[1]{\textbf{\large #1}}
+\newcommand{\cs}[3]{\begin{tabular}[t]{@{}l@{\quad}l@{\quad}l@{}}\textbf{Time:} & #1 & \\\textbf{Range:} & #2 & \\\textbf{Components:} & #3 & \\\end{tabular}}
+\newcommand{\cd}[1]{\textbf{Duration:} #1}
+\newcommand{\csch}[1]{\textbf{School:} #1}
+\newcommand{\cb}[1]{\vspace{0.5mm}\tiny\setstretch{1.1}#1}
+\newcommand{\cso}[1]{\vfill\tiny\textcolor{cardmeta}{#1}}
+
+\begin{document}
+%% Row 1 (4 cards)
+\begin{spellcard}{}{}\ct{<<name1>>}\hfill\cl{<<level1>>}\cs{<<time1>>}{<<range1>>}{<<components1>>}\vspace{0.5mm}\cd{<<duration1>>}\vspace{0.5mm}\csch{<<school1>>}\cb{<<entries1>>}\cso{Source: <<source1>> | Page <<page1>>}\end{spellcard}
+\hspace{\hg}
+\begin{spellcard}{}{}\ct{<<name2>>}\hfill\cl{<<level2>>}\cs{<<time2>>}{<<range2>>}{<<components2>>}\vspace{0.5mm}\cd{<<duration2>>}\vspace{0.5mm}\csch{<<school2>>}\cb{<<entries2>>}\cso{Source: <<source2>> | Page <<page2>>}\end{spellcard}
+\hspace{\hg}
+\begin{spellcard}{}{}\ct{<<name3>>}\hfill\cl{<<level3>>}\cs{<<time3>>}{<<range3>>}{<<components3>>}\vspace{0.5mm}\cd{<<duration3>>}\vspace{0.5mm}\csch{<<school3>>}\cb{<<entries3>>}\cso{Source: <<source3>> | Page <<page3>>}\end{spellcard}
+\hspace{\hg}
+\begin{spellcard}{}{}\ct{<<name4>>}\hfill\cl{<<level4>>}\cs{<<time4>>}{<<range4>>}{<<components4>>}\vspace{0.5mm}\cd{<<duration4>>}\vspace{0.5mm}\csch{<<school4>>}\cb{<<entries4>>}\cso{Source: <<source4>> | Page <<page4>>}\end{spellcard}
+
+\vspace{\vg}
+
+%% Row 2 (4 cards)
+\begin{spellcard}{}{}\ct{<<name5>>}\hfill\cl{<<level5>>}\cs{<<time5>>}{<<range5>>}{<<components5>>}\vspace{0.5mm}\cd{<<duration5>>}\vspace{0.5mm}\csch{<<school5>>}\cb{<<entries5>>}\cso{Source: <<source5>> | Page <<page5>>}\end{spellcard}
+\hspace{\hg}
+\begin{spellcard}{}{}\ct{<<name6>>}\hfill\cl{<<level6>>}\cs{<<time6>>}{<<range6>>}{<<components6>>}\vspace{0.5mm}\cd{<<duration6>>}\vspace{0.5mm}\csch{<<school6>>}\cb{<<entries6>>}\cso{Source: <<source6>> | Page <<page6>>}\end{spellcard}
+\hspace{\hg}
+\begin{spellcard}{}{}\ct{<<name7>>}\hfill\cl{<<level7>>}\cs{<<time7>>}{<<range7>>}{<<components7>>}\vspace{0.5mm}\cd{<<duration7>>}\vspace{0.5mm}\csch{<<school7>>}\cb{<<entries7>>}\cso{Source: <<source7>> | Page <<page7>>}\end{spellcard}
+\hspace{\hg}
+\begin{spellcard}{}{}\ct{<<name8>>}\hfill\cl{<<level8>>}\cs{<<time8>>}{<<range8>>}{<<components8>>}\vspace{0.5mm}\cd{<<duration8>>}\vspace{0.5mm}\csch{<<school8>>}\cb{<<entries8>>}\cso{Source: <<source8>> | Page <<page8>>}\end{spellcard}
+
+\end{document}

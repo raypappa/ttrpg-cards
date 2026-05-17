@@ -1,0 +1,31 @@
+[project]
+name = "ttrpg-cards"
+version = "0.1.0"
+description = "A CLI tool for generating TTRPG cards rendered as LaTeX — spells, magic items, monsters, class features, racial features, and feats. Cards are sized for Magic: The Gathering (63×88 mm) or 3×5 vertical layouts, optimized for letter-size paper printing."
+readme = "README.md"
+authors = [
+    { name = "Craig Davis" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "click>=8.4.0",
+    "jinja2>=3.1.0",
+    "pydantic>=2.0.0",
+    "pylatex>=1.4.2",
+]
+
+[project.scripts]
+ttrpg-cards = "ttrpg_cards:main"
+
+[build-system]
+requires = ["uv_build>=0.11.11,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "coverage>=7.14.0",
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.13",
+    "ty>=0.0.37",
+]

@@ -1,0 +1,166 @@
+"""Pydantic models for 5etools spell data and card configuration."""
+
+from __future__ import annotations
+
+from enum import Enum
+from typing import Any, List, Optional, Union
+
+from pydantic import BaseModel
+
+
+# ── 5etools data models ──────────────────────────────────────────────────────
+
+
+class ScalingLevelDice(BaseModel):
+    label: str
+    scaling: dict[str, str]
+
+
+class Components(BaseModel):
+    v: bool = False
+    s: bool = False
+    m: bool | str = False
+
+    def display(self) -> str:
+        parts = []
+        if self.v:
+            parts.append("V")
+        if self.s:
+            parts.append("S")
+        if self.m:
+            parts.append("M")
+        return " ".join(parts) if parts else ""
+
+
+class RangeDistance(BaseModel):
+    type: str  # feet, miles, self, sight, touch, unlimited
+    amount: Optional[Union[int, str]] = None
+
+
+class Range(BaseModel):
+    type: str  # point, cone, cube, line, radius, sphere, hemisphere, special
+    distance: Optional[RangeDistance] = None
+    self: Optional[Any] = None
+
+
+class TimeUnit(BaseModel):
+    number: int
+    unit: str  # action, bonus, reaction, minute, turn, special, etc.
+
+
+class Duration(BaseModel):
+    type: str  # instant, timed, permanent, special
+    value: Optional[int] = None
+    unit: Optional[str] = None
+
+    def display(self) -> str:
+        if self.type == "instant":
+            return "Instantaneous"
+        if self.type == "permanent":
+            return "Until dispelled"
+        if self.type == "special":
+            return "Special"
+        if self.value and self.unit:
+            plural = "s" if self.value > 1 else ""
+            return f"{self.value} {self.unit}{plural}"
+        return "Special"
+
+
+class Spell(BaseModel):
+    name: str
+    source: str = ""
+    page: int = 0
+    srd: bool = False
+    basicRules: bool = False
+    level: int
+    school: str
+    time: List[TimeUnit]
+    range: Range
+    components: Components
+    duration: List[Duration]
+    entries: List[str]
+    scalingLevelDice: Optional[ScalingLevelDice] = None
+    damageInflict: Optional[List[str]] = None
+    savingThrow: Optional[List[str]] = None
+    miscTags: Optional[List[str]] = None
+    areaTags: Optional[List[str]] = None
+    otherSources: Optional[List[Any]] = None
+    entriesHigherLevel: Optional[List[str]] = None
+    meta: Optional[dict[str, Any]] = None
+    conditionInflict: Optional[List[str]] = None
+    affectsCreatureType: Optional[List[str]] = None
+    damageResist: Optional[List[str]] = None
+    hasFluffImages: bool = False
+    spellAttack: Optional[List[str]] = None
+    abilityCheck: Optional[List[str]] = None
+
+    def ritual(self) -> bool:
+        return bool(self.meta.get("ritual") if self.meta else False)
+
+    def display_time(self) -> str:
+        if not self.time:
+            return ""
+        parts = []
+        for t in self.time:
+            if t.number == 1:
+                parts.append(t.unit.title())
+            else:
+                parts.append(f"{t.number} {t.unit}")
+        return " | ".join(parts)
+
+    def display_range(self) -> str:
+        if self.range.type == "special":
+            return "Special"
+        if self.range.type == "self":
+            return "Self"
+        dist = self.range.distance
+        if not dist:
+            return self.range.type.title()
+        amount = dist.amount
+        if isinstance(amount, int):
+            return f"{amount} {dist.type}"
+        return str(amount)
+
+    def is_cantrip(self) -> bool:
+        return self.level == 0
+
+    def level_display(self) -> str:
+        if self.is_cantrip():
+            return "Cantrip"
+        return str(self.level)
+
+    def school_display(self) -> str:
+        schools = {
+            "A": "Abjuration",
+            "C": "Conjuration",
+            "D": "Divination",
+            "E": "Enchantment",
+            "Ev": "Evocation",
+            "I": "Illusion",
+            "N": "Necromancy",
+            "T": "Transmutation",
+            "V": "Variation",
+        }
+        return schools.get(self.school, self.school)
+
+
+
+
+
+# ── Card config models ───────────────────────────────────────────────────────
+
+
+class CardSize(str, Enum):
+    MTG = "mtg"
+    THREE_BY_FIVE = "3x5"
+
+
+# ── Output models ────────────────────────────────────────────────────────────
+
+
+class CardPath(BaseModel):
+    spell: Spell
+    size: CardSize
+    tex_path: str
+    pdf_path: str
+    grouping: str  # e.g. "spells/action/0/"

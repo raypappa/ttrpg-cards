@@ -1,0 +1,78 @@
+%% Page layout: 4 3×5 cards on letter paper (portrait)
+%% 2 columns × 2 rows
+%% Letter portrait: 215.9mm (w) × 279.4mm (h)
+%% Each card: 76.2mm × 127mm
+%% 2 × 76.2 = 152.4mm width fits in 215.9mm
+%% 2 × 127 = 254mm height fits in 279.4mm
+
+\documentclass[border=0mm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{OpenDyslexic}[
+  Path = /usr/share/fonts/truetype/opendyslexic/,
+  Extension = .otf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{microtype}
+\usepackage{calc}
+
+% Letter portrait
+\geometry{paperwidth=215.9mm,paperheight=279.4mm,margin=0mm}
+
+% Colors
+\definecolor{cardbg}{HTML}{F5F0E1}
+\definecolor{cardborder}{HTML}{3A3520}
+\definecolor{cardheader}{HTML}{2C2820}
+\definecolor{cardtext}{HTML}{2C2820}
+\definecolor{cardaccent}{HTML}{8B1A1A}
+\definecolor{cardmeta}{HTML}{5C5540}
+
+% Layout: 2 cols × 2 rows, 8mm gap
+\newlength{\cardw}\setlength{\cardw}{76.2mm}
+\newlength{\cardh}\setlength{\cardh}{127mm}
+\newlength{\hg}\setlength{\hg}{8mm}
+\newlength{\vg}\setlength{\vg}{8mm}
+
+\newtcbtheorem[number within={}]{spellcard}{Spell Card}{
+  colback=cardbg,
+  colframe=cardborder,
+  coltitle=cardheader,
+  coltext=cardtext,
+  fontupper=\footnotesize,
+  fonttitle=\bfseries\footnotesize,
+  boxsep=2mm,
+  left=2mm,right=2mm,top=2mm,bottom=2mm,
+  arc=4mm,outer arc=2mm,
+  lefthand width=0pt,righthand width=0pt,
+}{}
+
+\newcommand{\ct}[1]{\raggedright\textbf{\Large #1}\par\nopagebreak}
+\newcommand{\cl}[1]{\textbf{\large #1}}
+\newcommand{\cs}[3]{\begin{tabular}[t]{@{}l@{\quad}l@{\quad}l@{}}\textbf{Time:} & #1 & \\\textbf{Range:} & #2 & \\\textbf{Components:} & #3 & \\\end{tabular}}
+\newcommand{\cd}[1]{\textbf{Duration:} #1}
+\newcommand{\csch}[1]{\textbf{School:} #1}
+\newcommand{\cb}[1]{\vspace{1mm}\footnotesize\setstretch{1.15}#1}
+\newcommand{\cso}[1]{\vfill\tiny\textcolor{cardmeta}{#1}}
+
+\begin{document}
+\begin{center}
+%% Row 1 (2 cards)
+\begin{spellcard}{}{}\ct{<<name1>>}\hfill\cl{<<level1>>}\cs{<<time1>>}{<<range1>>}{<<components1>>}\vspace{1mm}\cd{<<duration1>>}\vspace{1mm}\csch{<<school1>>}\cb{<<entries1>>}\cso{Source: <<source1>> | Page <<page1>>}\end{spellcard}
+\hspace{\hg}
+\begin{spellcard}{}{}\ct{<<name2>>}\hfill\cl{<<level2>>}\cs{<<time2>>}{<<range2>>}{<<components2>>}\vspace{1mm}\cd{<<duration2>>}\vspace{1mm}\csch{<<school2>>}\cb{<<entries2>>}\cso{Source: <<source2>> | Page <<page2>>}\end{spellcard}
+
+\vspace{\vg}
+
+%% Row 2 (2 cards)
+\begin{spellcard}{}{}\ct{<<name3>>}\hfill\cl{<<level3>>}\cs{<<time3>>}{<<range3>>}{<<components3>>}\vspace{1mm}\cd{<<duration3>>}\vspace{1mm}\csch{<<school3>>}\cb{<<entries3>>}\cso{Source: <<source3>> | Page <<page3>>}\end{spellcard}
+\hspace{\hg}
+\begin{spellcard}{}{}\ct{<<name4>>}\hfill\cl{<<level4>>}\cs{<<time4>>}{<<range4>>}{<<components4>>}\vspace{1mm}\cd{<<duration4>>}\vspace{1mm}\csch{<<school4>>}\cb{<<entries4>>}\cso{Source: <<source4>> | Page <<page4>>}\end{spellcard}
+
+\end{center}
+\end{document}

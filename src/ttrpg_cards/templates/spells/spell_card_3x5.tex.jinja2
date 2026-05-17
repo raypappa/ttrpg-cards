@@ -1,0 +1,105 @@
+%% Spell card: 3×5 inch (76.2mm × 127mm)
+\documentclass[border=0mm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{OpenDyslexic}[
+  Path = /usr/share/fonts/truetype/opendyslexic/,
+  Extension = .otf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{ifthen}
+\usepackage{calc}
+\usepackage{tabularx}
+
+\geometry{paperwidth=76.2mm,paperheight=127mm,margin=0mm}
+
+\definecolor{cardbg}{HTML}{F5F0E1}
+\definecolor{cardborder}{HTML}{3A3520}
+\definecolor{cardheader}{HTML}{2C2820}
+\definecolor{cardtext}{HTML}{2C2820}
+\definecolor{cardaccent}{HTML}{8B1A1A}
+\definecolor{cardmeta}{HTML}{5C5540}
+
+\newtcbtheorem[number within={}]{spellcard}{Spell Card}{
+  colback=cardbg,
+  colframe=cardborder,
+  coltitle=cardheader,
+  coltext=cardtext,
+  fontupper=\small,
+  fonttitle=\bfseries\small,
+  boxsep=2.5mm,
+  left=2.5mm,right=2.5mm,top=2.5mm,bottom=2.5mm,
+  arc=4mm,
+  outer arc=2mm,
+  lefthand width=0pt,
+  righthand width=0pt,
+}{}
+
+\newlength{\cardwidth}
+\setlength{\cardwidth}{71.2mm}
+
+\newcommand{\cardtitle}[1]{
+  \raggedright\textbf{\huge #1}\par\nopagebreak
+}
+
+\newcommand{\cardlevel}[1]{
+  \textbf{\large #1}
+}
+
+\newcommand{\cardstatline}[3]{
+  \begin{tabular}[t]{@{}l@{\quad}l@{\quad}l@{}}
+    \textbf{Time:} & #1 & \\
+    \textbf{Range:} & #2 & \\
+    \textbf{Components:} & #3 & \\
+  \end{tabular}
+}
+
+\newcommand{\cardduration}[1]{
+  \textbf{Duration:} #1
+}
+
+\newcommand{\cardschool}[1]{
+  \textbf{School:} #1
+}
+
+\newcommand{\cardbody}[1]{
+  \vspace{1.5mm}
+  \small
+  \setstretch{1.15}
+  #1
+}
+
+\newcommand{\cardsources}[1]{
+  \vfill
+  \tiny\textcolor{cardmeta}{#1}
+}
+
+\begin{document}
+\begin{spellcard}{<<name>>}{}{}
+  \cardtitle{<<name>>}
+
+  \hfill\cardlevel{<<level_label>>}
+
+  \cardstatline{<<casting_time>>}{<<range_display>>}{<<components>>}
+
+  \vspace{1.5mm}
+  \cardduration{<<duration_display>>}
+
+  \vspace{1.5mm}
+  \cardschool{<<school_display>>}
+
+  \cardbody{<<entries>>}
+
+  \cardsources{Source: <<source_display>> | Page <<page>>}
+\end{spellcard}
+\end{document}
