@@ -10,7 +10,7 @@ from typing import List, Optional
 
 from .data_loader import load_spells, filter_spells
 from .models import CardSize, Components, Range, ScalingLevelDice, Spell
-from .templates import render_card, render_document, _clean_entries
+from .templates import render_card, render_document, _clean_entries, _slots_for_spell
 
 
 # Cards per page for layout generation
@@ -346,7 +346,14 @@ def generate_spells(
         return models
 
     os.makedirs(output_dir, exist_ok=True)
-    latex = render_document(models, size)
+
+    # Build card slots from spell models (handles overflow splitting)
+    max_chars = _MAX_ENTRIES_CHARS[size]
+    all_slots: list = []
+    for m in models:
+        all_slots.extend(_slots_for_spell(m, max_chars, size))
+
+    latex = render_document(all_slots, size)
     total_pages = latex.count("\\clearpage") + 1
     print(f"Found {len(models)} spells → {total_pages} page(s)")
     with open(tex_path, "w", encoding="utf-8") as fh:

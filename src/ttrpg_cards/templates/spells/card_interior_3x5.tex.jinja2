@@ -1,0 +1,31 @@
+\providecommand{\statlabel}[1]{{\color{metatext}\textbf{\small #1}}\par}
+\providecommand{\statvalue}[1]{{\color{cardtext}\small #1}}
+\begin{minipage}[t][\cardinnerh][t]{\linewidth}%
+\begin{center}\large\textbf{\color{cardtext}<< name >>}\end{center}
+\vspace{-2mm}
+\renewcommand{\arraystretch}{1.2}
+\arrayrulecolor{cardborder}%
+\setlength{\arrayrulewidth}{1pt}%
+\setlength{\tabcolsep}{0pt}%
+\hspace*{-\tcbinnerleft}%
+\begin{tabularx}{\dimexpr\linewidth+2\tcbinnerleft\relax}{>{\hspace{2pt}\centering\arraybackslash}X%
+                |>{\hspace{2pt}\centering\arraybackslash}X<{\hspace{2pt}}}
+\hline
+\statlabel{Casting Time}\statvalue{<< time >>} &
+\statlabel{Range}\statvalue{<< range >>} \\
+\hline
+\statlabel{Components}\statvalue{<< components >>} &
+\statlabel{Duration}\statvalue{<< duration >>} \\
+\hline
+\end{tabularx}
+\vspace{0.5mm}
+\ifthenelse{\equal{<< material >>}{}}{}{%
+  {\color{cardtext}\small\textit{<< material >>}}\par\vspace{-1mm}%
+  \hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}\par\vspace{0.2mm}%
+}%
+{\color{cardtext}\small << entries >>}
+\vfill
+\hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
+\vspace{0.3mm}
+{\color{cardtext}\small\textbf{<< footer >>}\hfill<< level >>}
+\end{minipage}%

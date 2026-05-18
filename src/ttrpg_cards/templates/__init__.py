@@ -112,6 +112,12 @@ UNIFIED_TEMPLATE: dict[CardSize, str] = {
 _PAGE_TEMPLATE_MTG = "pages/cards_8_mtg.tex.jinja2"
 _PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5.tex.jinja2"
 
+# Card interior templates (render inside the generic tcolorbox frame)
+_INTERIOR_TEMPLATES: dict[CardSize, str] = {
+    CardSize.MTG: "spells/card_interior_mtg.tex.jinja2",
+    CardSize.THREE_BY_FIVE: "spells/card_interior_3x5.tex.jinja2",
+}
+
 
 def get_template_path(casting_time: str, size: CardSize) -> str:
     """Return the Jinja2 template filename for the given size.
@@ -231,8 +237,8 @@ class _SlotProxy:
             raise AttributeError(item)
 
 
-def _spell_to_slot(sp: Spell) -> _SlotProxy:
-    """Convert a Spell model to a template slot dict."""
+def _spell_to_slot(sp: Spell, size: CardSize = CardSize.MTG) -> _SlotProxy:
+    """Convert a Spell model to a template slot dict with pre-rendered card interior."""
 
     def _level_bar(s: Spell) -> str:
         if s.level == 0:
@@ -252,35 +258,38 @@ def _spell_to_slot(sp: Spell) -> _SlotProxy:
     if isinstance(sp.components.m, str) and sp.components.m not in ("", "false"):
         m_text = sp.components.m
 
-    return _SlotProxy(
-        {
-            "name": _escape_latex(sp.name),
-            "time": _escape_latex(sp.display_time()),
-            "range": _escape_latex(sp.display_range()),
-            "components": _escape_latex(sp.components.display()),
-            "duration": _escape_latex(
-                sp.duration[0].display() if sp.duration else "Special"
-            ),
-            "material": _escape_latex(m_text) if m_text else "",
-            "entries": _clean_entries(sp.entries),
-            "footer": _escape_latex(sp.school_display()),
-            "level": "Cantrip" if sp.level == 0 else _escape_latex(f"Level {sp.level}"),
-        }
-    )
+    slot_dict = {
+        "name": _escape_latex(sp.name),
+        "time": _escape_latex(sp.display_time()),
+        "range": _escape_latex(sp.display_range()),
+        "components": _escape_latex(sp.components.display()),
+        "duration": _escape_latex(
+            sp.duration[0].display() if sp.duration else "Special"
+        ),
+        "material": _escape_latex(m_text) if m_text else "",
+        "entries": _clean_entries(sp.entries),
+        "footer": _escape_latex(sp.school_display()),
+        "level": "Cantrip" if sp.level == 0 else _escape_latex(f"Level {sp.level}"),
+    }
+
+    # Pre-render card interior for multi-page layout
+    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[size])
+    slot_dict["_content"] = interior_tpl.render(slot_dict)
+
+    return _SlotProxy(slot_dict)
 
 
 def render_document(
-    all_spells: List[Spell],
+    all_slots: List[_SlotProxy],
     size: CardSize,
 ) -> str:
-    """Render a complete multi-page LaTeX document for all spells.
+    """Render a complete multi-page LaTeX document from pre-built card slots.
 
-    Spells are chunked into pages (8 per page for MTG, 4 for 3×5).
+    Slots are chunked into pages (8 per page for MTG, 4 for 3×5).
     The last page is padded with blank slots as needed.
-    Long spells are automatically split across multiple card slots.
 
     Args:
-        all_spells: All spell models to include, in desired order.
+        all_slots: List of slot proxies (one per card slot on a page).
         size: Card size (MTG or 3×5).
 
     Returns:
@@ -288,12 +297,6 @@ def render_document(
     """
     template_name = get_page_template_path(size)
     capacity = 8 if size == CardSize.MTG else 4
-    max_chars = 1050 if size == CardSize.MTG else 1600
-
-    # Expand long spells into multiple slots
-    all_slots: list[_SlotProxy] = []
-    for sp in all_spells:
-        all_slots.extend(_slots_for_spell(sp, max_chars))
 
     # Build list of pages; each page is a list of _SlotProxy (length <= capacity)
     pages: list = []
@@ -360,13 +363,15 @@ def _split_slot_raw(raw: dict, entries: str, max_chars: int) -> list[dict]:
     return [first] + rest
 
 
-def _slots_for_spell(sp: Spell, max_entries_chars: int) -> list[_SlotProxy]:
+def _slots_for_spell(
+    sp: Spell, max_entries_chars: int, size: CardSize = CardSize.MTG
+) -> list[_SlotProxy]:
     """Convert a Spell model to one or more template slots.
 
     Long spells are split into multiple slots so entries fit on a single card.
     Each split slot gets a card number appended to the name, e.g. \"[1/3]\".
     """
-    base = _spell_to_slot(sp)
+    base = _spell_to_slot(sp, size)
     entries = base._d["entries"]
 
     if len(entries) <= max_entries_chars:
@@ -374,8 +379,13 @@ def _slots_for_spell(sp: Spell, max_entries_chars: int) -> list[_SlotProxy]:
 
     raws = _split_slot_raw(base._d, entries, max_entries_chars)
     total = len(raws)
+
+    # Re-render _content for each split slot (name and entries changed)
+    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[size])
     for i, raw in enumerate(raws, start=1):
         raw["name"] = raw["name"] + f" [{i}/{total}]"
+        raw["_content"] = interior_tpl.render(raw)
+
     return [_SlotProxy(r) for r in raws]
 
 
@@ -385,5 +395,6 @@ def render_page(
     size: CardSize,
     grouping: str = "",
 ) -> str:
-    """Render a single-page LaTeX document (compatibility shim over render_document)."""
-    return render_document(spells, size)
+    """Render a single-page LaTeX document (compatibility shim)."""
+    slots = [_spell_to_slot(sp) for sp in spells]
+    return render_document(slots, size)
