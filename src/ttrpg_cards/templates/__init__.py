@@ -277,6 +277,7 @@ def render_document(
 
     Spells are chunked into pages (8 per page for MTG, 4 for 3×5).
     The last page is padded with blank slots as needed.
+    Long spells are automatically split across multiple card slots.
 
     Args:
         all_spells: All spell models to include, in desired order.
@@ -287,14 +288,95 @@ def render_document(
     """
     template_name = get_page_template_path(size)
     capacity = 8 if size == CardSize.MTG else 4
+    max_chars = 1050 if size == CardSize.MTG else 1600
+
+    # Expand long spells into multiple slots
+    all_slots: list[_SlotProxy] = []
+    for sp in all_spells:
+        all_slots.extend(_slots_for_spell(sp, max_chars))
 
     # Build list of pages; each page is a list of _SlotProxy (length <= capacity)
     pages: list = []
-    for i in range(0, len(all_spells), capacity):
-        chunk = all_spells[i : i + capacity]
-        pages.append([_spell_to_slot(sp) for sp in chunk])
+    for i in range(0, len(all_slots), capacity):
+        chunk = all_slots[i : i + capacity]
+        pages.append(chunk)
 
     return _jinja_env.get_template(template_name).render(pages=pages)
+
+
+def _find_split_point(text: str, max_chars: int) -> int:
+    """Find a clean split point near max_chars.
+
+    Prefers paragraph boundaries (double-space from _clean_entries),
+    then sentence boundaries, then word boundaries.
+    Returns the index to split at.
+    """
+    if len(text) <= max_chars:
+        return len(text)
+
+    threshold = int(max_chars * 0.7)
+
+    # Paragraph boundary (double space separator from _clean_entries)
+    para = text.rfind("  ", 0, max_chars)
+    if para > threshold:
+        return para
+
+    # Sentence boundary
+    sent = text.rfind(". ", 0, max_chars)
+    if sent > threshold:
+        return sent + 1
+
+    # Word boundary
+    word = text.rfind(" ", 0, max_chars)
+    if word > threshold:
+        return word
+
+    # Hard split
+    return max_chars
+
+
+def _split_slot_raw(raw: dict, entries: str, max_chars: int) -> list[dict]:
+    """Recursively split a raw slot dict by entries length.
+
+    Returns a list of dicts, each with entries truncated to fit max_chars.
+    The first entry gets a \"[...]\" suffix, continuations get a \"[...] \" prefix.
+    """
+    if len(entries) <= max_chars:
+        slot = dict(raw)
+        slot["entries"] = entries
+        return [slot]
+
+    split = _find_split_point(entries, max_chars)
+    first_half = entries[:split]
+    second_half = entries[split:].lstrip()
+
+    first = dict(raw)
+    first["entries"] = first_half + " [...]"
+
+    rest = _split_slot_raw(raw, second_half, max_chars)
+    for r in rest:
+        r["entries"] = "[...]  " + r["entries"]
+
+    return [first] + rest
+
+
+def _slots_for_spell(sp: Spell, max_entries_chars: int) -> list[_SlotProxy]:
+    """Convert a Spell model to one or more template slots.
+
+    Long spells are split into multiple slots so entries fit on a single card.
+    Each split slot gets a card number appended to the name, e.g. \"[1/3]\".
+    """
+    base = _spell_to_slot(sp)
+    entries = base._d["entries"]
+
+    if len(entries) <= max_entries_chars:
+        return [base]
+
+    raws = _split_slot_raw(base._d, entries, max_entries_chars)
+    total = len(raws)
+    for i, raw in enumerate(raws, start=1):
+        raw["name"] = raw["name"] + f" [{i}/{total}]"
+    return [_SlotProxy(r) for r in raws]
 
 
 # Keep render_page as a compatibility shim (renders a single page as a full doc)

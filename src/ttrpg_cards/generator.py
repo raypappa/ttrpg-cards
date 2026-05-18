@@ -314,22 +314,23 @@ def generate_spells(
     # Sort by level, then name
     filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
     models: List[Spell] = [_spell_to_model(s) for s in filtered]
-    cp_page = _CARDS_PER_PAGE[size]
-    total_pages = (len(models) + cp_page - 1) // cp_page
 
     stem = _output_stem(output_dir, source, spell_class, size)
     tex_path = stem + ".tex"
     pdf_path = stem + ".pdf"
 
-    print(f"Found {len(models)} spells → {total_pages} page(s)")
-
     if dry_run:
+        cp_page = _CARDS_PER_PAGE[size]
+        total_pages = (len(models) + cp_page - 1) // cp_page
+        print(f"Found {len(models)} spells → {total_pages} page(s)")
         print(f"  [dry run] would write {tex_path}")
         print(f"  [dry run] would compile {pdf_path}")
         return models
 
     os.makedirs(output_dir, exist_ok=True)
     latex = render_document(models, size)
+    total_pages = latex.count("\\clearpage") + 1
+    print(f"Found {len(models)} spells → {total_pages} page(s)")
     with open(tex_path, "w", encoding="utf-8") as fh:
         fh.write(latex)
     print(f"  ✓ {tex_path}")
