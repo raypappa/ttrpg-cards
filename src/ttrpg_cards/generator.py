@@ -148,9 +148,10 @@ def _spell_to_model(raw: dict) -> Spell:
         range_model["type"] = range_data.get("type", "point")
         dist = range_data.get("distance", {})
         if isinstance(dist, dict):
+            dist_amount = dist.get("amount", None)
             range_model["distance"] = {
                 "type": dist.get("type", "feet"),
-                "amount": dist.get("amount", 0),
+                "amount": dist_amount,
             }
         elif isinstance(dist, (int, float)):
             range_model["distance"] = {"type": "feet", "amount": dist}

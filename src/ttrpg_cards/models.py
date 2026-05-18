@@ -117,6 +117,8 @@ class Spell(BaseModel):
         if not dist:
             return self.range.type.title()
         amount = dist.amount
+        if not amount:
+            return dist.type.title()
         if isinstance(amount, int):
             return f"{amount} {dist.type}"
         return str(amount)
@@ -142,9 +144,6 @@ class Spell(BaseModel):
             "V": "Variation",
         }
         return schools.get(self.school, self.school)
-
-
-
 
 
 # ── Card config models ───────────────────────────────────────────────────────
