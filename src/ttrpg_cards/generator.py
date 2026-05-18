@@ -16,8 +16,14 @@ from .templates import render_document, _clean_entries, _slots_for_spell
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
 
-# Overflow threshold for MTG cards (matching templates/__init__.py)
-_MAX_ENTRIES_CHARS = {CardSize.MTG: 1050, CardSize.THREE_BY_FIVE: 1600}
+# Overflow thresholds keyed by (CardSize, has_material_component)
+# With-material entries consume vertical space for italic text + rule, so threshold is lower.
+_MAX_ENTRIES_CHARS: dict[tuple[CardSize, bool], int] = {
+    (CardSize.MTG, False): 600,
+    (CardSize.MTG, True): 500,
+    (CardSize.THREE_BY_FIVE, False): 1600,
+    (CardSize.THREE_BY_FIVE, True): 1400,
+}
 
 
 def _chunk(lst: list, size: int) -> list[list]:
@@ -324,12 +330,17 @@ def generate_spells(
     filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
     models: List[Spell] = [_spell_to_model(s) for s in filtered]
 
+    def _has_material(sp: Spell) -> bool:
+        m = sp.components.m
+        return isinstance(m, str) and m not in ("", "false")
+
     # Skip spells that would overflow when skip_overflow is set
     if skip_overflow and size == CardSize.MTG:
-        max_chars = _MAX_ENTRIES_CHARS[size]
         kept: list[Spell] = []
         skipped: list[str] = []
         for m in models:
+            hm = _has_material(m)
+            max_chars = _MAX_ENTRIES_CHARS[(size, hm)]
             entries_len = len(_clean_entries(m.entries))
             if entries_len > max_chars:
                 skipped.append(f"  {m.name} ({entries_len} chars)")
@@ -356,9 +367,10 @@ def generate_spells(
     os.makedirs(output_dir, exist_ok=True)
 
     # Build card slots from spell models (handles overflow splitting)
-    max_chars = _MAX_ENTRIES_CHARS[size]
     all_slots: list = []
     for m in models:
+        hm = _has_material(m)
+        max_chars = _MAX_ENTRIES_CHARS[(size, hm)]
         all_slots.extend(_slots_for_spell(m, max_chars, size))
 
     latex = render_document(all_slots, size)

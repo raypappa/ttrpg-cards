@@ -113,9 +113,15 @@ _PAGE_TEMPLATE_MTG = "pages/cards_8_mtg.tex.jinja2"
 _PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5.tex.jinja2"
 
 # Card interior templates (render inside the generic tcolorbox frame)
-_INTERIOR_TEMPLATES: dict[CardSize, str] = {
-    CardSize.MTG: "spells/card_interior.tex.jinja2",
-    CardSize.THREE_BY_FIVE: "spells/card_interior.tex.jinja2",
+# Keyed by (CardSize, has_material_component)
+_INTERIOR_TEMPLATES: dict[tuple[CardSize, bool], str] = {
+    (CardSize.MTG, False): "spells/card_interior_spell.tex.jinja2",
+    (CardSize.MTG, True): "spells/card_interior_spell_has_component.tex.jinja2",
+    (CardSize.THREE_BY_FIVE, False): "spells/card_interior_spell.tex.jinja2",
+    (
+        CardSize.THREE_BY_FIVE,
+        True,
+    ): "spells/card_interior_spell_has_component.tex.jinja2",
 }
 
 
@@ -273,7 +279,8 @@ def _spell_to_slot(sp: Spell, size: CardSize = CardSize.MTG) -> _SlotProxy:
     }
 
     # Pre-render card interior for multi-page layout
-    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[size])
+    has_material = bool(m_text)
+    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, has_material)])
     slot_dict["_content"] = interior_tpl.render(slot_dict)
 
     return _SlotProxy(slot_dict)
@@ -381,7 +388,8 @@ def _slots_for_spell(
     total = len(raws)
 
     # Re-render _content for each split slot (name and entries changed)
-    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[size])
+    has_material = bool(base._d.get("material", ""))
+    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, has_material)])
     for i, raw in enumerate(raws, start=1):
         raw["name"] = raw["name"] + f" [{i}/{total}]"
         raw["_content"] = interior_tpl.render(raw)
