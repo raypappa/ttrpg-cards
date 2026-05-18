@@ -9,7 +9,7 @@ import subprocess
 from typing import List, Optional
 
 from .data_loader import load_spells, filter_spells
-from .models import CardSize, Components, Range, ScalingLevelDice, Spell
+from .models import CardSize, CardType, Components, Range, ScalingLevelDice, Spell
 from .templates import render_document, _clean_entries, _slots_for_spell
 
 
@@ -18,11 +18,11 @@ _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
 
 # Overflow thresholds keyed by (CardSize, has_material_component)
 # With-material entries consume vertical space for italic text + rule, so threshold is lower.
-_MAX_ENTRIES_CHARS: dict[tuple[CardSize, bool], int] = {
-    (CardSize.MTG, False): 600,
-    (CardSize.MTG, True): 500,
-    (CardSize.THREE_BY_FIVE, False): 1600,
-    (CardSize.THREE_BY_FIVE, True): 1400,
+_MAX_ENTRIES_CHARS: dict[tuple[CardSize, CardType], int] = {
+    (CardSize.MTG, CardType.SPELL): 600,
+    (CardSize.MTG, CardType.SPELL_WITH_MATERIAL): 500,
+    (CardSize.THREE_BY_FIVE, CardType.SPELL): 1600,
+    (CardSize.THREE_BY_FIVE, CardType.SPELL_WITH_MATERIAL): 1400,
 }
 
 
@@ -330,17 +330,19 @@ def generate_spells(
     filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
     models: List[Spell] = [_spell_to_model(s) for s in filtered]
 
-    def _has_material(sp: Spell) -> bool:
+    def _card_type(sp: Spell) -> CardType:
         m = sp.components.m
-        return isinstance(m, str) and m not in ("", "false")
+        if isinstance(m, str) and m not in ("", "false"):
+            return CardType.SPELL_WITH_MATERIAL
+        return CardType.SPELL
 
     # Skip spells that would overflow when skip_overflow is set
     if skip_overflow and size == CardSize.MTG:
         kept: list[Spell] = []
         skipped: list[str] = []
         for m in models:
-            hm = _has_material(m)
-            max_chars = _MAX_ENTRIES_CHARS[(size, hm)]
+            ct = _card_type(m)
+            max_chars = _MAX_ENTRIES_CHARS[(size, ct)]
             entries_len = len(_clean_entries(m.entries))
             if entries_len > max_chars:
                 skipped.append(f"  {m.name} ({entries_len} chars)")
@@ -369,8 +371,8 @@ def generate_spells(
     # Build card slots from spell models (handles overflow splitting)
     all_slots: list = []
     for m in models:
-        hm = _has_material(m)
-        max_chars = _MAX_ENTRIES_CHARS[(size, hm)]
+        ct = _card_type(m)
+        max_chars = _MAX_ENTRIES_CHARS[(size, ct)]
         all_slots.extend(_slots_for_spell(m, max_chars, size))
 
     latex = render_document(all_slots, size)

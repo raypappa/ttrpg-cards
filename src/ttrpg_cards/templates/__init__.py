@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, List, Optional
 
 from jinja2 import Environment, FileSystemLoader
 
-from ..models import CardSize, Spell
+from ..models import CardSize, CardType, Spell
 
 if TYPE_CHECKING:
     pass
@@ -113,14 +113,17 @@ _PAGE_TEMPLATE_MTG = "pages/cards_8_mtg.tex.jinja2"
 _PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5.tex.jinja2"
 
 # Card interior templates (render inside the generic tcolorbox frame)
-# Keyed by (CardSize, has_material_component)
-_INTERIOR_TEMPLATES: dict[tuple[CardSize, bool], str] = {
-    (CardSize.MTG, False): "spells/card_interior_spell.tex.jinja2",
-    (CardSize.MTG, True): "spells/card_interior_spell_has_component.tex.jinja2",
-    (CardSize.THREE_BY_FIVE, False): "spells/card_interior_spell.tex.jinja2",
+# Keyed by (CardSize, card_type) — card_type distinguishes layout variants.
+_INTERIOR_TEMPLATES: dict[tuple[CardSize, CardType], str] = {
+    (CardSize.MTG, CardType.SPELL): "spells/card_interior_spell.tex.jinja2",
+    (
+        CardSize.MTG,
+        CardType.SPELL_WITH_MATERIAL,
+    ): "spells/card_interior_spell_has_component.tex.jinja2",
+    (CardSize.THREE_BY_FIVE, CardType.SPELL): "spells/card_interior_spell.tex.jinja2",
     (
         CardSize.THREE_BY_FIVE,
-        True,
+        CardType.SPELL_WITH_MATERIAL,
     ): "spells/card_interior_spell_has_component.tex.jinja2",
 }
 
@@ -279,8 +282,8 @@ def _spell_to_slot(sp: Spell, size: CardSize = CardSize.MTG) -> _SlotProxy:
     }
 
     # Pre-render card interior for multi-page layout
-    has_material = bool(m_text)
-    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, has_material)])
+    card_type = CardType.SPELL_WITH_MATERIAL if m_text else CardType.SPELL
+    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, card_type)])
     slot_dict["_content"] = interior_tpl.render(slot_dict)
 
     return _SlotProxy(slot_dict)
@@ -388,8 +391,10 @@ def _slots_for_spell(
     total = len(raws)
 
     # Re-render _content for each split slot (name and entries changed)
-    has_material = bool(base._d.get("material", ""))
-    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, has_material)])
+    card_type = (
+        CardType.SPELL_WITH_MATERIAL if base._d.get("material", "") else CardType.SPELL
+    )
+    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, card_type)])
     for i, raw in enumerate(raws, start=1):
         raw["name"] = raw["name"] + f" [{i}/{total}]"
         raw["_content"] = interior_tpl.render(raw)

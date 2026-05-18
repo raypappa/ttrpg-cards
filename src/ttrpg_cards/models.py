@@ -154,6 +154,11 @@ class CardSize(str, Enum):
     THREE_BY_FIVE = "3x5"
 
 
+class CardType(str, Enum):
+    SPELL = "spell"
+    SPELL_WITH_MATERIAL = "spell_with_material"
+
+
 # ── Output models ────────────────────────────────────────────────────────────
 
 
