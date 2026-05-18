@@ -23,6 +23,7 @@
 \tcbuselibrary{skins}
 \usepackage{calc}
 \usepackage{array}
+\usepackage{tabularx}
 \usepackage{ifthen}
 \usepackage{tikz}
 
@@ -59,8 +60,8 @@
     \vspace{1mm}
     \renewcommand{\arraystretch}{1.0}
     \noindent
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{0.46\linewidth}%
-                    |>{\raggedright\arraybackslash}p{0.46\linewidth}|}
+    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X%
+                    |>{\raggedright\arraybackslash}X|}
     \hline
     \statlabel{Casting Time}\statvalue{#2} &
     \statlabel{Range}\statvalue{#3} \\
@@ -68,7 +69,7 @@
     \statlabel{Components}\statvalue{#4} &
     \statlabel{Duration}\statvalue{#5} \\
     \hline
-    \end{tabular}
+    \end{tabularx}
     \vspace{1mm}
     \ifthenelse{\equal{#6}{}}{}{%
       {\color{cardtext}\small\textit{#6}}\par\vspace{1mm}%
