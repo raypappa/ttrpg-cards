@@ -48,8 +48,8 @@
 \newcommand{\statlabel}[1]{{\color{metatext}\textbf{\tiny #1}}\par}
 \newcommand{\statvalue}[1]{{\color{cardtext}\tiny #1}}
 
-%% \spellcard{name}{time}{range}{comp}{dur}{material}{entries}{footer}
-\newcommand{\spellcard}[8]{%
+%% \spellcard{name}{time}{range}{comp}{dur}{material}{entries}{school}{level}
+\newcommand{\spellcard}[9]{%
   \begin{tcolorbox}[
     width=\cardw, height=\cardh,
     colback=cardbg, colframe=cardborder,
@@ -83,7 +83,7 @@
     \vfill
     {\color{metatext}\rule{\linewidth}{0.4pt}}
     \vspace{0.3mm}
-    {\color{cardtext}\tiny\textbf{#8}}
+    {\color{cardtext}\tiny\textbf{#8}\hfill#9}
     \end{minipage}%
   \end{tcolorbox}%
 }
@@ -111,14 +111,14 @@
 
 <% for page in pages %>
 \begin{tikzpicture}[remember picture, overlay]
-  \cardslot{0}{0}{<% if page|length > 0 %>\spellcard{<< page[0].name >>}{<< page[0].time >>}{<< page[0].range >>}{<< page[0].components >>}{<< page[0].duration >>}{<< page[0].material >>}{<< page[0].entries >>}{<< page[0].footer >>}<% else %>\blankcard<% endif %>}
-  \cardslot{1}{0}{<% if page|length > 1 %>\spellcard{<< page[1].name >>}{<< page[1].time >>}{<< page[1].range >>}{<< page[1].components >>}{<< page[1].duration >>}{<< page[1].material >>}{<< page[1].entries >>}{<< page[1].footer >>}<% else %>\blankcard<% endif %>}
-  \cardslot{2}{0}{<% if page|length > 2 %>\spellcard{<< page[2].name >>}{<< page[2].time >>}{<< page[2].range >>}{<< page[2].components >>}{<< page[2].duration >>}{<< page[2].material >>}{<< page[2].entries >>}{<< page[2].footer >>}<% else %>\blankcard<% endif %>}
-  \cardslot{3}{0}{<% if page|length > 3 %>\spellcard{<< page[3].name >>}{<< page[3].time >>}{<< page[3].range >>}{<< page[3].components >>}{<< page[3].duration >>}{<< page[3].material >>}{<< page[3].entries >>}{<< page[3].footer >>}<% else %>\blankcard<% endif %>}
-  \cardslot{0}{1}{<% if page|length > 4 %>\spellcard{<< page[4].name >>}{<< page[4].time >>}{<< page[4].range >>}{<< page[4].components >>}{<< page[4].duration >>}{<< page[4].material >>}{<< page[4].entries >>}{<< page[4].footer >>}<% else %>\blankcard<% endif %>}
-  \cardslot{1}{1}{<% if page|length > 5 %>\spellcard{<< page[5].name >>}{<< page[5].time >>}{<< page[5].range >>}{<< page[5].components >>}{<< page[5].duration >>}{<< page[5].material >>}{<< page[5].entries >>}{<< page[5].footer >>}<% else %>\blankcard<% endif %>}
-  \cardslot{2}{1}{<% if page|length > 6 %>\spellcard{<< page[6].name >>}{<< page[6].time >>}{<< page[6].range >>}{<< page[6].components >>}{<< page[6].duration >>}{<< page[6].material >>}{<< page[6].entries >>}{<< page[6].footer >>}<% else %>\blankcard<% endif %>}
-  \cardslot{3}{1}{<% if page|length > 7 %>\spellcard{<< page[7].name >>}{<< page[7].time >>}{<< page[7].range >>}{<< page[7].components >>}{<< page[7].duration >>}{<< page[7].material >>}{<< page[7].entries >>}{<< page[7].footer >>}<% else %>\blankcard<% endif %>}
+  \cardslot{0}{0}{<% if page|length > 0 %>\spellcard{<< page[0].name >>}{<< page[0].time >>}{<< page[0].range >>}{<< page[0].components >>}{<< page[0].duration >>}{<< page[0].material >>}{<< page[0].entries >>}{<< page[0].footer >>}{<< page[0].level >>}<% else %>\blankcard<% endif %>}
+  \cardslot{1}{0}{<% if page|length > 1 %>\spellcard{<< page[1].name >>}{<< page[1].time >>}{<< page[1].range >>}{<< page[1].components >>}{<< page[1].duration >>}{<< page[1].material >>}{<< page[1].entries >>}{<< page[1].footer >>}{<< page[1].level >>}<% else %>\blankcard<% endif %>}
+  \cardslot{2}{0}{<% if page|length > 2 %>\spellcard{<< page[2].name >>}{<< page[2].time >>}{<< page[2].range >>}{<< page[2].components >>}{<< page[2].duration >>}{<< page[2].material >>}{<< page[2].entries >>}{<< page[2].footer >>}{<< page[2].level >>}<% else %>\blankcard<% endif %>}
+  \cardslot{3}{0}{<% if page|length > 3 %>\spellcard{<< page[3].name >>}{<< page[3].time >>}{<< page[3].range >>}{<< page[3].components >>}{<< page[3].duration >>}{<< page[3].material >>}{<< page[3].entries >>}{<< page[3].footer >>}{<< page[3].level >>}<% else %>\blankcard<% endif %>}
+  \cardslot{0}{1}{<% if page|length > 4 %>\spellcard{<< page[4].name >>}{<< page[4].time >>}{<< page[4].range >>}{<< page[4].components >>}{<< page[4].duration >>}{<< page[4].material >>}{<< page[4].entries >>}{<< page[4].footer >>}{<< page[4].level >>}<% else %>\blankcard<% endif %>}
+  \cardslot{1}{1}{<% if page|length > 5 %>\spellcard{<< page[5].name >>}{<< page[5].time >>}{<< page[5].range >>}{<< page[5].components >>}{<< page[5].duration >>}{<< page[5].material >>}{<< page[5].entries >>}{<< page[5].footer >>}{<< page[5].level >>}<% else %>\blankcard<% endif %>}
+  \cardslot{2}{1}{<% if page|length > 6 %>\spellcard{<< page[6].name >>}{<< page[6].time >>}{<< page[6].range >>}{<< page[6].components >>}{<< page[6].duration >>}{<< page[6].material >>}{<< page[6].entries >>}{<< page[6].footer >>}{<< page[6].level >>}<% else %>\blankcard<% endif %>}
+  \cardslot{3}{1}{<% if page|length > 7 %>\spellcard{<< page[7].name >>}{<< page[7].time >>}{<< page[7].range >>}{<< page[7].components >>}{<< page[7].duration >>}{<< page[7].material >>}{<< page[7].entries >>}{<< page[7].footer >>}{<< page[7].level >>}<% else %>\blankcard<% endif %>}
 \end{tikzpicture}
 <% if not loop.last %>
 \clearpage

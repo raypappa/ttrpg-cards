@@ -263,7 +263,8 @@ def _spell_to_slot(sp: Spell) -> _SlotProxy:
             ),
             "material": _escape_latex(m_text) if m_text else "",
             "entries": _clean_entries(sp.entries),
-            "footer": _escape_latex(_level_bar(sp)),
+            "footer": _escape_latex(sp.school_display()),
+            "level": "Cantrip" if sp.level == 0 else _escape_latex(f"Level {sp.level}"),
         }
     )
 
