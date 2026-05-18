@@ -10,7 +10,7 @@ from typing import List, Optional
 
 from .data_loader import load_spells, filter_spells
 from .models import CardSize, Components, Range, ScalingLevelDice, Spell
-from .templates import render_card, render_document, _clean_entries, _slots_for_spell
+from .templates import render_document, _clean_entries, _slots_for_spell
 
 
 # Cards per page for layout generation
@@ -47,14 +47,22 @@ def render_pdf(
     tex_dir = os.path.dirname(tex_path) or "."
     base_name = os.path.basename(tex_path).replace(".tex", "")
 
+    _xelatex_cmd = [
+        "xelatex",
+        "-interaction=nonstopmode",
+        "-output-directory",
+        tex_dir,
+        tex_path,
+    ]
     subprocess.run(
-        [
-            "xelatex",
-            "-interaction=nonstopmode",
-            "-output-directory",
-            tex_dir,
-            tex_path,
-        ],
+        _xelatex_cmd,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    # Two passes required for tikz remember picture positioning
+    subprocess.run(
+        _xelatex_cmd,
         capture_output=True,
         text=True,
         timeout=60,
