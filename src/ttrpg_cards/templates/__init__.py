@@ -49,13 +49,44 @@ def _escape_latex(text: str) -> str:
     return text
 
 
+def _strip_5etools_tags(text: str) -> str:
+    """Remove 5etools {@tag content} markup from raw text, keeping display text.
+
+    Works by repeatedly stripping innermost (non-nested) {@...} tags,
+    extracting the last pipe-delimited segment as the display value.
+    Runs on raw text BEFORE LaTeX escaping.
+    """
+    import re
+
+    pattern = re.compile(r"\{@[^{}]*\}")
+
+    def _extract(m: re.Match) -> str:  # type: ignore[type-arg]
+        inner = m.group(0)[1:-1]  # strip outer { }
+        # {@tag display} or {@tag ref|display} — last segment is display text
+        parts = inner.split("|")
+        # First part is "@tag value", rest are modifiers; last is display
+        display = (
+            parts[-1].strip() if len(parts) > 1 else parts[0].split(None, 1)[-1].strip()
+        )
+        return display
+
+    prev = None
+    while prev != text:
+        prev = text
+        text = pattern.sub(_extract, text)
+
+    return text
+
+
 def _clean_entries(entries: List[str]) -> str:
-    """Clean spell entries: strip 5etools markup, merge into LaTeX paragraph."""
+    """Clean spell entries: strip 5etools markup, escape LaTeX, merge into paragraph."""
+    import re
+
     lines = []
     for entry in entries:
-        import re
-
-        cleaned = re.sub(r"\{[^}]*\}", "", entry)
+        # Strip tags first on raw text, then escape LaTeX special chars
+        cleaned = _strip_5etools_tags(entry)
+        cleaned = _escape_latex(cleaned)
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
         if cleaned:
             lines.append(cleaned)
