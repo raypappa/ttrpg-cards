@@ -31,7 +31,7 @@
 \setlength{\parindent}{0pt}
 
 \definecolor{cardbg}{HTML}{F2EBD9}
-\definecolor{cardborder}{HTML}{3BAFB1}
+\definecolor{cardborder}{HTML}{C03E2E}
 \definecolor{metatext}{HTML}{3BAFB1}
 \definecolor{cardtext}{HTML}{000000}
 
@@ -63,7 +63,7 @@
     \begin{center}\small\textbf{\color{cardtext}#1}\end{center}
     \vspace{-2mm}
     \renewcommand{\arraystretch}{0.85}
-    \arrayrulecolor{metatext}%
+    \arrayrulecolor{cardborder}%
     \setlength{\arrayrulewidth}{1pt}%
     \setlength{\tabcolsep}{0pt}%
     \hspace*{-\tcbinnerleft}%
@@ -80,11 +80,11 @@
     \vspace{0.5mm}
     \ifthenelse{\equal{#6}{}}{}{%
       {\color{cardtext}\cardtextsize\textit{#6}}\par\vspace{-1mm}%
-      \hspace*{-\tcbinnerleft}{\color{metatext}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}\par\vspace{0.2mm}%
+      \hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}\par\vspace{0.2mm}%
     }%
     {\color{cardtext}\cardtextsize #7}
     \vfill
-    \hspace*{-\tcbinnerleft}{\color{metatext}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
+    \hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
     \vspace{0.3mm}
     {\color{cardtext}\cardtextsize\textbf{#8}\hfill#9}
     \end{minipage}%

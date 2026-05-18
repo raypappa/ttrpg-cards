@@ -31,7 +31,7 @@
 \setlength{\parindent}{0pt}
 
 \definecolor{cardbg}{HTML}{F2EBD9}
-\definecolor{cardborder}{HTML}{3BAFB1}
+\definecolor{cardborder}{HTML}{C03E2E}
 \definecolor{metatext}{HTML}{3BAFB1}
 \definecolor{cardtext}{HTML}{000000}
 
@@ -62,7 +62,7 @@
     \begin{center}\large\textbf{\color{cardtext}#1}\end{center}
     \vspace{-2mm}
     \renewcommand{\arraystretch}{1.0}
-    \arrayrulecolor{metatext}%
+    \arrayrulecolor{cardborder}%
     \setlength{\tabcolsep}{0pt}%
     \hspace*{-\tcbinnerleft}%
     \begin{tabularx}{\dimexpr\linewidth+2\tcbinnerleft\relax}{>{\hspace{2pt}\centering\arraybackslash}X%
@@ -81,7 +81,7 @@
     }%
     {\color{cardtext}\small #7}
     \vfill
-    {\color{metatext}\rule{\linewidth}{0.4pt}}
+    {\color{cardborder}\rule{\linewidth}{0.4pt}}
     \vspace{0.5mm}
     {\color{cardtext}\small\textbf{#8}\hfill#9}
     \end{minipage}%
