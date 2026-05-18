@@ -114,8 +114,8 @@ _PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5.tex.jinja2"
 
 # Card interior templates (render inside the generic tcolorbox frame)
 _INTERIOR_TEMPLATES: dict[CardSize, str] = {
-    CardSize.MTG: "spells/card_interior_mtg.tex.jinja2",
-    CardSize.THREE_BY_FIVE: "spells/card_interior_3x5.tex.jinja2",
+    CardSize.MTG: "spells/card_interior.tex.jinja2",
+    CardSize.THREE_BY_FIVE: "spells/card_interior.tex.jinja2",
 }
 
 
