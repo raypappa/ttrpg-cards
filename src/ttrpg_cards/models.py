@@ -141,7 +141,7 @@ class Spell(BaseModel):
             "I": "Illusion",
             "N": "Necromancy",
             "T": "Transmutation",
-            "V": "Variation",
+            "V": "Evocation",
         }
         return schools.get(self.school, self.school)
 
