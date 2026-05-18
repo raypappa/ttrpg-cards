@@ -56,13 +56,14 @@
     boxrule=2pt, arc=3mm,
     boxsep=0mm, left=2mm, right=2mm, top=2mm, bottom=2mm,
     fontupper=\small\color{cardtext},
-    valign=top,
+    valign=top, enhanced, clip upper=true,
   ]%
     \begin{minipage}[t][\cardinnerh][t]{\linewidth}%
     \begin{center}\large\textbf{\color{cardtext}#1}\end{center}
     \vspace{-2mm}
-    \renewcommand{\arraystretch}{1.0}
+    \renewcommand{\arraystretch}{1.2}
     \arrayrulecolor{cardborder}%
+    \setlength{\arrayrulewidth}{1pt}%
     \setlength{\tabcolsep}{0pt}%
     \hspace*{-\tcbinnerleft}%
     \begin{tabularx}{\dimexpr\linewidth+2\tcbinnerleft\relax}{>{\hspace{2pt}\centering\arraybackslash}X%
@@ -75,14 +76,15 @@
     \statlabel{Duration}\statvalue{#5} \\
     \hline
     \end{tabularx}
-    \vspace{1mm}
+    \vspace{0.5mm}
     \ifthenelse{\equal{#6}{}}{}{%
-      {\color{cardtext}\small\textit{#6}}\par\vspace{1mm}%
+      {\color{cardtext}\small\textit{#6}}\par\vspace{-1mm}%
+      \hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}\par\vspace{0.2mm}%
     }%
     {\color{cardtext}\small #7}
     \vfill
-    {\color{cardborder}\rule{\linewidth}{0.4pt}}
-    \vspace{0.5mm}
+    \hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
+    \vspace{0.3mm}
     {\color{cardtext}\small\textbf{#8}\hfill#9}
     \end{minipage}%
   \end{tcolorbox}%
