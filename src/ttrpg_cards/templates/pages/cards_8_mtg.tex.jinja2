@@ -79,7 +79,8 @@
     \end{tabularx}
     \vspace{0.5mm}
     \ifthenelse{\equal{#6}{}}{}{%
-      {\color{cardtext}\cardtextsize\textit{#6}}\par\vspace{0.5mm}%
+      {\color{cardtext}\cardtextsize\textit{#6}}\par\vspace{-1mm}%
+      \hspace*{-\tcbinnerleft}{\color{metatext}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}\par\vspace{0.2mm}%
     }%
     {\color{cardtext}\cardtextsize #7}
     \vfill
