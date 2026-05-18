@@ -79,7 +79,7 @@ class Spell(BaseModel):
     components: Components
     duration: List[Duration]
     entries: List[str]
-    scalingLevelDice: Optional[ScalingLevelDice] = None
+    scalingLevelDice: Optional[List[ScalingLevelDice]] = None
     damageInflict: Optional[List[str]] = None
     savingThrow: Optional[List[str]] = None
     miscTags: Optional[List[str]] = None

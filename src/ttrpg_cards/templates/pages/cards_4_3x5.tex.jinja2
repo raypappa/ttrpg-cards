@@ -2,75 +2,113 @@
 %% 2 columns × 2 rows
 %% Letter portrait: 215.9mm (w) × 279.4mm (h)
 %% Each card: 76.2mm × 127mm
-%% 2 × 76.2 = 152.4mm width fits in 215.9mm
-%% 2 × 127 = 254mm height fits in 279.4mm
+%% 2 × 76.2 = 152.4mm  →  left margin = (215.9 - 152.4) / 2 = 31.75mm
+%% 2 × 127  = 254mm    →  top margin  = (279.4 - 254)   / 2 = 12.7mm
 
-\documentclass[border=0mm]{standalone}
-\usepackage[utf8]{inputenc}
+\documentclass{article}
+\usepackage[
+  paperwidth=215.9mm,
+  paperheight=279.4mm,
+  margin=0mm
+]{geometry}
 \usepackage{fontspec}
-\setmainfont{OpenDyslexic}[
-  Path = /usr/share/fonts/truetype/opendyslexic/,
+\setmainfont[
+  Path = /usr/share/fonts/opentype/opendyslexic/,
   Extension = .otf,
-  UprightFont = *-Regular,
-  BoldFont = *-Bold,
-  ItalicFont = *-Italic,
-  BoldItalicFont = *-BoldItalic
-]
+  UprightFont = OpenDyslexic-Regular,
+  BoldFont = OpenDyslexic-Bold,
+  ItalicFont = OpenDyslexic-Italic,
+  BoldItalicFont = OpenDyslexic-BoldItalic
+]{OpenDyslexic-Regular}
 \usepackage{xcolor}
-\usepackage{geometry}
 \usepackage{tcolorbox}
-\usepackage{microtype}
+\tcbuselibrary{skins}
 \usepackage{calc}
+\usepackage{array}
+\usepackage{ifthen}
+\usepackage{tikz}
 
-% Letter portrait
-\geometry{paperwidth=215.9mm,paperheight=279.4mm,margin=0mm}
+\setlength{\parindent}{0pt}
 
-% Colors
-\definecolor{cardbg}{HTML}{F5F0E1}
-\definecolor{cardborder}{HTML}{3A3520}
-\definecolor{cardheader}{HTML}{2C2820}
-\definecolor{cardtext}{HTML}{2C2820}
-\definecolor{cardaccent}{HTML}{8B1A1A}
-\definecolor{cardmeta}{HTML}{5C5540}
+% Colors per README spec
+\definecolor{cardbg}{HTML}{F2EBD9}
+\definecolor{cardborder}{HTML}{3BAFB1}
+\definecolor{metatext}{HTML}{3BAFB1}
+\definecolor{cardtext}{HTML}{000000}
 
-% Layout: 2 cols × 2 rows, 8mm gap
+% Card dimensions
 \newlength{\cardw}\setlength{\cardw}{76.2mm}
 \newlength{\cardh}\setlength{\cardh}{127mm}
-\newlength{\hg}\setlength{\hg}{8mm}
-\newlength{\vg}\setlength{\vg}{8mm}
+% Margins to center the 2×2 grid on the page
+\newlength{\leftmargincard}\setlength{\leftmargincard}{31.75mm}
+\newlength{\topmargincard}\setlength{\topmargincard}{12.7mm}
 
-\newtcbtheorem[number within={}]{spellcard}{Spell Card}{
-  colback=cardbg,
-  colframe=cardborder,
-  coltitle=cardheader,
-  coltext=cardtext,
-  fontupper=\footnotesize,
-  fonttitle=\bfseries\footnotesize,
-  boxsep=2mm,
-  left=2mm,right=2mm,top=2mm,bottom=2mm,
-  arc=4mm,outer arc=2mm,
-  lefthand width=0pt,righthand width=0pt,
-}{}
+% Stat label / value helpers
+\newcommand{\statlabel}[1]{{\color{metatext}\textbf{\small #1}}\par}
+\newcommand{\statvalue}[1]{{\color{cardtext}\small #1}}
 
-\newcommand{\ct}[1]{\raggedright\textbf{\Large #1}\par\nopagebreak}
-\newcommand{\cl}[1]{\textbf{\large #1}}
-\newcommand{\cs}[3]{\begin{tabular}[t]{@{}l@{\quad}l@{\quad}l@{}}\textbf{Time:} & #1 & \\\textbf{Range:} & #2 & \\\textbf{Components:} & #3 & \\\end{tabular}}
-\newcommand{\cd}[1]{\textbf{Duration:} #1}
-\newcommand{\csch}[1]{\textbf{School:} #1}
-\newcommand{\cb}[1]{\vspace{1mm}\footnotesize\setstretch{1.15}#1}
-\newcommand{\cso}[1]{\vfill\tiny\textcolor{cardmeta}{#1}}
+% Single spell card macro: \spellcard{name}{time}{range}{comp}{dur}{material}{entries}{footer}
+\newcommand{\spellcard}[8]{%
+  \begin{tcolorbox}[
+    width=\cardw,
+    height=\cardh,
+    colback=cardbg,
+    colframe=cardborder,
+    boxrule=2pt,
+    arc=3mm,
+    boxsep=0mm,
+    left=2mm,right=2mm,top=2mm,bottom=2mm,
+    fontupper=\small\color{cardtext},
+  ]%
+    % Title
+    \begin{center}\large\textbf{\color{cardtext}#1}\end{center}
+    \vspace{-1.5mm}
+    {\color{metatext}\rule{\linewidth}{0.4pt}}
+    \vspace{1mm}
+    % 2×2 stats grid
+    \renewcommand{\arraystretch}{1.0}
+    \noindent
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{0.46\linewidth}%
+                    |>{\raggedright\arraybackslash}p{0.46\linewidth}|}
+    \hline
+    \statlabel{Casting Time}\statvalue{#2} &
+    \statlabel{Range}\statvalue{#3} \\
+    \hline
+    \statlabel{Components}\statvalue{#4} &
+    \statlabel{Duration}\statvalue{#5} \\
+    \hline
+    \end{tabular}
+    \vspace{1mm}
+    % Material component (italic, only when non-empty)
+    \ifthenelse{\equal{#6}{}}{}{%
+      {\color{cardtext}\small\textit{#6}}\par\vspace{1mm}%
+    }%
+    % Spell description
+    {\color{cardtext}\small #7}
+    % Footer pushed to bottom
+    \vfill
+    {\color{metatext}\rule{\linewidth}{0.4pt}}
+    \vspace{0.5mm}
+    {\color{cardtext}\small\textbf{#8}}
+  \end{tcolorbox}%
+}
 
 \begin{document}
-%% Row 1 (2 cards)
-\begin{spellcard}{}{}\ct{<<name1>>}\hfill\cl{<<level1>>}\cs{<<time1>>}{<<range1>>}{<<components1>>}\vspace{1mm}\cd{<<duration1>>}\vspace{1mm}\csch{<<school1>>}\cb{<<entries1>>}\cso{Source: <<source1>> | Page <<page1>>}\end{spellcard}
-\hspace{\hg}
-\begin{spellcard}{}{}\ct{<<name2>>}\hfill\cl{<<level2>>}\cs{<<time2>>}{<<range2>>}{<<components2>>}\vspace{1mm}\cd{<<duration2>>}\vspace{1mm}\csch{<<school2>>}\cb{<<entries2>>}\cso{Source: <<source2>> | Page <<page2>>}\end{spellcard}
-
-\vspace{\vg}
-
-%% Row 2 (2 cards)
-\begin{spellcard}{}{}\ct{<<name3>>}\hfill\cl{<<level3>>}\cs{<<time3>>}{<<range3>>}{<<components3>>}\vspace{1mm}\cd{<<duration3>>}\vspace{1mm}\csch{<<school3>>}\cb{<<entries3>>}\cso{Source: <<source3>> | Page <<page3>>}\end{spellcard}
-\hspace{\hg}
-\begin{spellcard}{}{}\ct{<<name4>>}\hfill\cl{<<level4>>}\cs{<<time4>>}{<<range4>>}{<<components4>>}\vspace{1mm}\cd{<<duration4>>}\vspace{1mm}\csch{<<school4>>}\cb{<<entries4>>}\cso{Source: <<source4>> | Page <<page4>>}\end{spellcard}
-
+\pagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % Row 1
+  \node[anchor=north west, inner sep=0pt] at
+    ([xshift=\leftmargincard, yshift=-\topmargincard]current page.north west)
+    {\spellcard{<<name1>>}{<<time1>>}{<<range1>>}{<<components1>>}{<<duration1>>}{<<material1>>}{<<entries1>>}{<<footer1>>}};
+  \node[anchor=north west, inner sep=0pt] at
+    ([xshift=\leftmargincard+\cardw, yshift=-\topmargincard]current page.north west)
+    {\spellcard{<<name2>>}{<<time2>>}{<<range2>>}{<<components2>>}{<<duration2>>}{<<material2>>}{<<entries2>>}{<<footer2>>}};
+  % Row 2
+  \node[anchor=north west, inner sep=0pt] at
+    ([xshift=\leftmargincard, yshift=-\topmargincard-\cardh]current page.north west)
+    {\spellcard{<<name3>>}{<<time3>>}{<<range3>>}{<<components3>>}{<<duration3>>}{<<material3>>}{<<entries3>>}{<<footer3>>}};
+  \node[anchor=north west, inner sep=0pt] at
+    ([xshift=\leftmargincard+\cardw, yshift=-\topmargincard-\cardh]current page.north west)
+    {\spellcard{<<name4>>}{<<time4>>}{<<range4>>}{<<components4>>}{<<duration4>>}{<<material4>>}{<<entries4>>}{<<footer4>>}};
+\end{tikzpicture}
 \end{document}

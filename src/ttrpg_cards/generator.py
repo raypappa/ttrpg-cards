@@ -9,7 +9,7 @@ import subprocess
 from typing import List, Optional
 
 from .data_loader import load_spells, filter_spells, _build_path
-from .models import CardSize, Components, Range, Spell
+from .models import CardSize, Components, Range, ScalingLevelDice, Spell
 from .templates import render_card, render_page
 
 try:
@@ -23,7 +23,7 @@ _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
 
 def _chunk(lst: list, size: int) -> list[list]:
     """Split a list into chunks of the given size."""
-    return [lst[i:i + size] for i in range(0, len(lst), size)]
+    return [lst[i : i + size] for i in range(0, len(lst), size)]
 
 
 def generate_pages(
@@ -32,9 +32,7 @@ def generate_pages(
     *,
     size: CardSize = CardSize.MTG,
     source: Optional[str] = None,
-    level: Optional[int] = None,
-    casting_time: Optional[str] = None,
-    school: Optional[str] = None,
+    spell_class: Optional[str] = None,
     dry_run: bool = False,
 ) -> List[tuple[Spell, str]]:
     """Generate page layout PDFs (multiple cards per page).
@@ -44,16 +42,14 @@ def generate_pages(
         output_dir: Directory to write page .tex files.
         size: Card size (MTG or 3×5).
         source: Filter by source (e.g. "PHB").
-        level: Filter by level (0-9).
-        casting_time: Filter by casting time (e.g. "action", "bonus").
-        school: Filter by school abbreviation (e.g. "C").
+        spell_class: Filter by class name (e.g. "Wizard", "Paladin").
         dry_run: If True, print what would be done without writing files.
 
     Returns:
         List of (Spell, tex_path) tuples for all generated cards.
     """
     raw_spells = load_spells(data_dir)
-    filtered = filter_spells(raw_spells, source=source, level=level, casting_time=casting_time, school=school)
+    filtered = filter_spells(raw_spells, source=source, spell_class=spell_class)
 
     if not filtered:
         print("No spells match the given filters.")
@@ -121,11 +117,15 @@ def generate_pages(
         pdf_path = base + ".pdf"
         pdf_paths.append(pdf_path)
 
-    total_pdf = sum(1 for _s, tp in generated if render_pdf(tp, output_dir=output_dir) is not None)
+    total_pdf = sum(
+        1 for _s, tp in generated if render_pdf(tp, output_dir=output_dir) is not None
+    )
     if total_pdf:
         print(f"Rendered {total_pdf} card(s) to PDF in {output_dir}/")
 
-    print(f"Generated {len(generated)} spell references in {total_pages} page files in {output_dir}/")
+    print(
+        f"Generated {len(generated)} spell references in {total_pages} page files in {output_dir}/"
+    )
     return generated
 
 
@@ -171,8 +171,16 @@ def render_pdf(
     tex_file = os.path.join(tex_dir, os.path.basename(tex_path))
 
     result = subprocess.run(
-        ["xelatex", "-interaction=nonstopmode", "-output-directory", tex_dir or ".", tex_file],
-        capture_output=True, text=True, timeout=60,
+        [
+            "xelatex",
+            "-interaction=nonstopmode",
+            "-output-directory",
+            tex_dir or ".",
+            tex_file,
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
     )
     pdf_file = os.path.join(tex_dir, base_name + ".pdf")
     if os.path.exists(pdf_file):
@@ -183,7 +191,10 @@ def render_pdf(
 
 
 def _compile_time_pattern() -> re.Pattern:
-    return re.compile(r"^(\d+)\s+(second|minute|hour|turn|rounds?|action|bonus action|reaction|special)$", re.I)
+    return re.compile(
+        r"^(\d+)\s+(second|minute|hour|turn|rounds?|action|bonus action|reaction|special)$",
+        re.I,
+    )
 
 
 def _parse_time(time_str: str) -> tuple[int, str]:
@@ -243,10 +254,12 @@ def _spell_to_model(raw: dict) -> Spell:
     time_models = []
     for t in time_list:
         if isinstance(t, dict):
-            time_models.append({
-                "number": t.get("number", 1),
-                "unit": t.get("unit", "action"),
-            })
+            time_models.append(
+                {
+                    "number": t.get("number", 1),
+                    "unit": t.get("unit", "action"),
+                }
+            )
 
     if not time_models:
         # Fallback: parse from time_raw
@@ -292,7 +305,11 @@ def _spell_to_model(raw: dict) -> Spell:
                 if "unit" not in inner:
                     inner["unit"] = nested.get("type")
             # Handle "duration" key as unit with implicit value
-            if "duration" in d and not isinstance(d["duration"], dict) and "type" not in inner:
+            if (
+                "duration" in d
+                and not isinstance(d["duration"], dict)
+                and "type" not in inner
+            ):
                 inner["type"] = "timed"
                 inner["value"] = None
                 inner["unit"] = str(d["duration"])
@@ -306,7 +323,9 @@ def _spell_to_model(raw: dict) -> Spell:
     # Components
     comp_data = raw.get("components", {})
     components_model = {
-        "v": False, "s": False, "m": False,
+        "v": False,
+        "s": False,
+        "m": False,
     }
     if isinstance(comp_data, dict):
         components_model["v"] = bool(comp_data.get("v"))
@@ -338,6 +357,13 @@ def _spell_to_model(raw: dict) -> Spell:
 
     range_obj = Range(**range_model)
 
+    sd = raw.get("scalingLevelDice")
+    if isinstance(sd, dict):
+        sd = [sd]
+    elif not isinstance(sd, list):
+        sd = None
+    scaling_level_dice = [ScalingLevelDice(**s) for s in sd] if sd else None
+
     return Spell(
         name=raw.get("name", "Unknown Spell"),
         source=raw.get("source", ""),
@@ -351,7 +377,7 @@ def _spell_to_model(raw: dict) -> Spell:
         components=components_obj,
         duration=[d for d in duration_models],
         entries=entries,
-        scalingLevelDice=raw.get("scalingLevelDice"),
+        scalingLevelDice=scaling_level_dice,
         damageInflict=raw.get("damageInflict"),
         savingThrow=raw.get("savingThrow"),
         miscTags=raw.get("miscTags"),
@@ -366,9 +392,7 @@ def generate_spells(
     *,
     size: CardSize = CardSize.MTG,
     source: Optional[str] = None,
-    level: Optional[int] = None,
-    casting_time: Optional[str] = None,
-    school: Optional[str] = None,
+    spell_class: Optional[str] = None,
     dry_run: bool = False,
 ) -> List[tuple[Spell, str]]:
     """Generate spell card LaTeX files.
@@ -378,16 +402,14 @@ def generate_spells(
         output_dir: Directory to write LaTeX files.
         size: Card size (MTG or 3×5).
         source: Filter by source (e.g. "PHB").
-        level: Filter by level (0-9).
-        casting_time: Filter by casting time (e.g. "action", "bonus").
-        school: Filter by school abbreviation (e.g. "C").
+        spell_class: Filter by class name (e.g. "Wizard", "Paladin").
         dry_run: If True, print what would be done without writing files.
 
     Returns:
         List of (Spell, tex_path) tuples for all generated cards.
     """
     raw_spells = load_spells(data_dir)
-    filtered = filter_spells(raw_spells, source=source, level=level, casting_time=casting_time, school=school)
+    filtered = filter_spells(raw_spells, source=source, spell_class=spell_class)
 
     if not filtered:
         print("No spells match the given filters.")
@@ -449,10 +471,13 @@ def generate_spells(
                     if page_idx <= 2 or page_idx == len(pages):
                         print(f"  ✓ {full_path}")
 
-    total_pdf = sum(1 for _s, tp in generated if render_pdf(tp, output_dir=output_dir) is not None)
+    total_pdf = sum(
+        1 for _s, tp in generated if render_pdf(tp, output_dir=output_dir) is not None
+    )
     if total_pdf:
         print(f"Rendered {total_pdf} card(s) to PDF in {output_dir}/")
 
-    print(f"Generated {len(generated)} spell references in {total_pages} page files in {output_dir}/")
+    print(
+        f"Generated {len(generated)} spell references in {total_pages} page files in {output_dir}/"
+    )
     return generated
-

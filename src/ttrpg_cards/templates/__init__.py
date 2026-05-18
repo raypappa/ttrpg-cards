@@ -54,6 +54,7 @@ def _clean_entries(entries: List[str]) -> str:
     lines = []
     for entry in entries:
         import re
+
         cleaned = re.sub(r"\{[^}]*\}", "", entry)
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
         if cleaned:
@@ -152,7 +153,15 @@ def render_card(
     if spell.level == 0:
         level_bar = spell.school_display()
     else:
-        suffix = "st" if spell.level == 1 else "nd" if spell.level == 2 else "rd" if spell.level == 3 else "th"
+        suffix = (
+            "st"
+            if spell.level == 1
+            else "nd"
+            if spell.level == 2
+            else "rd"
+            if spell.level == 3
+            else "th"
+        )
         level_bar = f"{spell.level}{suffix} level {spell.school_display()}"
 
     return _jinja_env.get_template(template_name).render(
@@ -201,35 +210,52 @@ def render_page(
     # Determine page capacity
     capacity = 8 if size == CardSize.MTG else 4
 
-    # Pad spell list to full page capacity
-    source_map = {
-        "PHB": "Players Handbook",
-        "ToA": "Tome of Adventures",
-        "RMR": "Ravenloft",
-        "PotA": "Planets of Thunder",
-        "TftYP-DiT": "TftYP - DiT",
-    }
+    def _level_bar(sp: Spell) -> str:
+        """Build footer text: 'Cantrip Evocation' or '1st level Abjuration'."""
+        if sp.level == 0:
+            return sp.school_display()
+        suffix = (
+            "st"
+            if sp.level == 1
+            else "nd"
+            if sp.level == 2
+            else "rd"
+            if sp.level == 3
+            else "th"
+        )
+        return f"{sp.level}{suffix} level {sp.school_display()}"
 
     def _pad_slot(idx: int):
         if idx < len(spells):
             sp = spells[idx]
-            sd = source_map.get(sp.source, sp.source)
+            m_text = ""
+            if isinstance(sp.components.m, str) and sp.components.m not in (
+                "",
+                "false",
+            ):
+                m_text = sp.components.m
             return {
                 "name": _escape_latex(sp.name),
-                "level": sp.level_display(),
                 "time": _escape_latex(sp.display_time()),
                 "range": _escape_latex(sp.display_range()),
                 "components": _escape_latex(sp.components.display()),
-                "duration": _escape_latex(sp.duration[0].display() if sp.duration else "Special"),
-                "school": _escape_latex(sp.school_display()),
+                "duration": _escape_latex(
+                    sp.duration[0].display() if sp.duration else "Special"
+                ),
+                "material": _escape_latex(m_text) if m_text else "",
                 "entries": _clean_entries(sp.entries),
-                "source": _escape_latex(sd),
-                "page": str(sp.page),
+                "footer": _escape_latex(_level_bar(sp)),
             }
         else:
             return {
-                "name": "", "level": "", "time": "", "range": "", "components": "",
-                "duration": "", "school": "", "entries": "", "source": "", "page": "",
+                "name": "",
+                "time": "",
+                "range": "",
+                "components": "",
+                "duration": "",
+                "material": "",
+                "entries": "",
+                "footer": "",
             }
 
     # Build 8 or 4 slots
@@ -238,14 +264,12 @@ def render_page(
         slot = _pad_slot(i)
         n = i + 1
         context[f"name{n}"] = slot["name"]
-        context[f"level{n}"] = slot["level"]
         context[f"time{n}"] = slot["time"]
         context[f"range{n}"] = slot["range"]
         context[f"components{n}"] = slot["components"]
         context[f"duration{n}"] = slot["duration"]
-        context[f"school{n}"] = slot["school"]
+        context[f"material{n}"] = slot["material"]
         context[f"entries{n}"] = slot["entries"]
-        context[f"source{n}"] = slot["source"]
-        context[f"page{n}"] = slot["page"]
+        context[f"footer{n}"] = slot["footer"]
 
     return _jinja_env.get_template(template_name).render(**context)

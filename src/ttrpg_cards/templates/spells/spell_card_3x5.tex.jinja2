@@ -1,4 +1,4 @@
-%% Spell card: 3×5 inch (76.2mm x 127mm)
+%% Spell card: 3×5 inch (76.2mm × 127mm)
 \documentclass{article}
 \usepackage[margin=0mm,paperwidth=76.2mm,paperheight=127mm]{geometry}
 \usepackage{fontspec}
@@ -11,6 +11,7 @@
   BoldItalicFont = OpenDyslexic-BoldItalic]{OpenDyslexic-Regular}
 \usepackage{xcolor}
 \usepackage{calc}
+\usepackage{array}
 \usepackage{ifthen}
 
 \setlength{\parindent}{0pt}
@@ -19,70 +20,71 @@
 \setlength{\topmargin}{-1in}
 \setlength{\footskip}{0pt}
 
+% ── Colors ──────────────────────────────────────────────────────────────────
 \definecolor{cardbg}{HTML}{F2EBD9}
 \definecolor{cardborder}{HTML}{3BAFB1}
 \definecolor{metatext}{HTML}{3BAFB1}
 \definecolor{cardtext}{HTML}{000000}
 
+% ── Dimensions ──────────────────────────────────────────────────────────────
+% Border width first so cardw accounts for it
+\setlength{\fboxrule}{3.75pt}
+\setlength{\fboxsep}{0pt}
+
 \newlength{\cardw}
 \setlength{\cardw}{\dimexpr\paperwidth-2\fboxrule\relax}
 
-\newlength{\cardinnerheight}
-\setlength{\cardinnerheight}{\dimexpr\paperheight-2\fboxrule\relax}
+\newlength{\cardinnerh}
+\setlength{\cardinnerh}{\dimexpr\paperheight-2\fboxrule\relax}
 
-\newcommand{\cardbody}[1]{
-  \vspace{0.5mm}
-  \small
-  \linespread{1.15}
-  #1
-}
+% ── Stat labels in metatext color ───────────────────────────────────────────
+\newcommand{\statlabel}[1]{{\color{metatext}\textbf{\tiny #1}}\par}
+\newcommand{\statvalue}[1]{{\color{cardtext}\small #1}}
 
-\newcommand{\materialbox}[1]{
-  \fboxsep=1.5mm
-  \fbox{\parbox{\dimexpr\cardw-2\fboxsep-2\fboxrule\relax}{#1}}
-}
-
-\newcommand{\bottombar}[1]{
-  \vspace{0.5mm}
-  \color{cardtext}
-  \vbox{
-    \hrule height 0.75mm
-    \vspace{0.3mm}
-    \noindent\small #1
-    \hrule height 0.75mm
-    \vspace{0.5mm}
-  }
-}
-
+% ── Card rendering ──────────────────────────────────────────────────────────
 \begin{document}
 \pagestyle{empty}
-\fcolorbox{cardborder}{cardbg}{
-  \parbox{\cardw}{\cardinnerheight}{%
-    \centering\textbf{\huge <<name>>}\par\nopagebreak
-    \vspace{0.5mm}
 
-    \begin{tabular}{|l|l|}
-      \hline
-      {\color{metatext}\textbf{Casting Time:}} & <<casting_time>> \\
-      \hline
-      {\color{metatext}\textbf{Range:}} & <<range_display>> \\
-      \hline
-      {\color{metatext}\textbf{Components:}} & <<components>> \\
-      \hline
-      {\color{metatext}\textbf{Duration:}} & <<duration_display>> \\
-      \hline
+\fcolorbox{cardborder}{cardbg}{%
+  \begin{minipage}[t][\cardinnerh][t]{\cardw}%
+    % ── Title ───────────────────────────────────────────────────────────────
+    \begin{center}
+      \color{cardtext}\large\textbf{<<name>>}
+    \end{center}
+    \vspace{-1mm}
+    {\color{metatext}\rule{\cardw}{0.4pt}}
+    \vspace{1mm}
+
+    % ── 2×2 stats grid ──────────────────────────────────────────────────────
+    \renewcommand{\arraystretch}{1.0}
+    \noindent
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{0.47\cardw}%
+                    |>{\raggedright\arraybackslash}p{0.47\cardw}|}
+    \hline
+    \statlabel{Casting Time}\statvalue{<<casting_time>>} &
+    \statlabel{Range}\statvalue{<<range_display>>} \\
+    \hline
+    \statlabel{Components}\statvalue{<<components>>} &
+    \statlabel{Duration}\statvalue{<<duration_display>>} \\
+    \hline
     \end{tabular}
 
+    \vspace{1mm}
+
+    % ── Material component (italic, only when present) ───────────────────────
+    \ifthenelse{\equal{<<material_components>>}{}}{}{%
+      \noindent{\color{cardtext}\small\textit{<<material_components>>}}%
+      \par\vspace{1mm}%
+    }%
+
+    % ── Spell description ────────────────────────────────────────────────────
+    \noindent{\color{cardtext}\small <<entries>>}
+
+    % ── Footer (push to bottom) ──────────────────────────────────────────────
+    \vfill
+    {\color{metatext}\rule{\cardw}{0.4pt}}
     \vspace{0.5mm}
-
-    \ifthenelse{\equal{<<material_components>>}{}}{}{
-      \materialbox{<<material_components>>}
-      \vspace{0.5mm}
-    }
-
-    \cardbody{<<entries>>}
-
-    \bottombar{<<level_display>>}
-  }%
+    \noindent{\color{cardtext}\small\textbf{<<level_display>>}}
+  \end{minipage}%
 }
 \end{document}

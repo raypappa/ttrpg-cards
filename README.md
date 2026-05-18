@@ -99,10 +99,67 @@ ttrpg-cards/
 
 ## Card Sizes
 
-| Size | Dimensions | Description |
-|------|-----------|-------------|
-| MTG | 63 × 88 mm | Standard Magic: The Gathering card size |
-| 3×5 | 3 × 5 in | Vertical 3×5 inch card layout |
+| Size | Dimensions | Cards per page |
+|------|-----------|----------------|
+| MTG | 63.5 × 88.9 mm | 8 (4×2 grid) |
+| 3×5 | 76.2 × 127 mm | 4 (2×2 grid) |
+
+- All backgrounds should be hex #f2ebd9
+- All text should be #000000
+
+## Spell Card Layout
+
+Borders and boundaries grid lines should be #3bafb1
+
+Each spell card contains the following sections, top to bottom:
+
+1. **Title** — Spell name in large text across the top
+1. **Stats grid** (2×2 table):
+   - Top-left: Casting Time
+   - Top-right: Range
+   - Bottom-left: Components (V, S, M)
+   - Bottom-right: Duration
+1. **Material component** — Italic description of the material component (M), shown below the stats grid
+1. **Description** — Full spell text, including upcast ("At Higher Levels") rules where applicable
+1. **Footer** — Class list, spell level, and school of magic (e.g. "Paladin (Conquest) — 1st level Abjuration")
+
+Spells that exceed a single card's text capacity are split across multiple cards labeled `[1/2]`, `[2/2]`, etc.
+
+## Feat Card Layout
+
+Each feat card contains the following sections, top to bottom:
+
+1. **Title** — Feat name, left-aligned at the top
+2. **Prerequisite** — Shown below the title if one exists (e.g. "Prerequisite: Strength 13 or higher"); omitted if none
+3. **Description** — Full feat text including any ability score improvement notes
+
+Visual style:
+- Card background: `#F2EBD9` (warm parchment) — only background color used
+- Accent color: light purple (`#C9B8E8`) — applied to border, grid lines, and label text
+
+## Racial Feature Card Layout
+
+Each racial feature card contains the following sections, top to bottom:
+
+1. **Title** — Feature name at the top
+2. **Description** — Full feature text
+3. **Footer** — Race name at the bottom (e.g. "Elf")
+
+Visual style:
+- Card background: `#F2EBD9` (warm parchment) — only background color used
+- Accent color: light green (`#B8D9B8`) — applied to border, grid lines, and label text
+
+## Class Feature Card Layout
+
+Each class feature card contains the following sections, top to bottom:
+
+1. **Title** — Feature name at the top
+2. **Description** — Full feature text
+3. **Footer** — Class, subclass (if applicable), and level at the bottom (e.g. "Fighter — Battle Master, Level 3")
+
+Visual style:
+- Card background: `#F2EBD9` (warm parchment) — only background color used
+- Accent color: light blue (`#B8CDE8`) — applied to border, grid lines, and label text
 
 ## Data Source
 

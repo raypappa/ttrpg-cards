@@ -35,8 +35,39 @@ def _build_path(source: str, level: int) -> str:
     return f"{safe_src}/spells/{level}"
 
 
+def _load_class_index(data_dir: str) -> dict[str, set[str]]:
+    """Build a mapping of spell name → set of class names from sources.json.
+
+    Args:
+        data_dir: Path to 5etools data/spells directory.
+
+    Returns:
+        Dict mapping spell name to a set of class names that can cast it.
+    """
+    sources_path = os.path.join(data_dir, "sources.json")
+    if not os.path.exists(sources_path):
+        return {}
+
+    with open(sources_path, encoding="utf-8") as fh:
+        sources_data = json.load(fh)
+
+    index: dict[str, set[str]] = {}
+    for _src, spells_by_name in sources_data.items():
+        for spell_name, spell_meta in spells_by_name.items():
+            classes = {
+                c["name"] for c in spell_meta.get("class", []) if isinstance(c, dict)
+            }
+            if classes:
+                index.setdefault(spell_name, set()).update(classes)
+
+    return index
+
+
 def load_spells(data_dir: Optional[str] = None) -> list[dict]:
     """Load all spell JSON files from the 5etools data directory.
+
+    Also attaches a ``_classes`` key to each spell dict (set of class name
+    strings) sourced from ``sources.json``.
 
     Args:
         data_dir: Path to 5etools data/spells directory. Defaults to
@@ -49,9 +80,13 @@ def load_spells(data_dir: Optional[str] = None) -> list[dict]:
         base = Path(__file__).parent.parent.parent
         data_dir = os.path.join(base, "data", "5etools", "data", "spells")
 
+    class_index = _load_class_index(data_dir)
+
     spells = []
     source_files = sorted(
-        f for f in os.listdir(data_dir) if f.startswith("spells-") and f.endswith(".json")
+        f
+        for f in os.listdir(data_dir)
+        if f.startswith("spells-") and f.endswith(".json")
     )
     for sf in source_files:
         path = os.path.join(data_dir, sf)
@@ -59,6 +94,7 @@ def load_spells(data_dir: Optional[str] = None) -> list[dict]:
             data = json.load(fh)
         for spell in data.get("spell", []):
             spell["_source_file"] = sf
+            spell["_classes"] = class_index.get(spell.get("name", ""), set())
             spells.append(spell)
     return spells
 
@@ -67,18 +103,15 @@ def filter_spells(
     spells: list[dict],
     *,
     source: Optional[str] = None,
-    level: Optional[int] = None,
-    casting_time: Optional[str] = None,
-    school: Optional[str] = None,
+    spell_class: Optional[str] = None,
 ) -> list[dict]:
-    """Filter spells by criteria.
+    """Filter spells by source and/or class.
 
     Args:
         spells: Raw spell dicts (from load_spells).
         source: Filter to spell source abbreviation (e.g. "PHB").
-        level: Filter to spell level (0-9 or None for cantrips).
-        casting_time: Filter to casting time unit (e.g. "action", "bonus", "reaction").
-        school: Filter to school abbreviation (e.g. "C", "Ev").
+        spell_class: Filter to class name (e.g. "Wizard", "Paladin").
+                     Case-insensitive.
 
     Returns:
         Filtered list of spell dicts.
@@ -88,22 +121,13 @@ def filter_spells(
     if source is not None:
         result = [s for s in result if s.get("source") == source]
 
-    if level is not None:
-        result = [s for s in result if s.get("level") == level]
-
-    if casting_time is not None:
-        ct_lower = casting_time.lower()
-        filtered = []
-        for s in result:
-            spell_time = s.get("time", [])
-            for t in spell_time:
-                if isinstance(t, dict) and t.get("unit", "").lower() == ct_lower:
-                    filtered.append(s)
-                    break
-        result = filtered
-
-    if school is not None:
-        result = [s for s in result if s.get("school") == school.upper()]
+    if spell_class is not None:
+        cls_lower = spell_class.lower()
+        result = [
+            s
+            for s in result
+            if any(c.lower() == cls_lower for c in s.get("_classes", set()))
+        ]
 
     return result
 
@@ -118,6 +142,19 @@ def get_sources(spells: list[dict]) -> dict[str, int]:
     for s in spells:
         src = s.get("source", "Unknown")
         counts[src] = counts.get(src, 0) + 1
+    return counts
+
+
+def get_classes(spells: list[dict]) -> dict[str, int]:
+    """Get count of spells per class.
+
+    Returns:
+        Dict mapping class name to spell count.
+    """
+    counts: dict[str, int] = {}
+    for s in spells:
+        for cls in s.get("_classes", set()):
+            counts[cls] = counts.get(cls, 0) + 1
     return counts
 
 
@@ -148,4 +185,3 @@ def get_casting_times(spells: list[dict]) -> dict[str, int]:
                 unit = t.get("unit", "unknown")
                 counts[unit] = counts.get(unit, 0) + 1
     return counts
-
