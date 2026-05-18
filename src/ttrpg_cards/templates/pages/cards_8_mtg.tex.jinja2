@@ -83,7 +83,7 @@
     }%
     {\color{cardtext}\cardtextsize #7}
     \vfill
-    {\color{metatext}\rule{\linewidth}{1pt}}
+    \hspace*{-\tcbinnerleft}{\color{metatext}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
     \vspace{0.3mm}
     {\color{cardtext}\cardtextsize\textbf{#8}\hfill#9}
     \end{minipage}%
