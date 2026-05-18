@@ -64,9 +64,14 @@ def _strip_5etools_tags(text: str) -> str:
         inner = m.group(0)[1:-1]  # strip outer { }
         # {@tag display} or {@tag ref|display} — last segment is display text
         parts = inner.split("|")
-        # First part is "@tag value", rest are modifiers; last is display
+        # {@filter displayText|filterType|param=value...}
+        # Display is the first argument after @filter, not the last segment
+        first = parts[0]
+        if first.startswith("@filter"):
+            return first.split(None, 1)[-1].strip()
+        # For all other tags: last segment is display
         display = (
-            parts[-1].strip() if len(parts) > 1 else parts[0].split(None, 1)[-1].strip()
+            parts[-1].strip() if len(parts) > 1 else first.split(None, 1)[-1].strip()
         )
         return display
 
