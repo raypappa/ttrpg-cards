@@ -1,7 +1,8 @@
-\providecommand{\statlabel}[1]{{\color{metatext}\textbf{\small #1}}\par}
-\providecommand{\statvalue}[1]{{\color{cardtext}\small #1}}
+\providecommand{\cardtextsize}{\fontsize{6.5pt}{8pt}\selectfont}
+\providecommand{\statlabel}[1]{{\color{metatext}\textbf{\fontsize{7pt}{8.5pt}\selectfont #1}}\par}
+\providecommand{\statvalue}[1]{{\color{cardtext}\cardtextsize #1}}
 \begin{minipage}[t][\cardinnerh][t]{\linewidth}%
-\begin{center}\large\textbf{\color{cardtext}<< name >>}\end{center}
+\begin{center}\small\textbf{\color{cardtext}<< name >>}\end{center}
 \vspace{-2mm}
 \renewcommand{\arraystretch}{1.2}
 \arrayrulecolor{cardborder}%
@@ -20,12 +21,12 @@
 \end{tabularx}
 \vspace{0.5mm}
 \ifthenelse{\equal{<< material >>}{}}{}{%
-  {\color{cardtext}\small\textit{<< material >>}}\par\vspace{-1mm}%
+  {\color{cardtext}\cardtextsize\textit{<< material >>}}\par\vspace{-1mm}%
   \hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}\par\vspace{0.2mm}%
 }%
-{\color{cardtext}\small << entries >>}
+{\color{cardtext}\cardtextsize << entries >>}
 \vfill
 \hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
 \vspace{0.3mm}
-{\color{cardtext}\small\textbf{<< footer >>}\hfill<< level >>}
+{\color{cardtext}\cardtextsize\textbf{<< footer >>}\hfill<< level >>}
 \end{minipage}%
