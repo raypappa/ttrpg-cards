@@ -61,9 +61,10 @@
     \vspace{0.5mm}
     \renewcommand{\arraystretch}{0.85}
     \arrayrulecolor{metatext}%
+    \setlength{\tabcolsep}{0pt}%
     \hspace*{-\tcbinnerleft}%
-    \begin{tabularx}{\dimexpr\linewidth+2\tcbinnerleft\relax}{|>{\raggedright\arraybackslash}X%
-                    |>{\raggedright\arraybackslash}X|}
+    \begin{tabularx}{\dimexpr\linewidth+2\tcbinnerleft\relax}{|>{\hspace{2pt}\raggedright\arraybackslash}X%
+                    |>{\hspace{2pt}\raggedright\arraybackslash}X<{\hspace{2pt}}|}
     \hline
     \statlabel{Casting Time}\statvalue{#2} &
     \statlabel{Range}\statvalue{#3} \\
