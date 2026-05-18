@@ -187,89 +187,89 @@ def render_card(
     )
 
 
+class _SlotProxy:
+    """Attribute-access wrapper around a slot dict for use in Jinja2 templates."""
+
+    def __init__(self, d: dict) -> None:
+        self._d = d
+
+    def __getattr__(self, item: str) -> str:
+        try:
+            return self._d[item]
+        except KeyError:
+            raise AttributeError(item)
+
+
+def _spell_to_slot(sp: Spell) -> _SlotProxy:
+    """Convert a Spell model to a template slot dict."""
+
+    def _level_bar(s: Spell) -> str:
+        if s.level == 0:
+            return s.school_display()
+        suffix = (
+            "st"
+            if s.level == 1
+            else "nd"
+            if s.level == 2
+            else "rd"
+            if s.level == 3
+            else "th"
+        )
+        return f"{s.level}{suffix} level {s.school_display()}"
+
+    m_text = ""
+    if isinstance(sp.components.m, str) and sp.components.m not in ("", "false"):
+        m_text = sp.components.m
+
+    return _SlotProxy(
+        {
+            "name": _escape_latex(sp.name),
+            "time": _escape_latex(sp.display_time()),
+            "range": _escape_latex(sp.display_range()),
+            "components": _escape_latex(sp.components.display()),
+            "duration": _escape_latex(
+                sp.duration[0].display() if sp.duration else "Special"
+            ),
+            "material": _escape_latex(m_text) if m_text else "",
+            "entries": _clean_entries(sp.entries),
+            "footer": _escape_latex(_level_bar(sp)),
+        }
+    )
+
+
+def render_document(
+    all_spells: List[Spell],
+    size: CardSize,
+) -> str:
+    """Render a complete multi-page LaTeX document for all spells.
+
+    Spells are chunked into pages (8 per page for MTG, 4 for 3×5).
+    The last page is padded with blank slots as needed.
+
+    Args:
+        all_spells: All spell models to include, in desired order.
+        size: Card size (MTG or 3×5).
+
+    Returns:
+        Complete multi-page LaTeX document as a string.
+    """
+    template_name = get_page_template_path(size)
+    capacity = 8 if size == CardSize.MTG else 4
+
+    # Build list of pages; each page is a list of _SlotProxy (length <= capacity)
+    pages: list = []
+    for i in range(0, len(all_spells), capacity):
+        chunk = all_spells[i : i + capacity]
+        pages.append([_spell_to_slot(sp) for sp in chunk])
+
+    return _jinja_env.get_template(template_name).render(pages=pages)
+
+
+# Keep render_page as a compatibility shim (renders a single page as a full doc)
 def render_page(
     spells: List[Spell],
     size: CardSize,
     grouping: str = "",
 ) -> str:
-    """Render a page of multiple spell cards (for printing).
-
-    Always pads to full page capacity (8 for MTG, 4 for 3×5).
-    Missing card slots render as blank cards.
-
-    Args:
-        spells: List of spell models to place on one page (may be fewer than page capacity).
-        size: Card size (MTG or 3×5).
-        grouping: Directory grouping string.
-
-    Returns:
-        Complete page LaTeX document as a string.
-    """
-    template_name = get_page_template_path(size)
-
-    # Determine page capacity
-    capacity = 8 if size == CardSize.MTG else 4
-
-    def _level_bar(sp: Spell) -> str:
-        """Build footer text: 'Cantrip Evocation' or '1st level Abjuration'."""
-        if sp.level == 0:
-            return sp.school_display()
-        suffix = (
-            "st"
-            if sp.level == 1
-            else "nd"
-            if sp.level == 2
-            else "rd"
-            if sp.level == 3
-            else "th"
-        )
-        return f"{sp.level}{suffix} level {sp.school_display()}"
-
-    def _pad_slot(idx: int):
-        if idx < len(spells):
-            sp = spells[idx]
-            m_text = ""
-            if isinstance(sp.components.m, str) and sp.components.m not in (
-                "",
-                "false",
-            ):
-                m_text = sp.components.m
-            return {
-                "name": _escape_latex(sp.name),
-                "time": _escape_latex(sp.display_time()),
-                "range": _escape_latex(sp.display_range()),
-                "components": _escape_latex(sp.components.display()),
-                "duration": _escape_latex(
-                    sp.duration[0].display() if sp.duration else "Special"
-                ),
-                "material": _escape_latex(m_text) if m_text else "",
-                "entries": _clean_entries(sp.entries),
-                "footer": _escape_latex(_level_bar(sp)),
-            }
-        else:
-            return {
-                "name": "",
-                "time": "",
-                "range": "",
-                "components": "",
-                "duration": "",
-                "material": "",
-                "entries": "",
-                "footer": "",
-            }
-
-    # Build 8 or 4 slots
-    context = {}
-    for i in range(capacity):
-        slot = _pad_slot(i)
-        n = i + 1
-        context[f"name{n}"] = slot["name"]
-        context[f"time{n}"] = slot["time"]
-        context[f"range{n}"] = slot["range"]
-        context[f"components{n}"] = slot["components"]
-        context[f"duration{n}"] = slot["duration"]
-        context[f"material{n}"] = slot["material"]
-        context[f"entries{n}"] = slot["entries"]
-        context[f"footer{n}"] = slot["footer"]
-
-    return _jinja_env.get_template(template_name).render(**context)
+    """Render a single-page LaTeX document (compatibility shim over render_document)."""
+    return render_document(spells, size)

@@ -5,7 +5,7 @@ from __future__ import annotations
 import click
 
 from .data_loader import load_spells, get_sources, get_classes
-from .generator import generate_spells, generate_pages
+from .generator import generate_spells
 from .models import CardSize
 from .templates import get_available_sizes
 
@@ -82,7 +82,7 @@ def info(ctx: click.Context) -> None:
     "--output-dir",
     type=click.Path(),
     default="cards",
-    help="Output directory for .tex files",
+    help="Output directory for generated files",
 )
 @click.option(
     "--dry-run",
@@ -98,10 +98,10 @@ def spells(
     output_dir: str,
     dry_run: bool,
 ) -> None:
-    """Generate spell cards."""
+    """Generate spell cards as a single PDF."""
     card_size = CardSize(size)
 
-    generated = generate_spells(
+    result = generate_spells(
         data_dir=ctx.obj.get("data_dir"),
         output_dir=output_dir,
         size=card_size,
@@ -110,69 +110,9 @@ def spells(
         dry_run=dry_run,
     )
 
-    if generated:
+    if result:
         click.echo()
-        click.echo(f"Generated {len(generated)} card(s).")
-
-
-@main.command()
-@click.option(
-    "-s",
-    "--size",
-    "size",
-    type=click.Choice([s.value for s in get_available_sizes()]),
-    default="mtg",
-    help="Card size (default: mtg)",
-)
-@click.option(
-    "--source",
-    type=str,
-    default=None,
-    help="Filter by source abbreviation (e.g. PHB)",
-)
-@click.option(
-    "--class",
-    "spell_class",
-    type=str,
-    default=None,
-    help="Filter by class name (e.g. Wizard, Paladin)",
-)
-@click.option(
-    "-o",
-    "--output-dir",
-    type=click.Path(),
-    default="cards",
-    help="Output directory for .tex page files",
-)
-@click.option(
-    "--dry-run",
-    is_flag=True,
-    help="Print what would be done without writing files",
-)
-@click.pass_context
-def pages(
-    ctx: click.Context,
-    size: str,
-    source: str | None,
-    spell_class: str | None,
-    output_dir: str,
-    dry_run: bool,
-) -> None:
-    """Generate multi-card page layouts (8 MTG or 4 3×5 per page)."""
-    card_size = CardSize(size)
-
-    generated = generate_pages(
-        data_dir=ctx.obj.get("data_dir"),
-        output_dir=output_dir,
-        size=card_size,
-        source=source,
-        spell_class=spell_class,
-        dry_run=dry_run,
-    )
-
-    if generated:
-        click.echo()
-        click.echo(f"Generated {len(generated)} card references across page files.")
+        click.echo(f"Done — {len(result)} spell(s).")
 
 
 if __name__ == "__main__":

@@ -8,9 +8,9 @@ import shutil
 import subprocess
 from typing import List, Optional
 
-from .data_loader import load_spells, filter_spells, _build_path
+from .data_loader import load_spells, filter_spells
 from .models import CardSize, Components, Range, ScalingLevelDice, Spell
-from .templates import render_card, render_page
+from .templates import render_card, render_document
 
 try:
     from rvid.tex_runner import make_pdf_as_bytestream
@@ -24,109 +24,6 @@ _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
 def _chunk(lst: list, size: int) -> list[list]:
     """Split a list into chunks of the given size."""
     return [lst[i : i + size] for i in range(0, len(lst), size)]
-
-
-def generate_pages(
-    data_dir: Optional[str] = None,
-    output_dir: str = "cards",
-    *,
-    size: CardSize = CardSize.MTG,
-    source: Optional[str] = None,
-    spell_class: Optional[str] = None,
-    dry_run: bool = False,
-) -> List[tuple[Spell, str]]:
-    """Generate page layout PDFs (multiple cards per page).
-
-    Args:
-        data_dir: Path to 5etools spell data directory.
-        output_dir: Directory to write page .tex files.
-        size: Card size (MTG or 3×5).
-        source: Filter by source (e.g. "PHB").
-        spell_class: Filter by class name (e.g. "Wizard", "Paladin").
-        dry_run: If True, print what would be done without writing files.
-
-    Returns:
-        List of (Spell, tex_path) tuples for all generated cards.
-    """
-    raw_spells = load_spells(data_dir)
-    filtered = filter_spells(raw_spells, source=source, spell_class=spell_class)
-
-    if not filtered:
-        print("No spells match the given filters.")
-        return []
-
-    print(f"Found {len(filtered)} spells")
-
-    # Group by level → source → casting_time
-    groups: dict[int, dict[str, dict[str, list[dict]]]] = {}
-    for s in filtered:
-        src = s.get("source", "Unknown")
-        lvl = s.get("level", 0)
-        ct = _get_casting_time_key(s)
-        groups.setdefault(lvl, {}).setdefault(src, {}).setdefault(ct, []).append(s)
-
-    cp_page = _CARDS_PER_PAGE[size]
-    generated: List[tuple[Spell, str]] = []
-    total_pages = 0
-
-    for lvl in sorted(groups.keys()):
-        for src in sorted(groups[lvl].keys()):
-            for ct in sorted(groups[lvl][src].keys()):
-                spells_in_group = groups[lvl][src][ct]
-                if not spells_in_group:
-                    continue
-
-                dirname = _build_path(src, lvl)
-                out_path = os.path.join(output_dir, dirname)
-
-                # Convert to models
-                models: List[Spell] = [_spell_to_model(sp) for sp in spells_in_group]
-
-                # Split into chunks for page layout
-                pages = _chunk(models, cp_page)
-                total_pages += len(pages)
-
-                for page_idx, page_spells in enumerate(pages, 1):
-                    page_name = f"page_{page_idx:02d}.tex"
-                    full_path = os.path.join(out_path, page_name)
-                    grouping = f"{src}/{lvl}/{ct}/"
-
-                    if dry_run:
-                        print(f"  [dry run] {full_path}")
-                        generated.extend((sp, full_path) for sp in page_spells)
-                        continue
-
-                    os.makedirs(out_path, exist_ok=True)
-
-                    latex = render_page(
-                        spells=page_spells,
-                        size=size,
-                        grouping=grouping,
-                    )
-
-                    with open(full_path, "w", encoding="utf-8") as fh:
-                        fh.write(latex)
-
-                    generated.extend((sp, full_path) for sp in page_spells)
-                    if page_idx <= 2 or page_idx == len(pages):
-                        print(f"  ✓ {full_path}")
-
-    pdf_paths = []
-    for _spell, tex_path in generated:
-        base, _ = os.path.splitext(tex_path)
-        pdf_path = base + ".pdf"
-        pdf_paths.append(pdf_path)
-
-    total_pdf = sum(
-        1 for _s, tp in generated if render_pdf(tp, output_dir=output_dir) is not None
-    )
-    if total_pdf:
-        print(f"Rendered {total_pdf} card(s) to PDF in {output_dir}/")
-
-    print(
-        f"Generated {len(generated)} spell references in {total_pages} page files in {output_dir}/"
-    )
-    return generated
 
 
 def render_pdf(
@@ -386,6 +283,21 @@ def _spell_to_model(raw: dict) -> Spell:
     )
 
 
+def _output_stem(
+    output_dir: str,
+    source: Optional[str],
+    spell_class: Optional[str],
+) -> str:
+    """Derive output file stem (no extension) from filters."""
+    parts = []
+    if source:
+        parts.append(source.lower())
+    if spell_class:
+        parts.append(spell_class.lower().replace(" ", "_"))
+    name = "_".join(parts) if parts else "spells"
+    return os.path.join(output_dir, name)
+
+
 def generate_spells(
     data_dir: Optional[str] = None,
     output_dir: str = "cards",
@@ -394,19 +306,22 @@ def generate_spells(
     source: Optional[str] = None,
     spell_class: Optional[str] = None,
     dry_run: bool = False,
-) -> List[tuple[Spell, str]]:
-    """Generate spell card LaTeX files.
+) -> List[Spell]:
+    """Generate a single multi-page PDF containing all matching spell cards.
+
+    Spells are sorted by level then name. All pages are packed into one
+    LaTeX document and compiled to a single PDF.
 
     Args:
         data_dir: Path to 5etools spell data directory.
-        output_dir: Directory to write LaTeX files.
+        output_dir: Directory to write the output files.
         size: Card size (MTG or 3×5).
-        source: Filter by source (e.g. "PHB").
+        source: Filter by source abbreviation (e.g. "PHB").
         spell_class: Filter by class name (e.g. "Wizard", "Paladin").
         dry_run: If True, print what would be done without writing files.
 
     Returns:
-        List of (Spell, tex_path) tuples for all generated cards.
+        List of Spell models that would be (or were) included.
     """
     raw_spells = load_spells(data_dir)
     filtered = filter_spells(raw_spells, source=source, spell_class=spell_class)
@@ -415,69 +330,33 @@ def generate_spells(
         print("No spells match the given filters.")
         return []
 
-    print(f"Found {len(filtered)} spells")
-
-    # Group by level → source → casting_time for directory structure
-    groups: dict[int, dict[str, dict[str, list[dict]]]] = {}
-    for s in filtered:
-        src = s.get("source", "Unknown")
-        lvl = s.get("level", 0)
-        ct = _get_casting_time_key(s)
-        groups.setdefault(lvl, {}).setdefault(src, {}).setdefault(ct, []).append(s)
-
+    # Sort by level, then name
+    filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
+    models: List[Spell] = [_spell_to_model(s) for s in filtered]
     cp_page = _CARDS_PER_PAGE[size]
-    generated: List[tuple[Spell, str]] = []
-    total_pages = 0
+    total_pages = (len(models) + cp_page - 1) // cp_page
 
-    for lvl in sorted(groups.keys()):
-        for src in sorted(groups[lvl].keys()):
-            for ct in sorted(groups[lvl][src].keys()):
-                spells_in_group = groups[lvl][src][ct]
-                if not spells_in_group:
-                    continue
+    stem = _output_stem(output_dir, source, spell_class)
+    tex_path = stem + ".tex"
+    pdf_path = stem + ".pdf"
 
-                dirname = _build_path(src, lvl)
-                out_path = os.path.join(output_dir, dirname)
+    print(f"Found {len(models)} spells → {total_pages} page(s)")
 
-                # Convert to models
-                models: List[Spell] = [_spell_to_model(sp) for sp in spells_in_group]
+    if dry_run:
+        print(f"  [dry run] would write {tex_path}")
+        print(f"  [dry run] would compile {pdf_path}")
+        return models
 
-                # Split into chunks for page layout
-                pages = _chunk(models, cp_page)
-                total_pages += len(pages)
+    os.makedirs(output_dir, exist_ok=True)
+    latex = render_document(models, size)
+    with open(tex_path, "w", encoding="utf-8") as fh:
+        fh.write(latex)
+    print(f"  ✓ {tex_path}")
 
-                for page_idx, page_spells in enumerate(pages, 1):
-                    page_name = f"page_{page_idx:02d}.tex"
-                    full_path = os.path.join(out_path, page_name)
-                    grouping = f"{src}/{lvl}/{ct}/"
+    result = render_pdf(tex_path, output_dir=output_dir)
+    if result:
+        print(f"  ✓ {result}")
+    else:
+        print(f"  ✗ PDF compilation failed — check {tex_path}")
 
-                    if dry_run:
-                        print(f"  [dry run] {full_path}")
-                        generated.extend((sp, full_path) for sp in page_spells)
-                        continue
-
-                    os.makedirs(out_path, exist_ok=True)
-
-                    latex = render_page(
-                        spells=page_spells,
-                        size=size,
-                        grouping=grouping,
-                    )
-
-                    with open(full_path, "w", encoding="utf-8") as fh:
-                        fh.write(latex)
-
-                    generated.extend((sp, full_path) for sp in page_spells)
-                    if page_idx <= 2 or page_idx == len(pages):
-                        print(f"  ✓ {full_path}")
-
-    total_pdf = sum(
-        1 for _s, tp in generated if render_pdf(tp, output_dir=output_dir) is not None
-    )
-    if total_pdf:
-        print(f"Rendered {total_pdf} card(s) to PDF in {output_dir}/")
-
-    print(
-        f"Generated {len(generated)} spell references in {total_pages} page files in {output_dir}/"
-    )
-    return generated
+    return models
