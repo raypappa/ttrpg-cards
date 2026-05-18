@@ -10,7 +10,12 @@ from typing import List, Optional
 
 from .data_loader import load_spells, filter_spells
 from .models import CardSize, CardType, Components, Range, ScalingLevelDice, Spell
-from .templates import render_document, _clean_entries, _slots_for_spell
+from .templates import (
+    render_document,
+    _clean_entries,
+    _effective_char_count,
+    _slots_for_spell,
+)
 
 
 # Cards per page for layout generation
@@ -19,8 +24,8 @@ _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
 # Overflow thresholds keyed by (CardSize, has_material_component)
 # With-material entries consume vertical space for italic text + rule, so threshold is lower.
 _MAX_ENTRIES_CHARS: dict[tuple[CardSize, CardType], int] = {
-    (CardSize.MTG, CardType.SPELL): 600,
-    (CardSize.MTG, CardType.SPELL_WITH_MATERIAL): 500,
+    (CardSize.MTG, CardType.SPELL): 700,
+    (CardSize.MTG, CardType.SPELL_WITH_MATERIAL): 650,
     (CardSize.THREE_BY_FIVE, CardType.SPELL): 1600,
     (CardSize.THREE_BY_FIVE, CardType.SPELL_WITH_MATERIAL): 1400,
 }
@@ -343,9 +348,9 @@ def generate_spells(
         for m in models:
             ct = _card_type(m)
             max_chars = _MAX_ENTRIES_CHARS[(size, ct)]
-            entries_len = len(_clean_entries(m.entries))
+            entries_len = _effective_char_count(_clean_entries(m.entries))
             if entries_len > max_chars:
-                skipped.append(f"  {m.name} ({entries_len} chars)")
+                skipped.append(f"  {m.name} ({entries_len:.1f} eff chars)")
             else:
                 kept.append(m)
         if skipped:
