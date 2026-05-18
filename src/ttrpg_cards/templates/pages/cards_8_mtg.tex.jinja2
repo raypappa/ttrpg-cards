@@ -45,8 +45,9 @@
 
 \newlength{\tcbinnerleft}\setlength{\tcbinnerleft}{1.5mm}
 
-\newcommand{\statlabel}[1]{{\color{metatext}\textbf{\tiny #1}}\par}
-\newcommand{\statvalue}[1]{{\color{cardtext}\tiny #1}}
+\newcommand{\cardtextsize}{\fontsize{6.5pt}{8pt}\selectfont}
+\newcommand{\statlabel}[1]{{\color{metatext}\textbf{\cardtextsize #1}}\par}
+\newcommand{\statvalue}[1]{{\color{cardtext}\cardtextsize #1}}
 
 %% \spellcard{name}{time}{range}{comp}{dur}{material}{entries}{school}{level}
 \newcommand{\spellcard}[9]{%
@@ -55,7 +56,7 @@
     colback=cardbg, colframe=cardborder,
     boxrule=1.5pt, arc=2mm,
     boxsep=0mm, left=1.5mm, right=1.5mm, top=1.5mm, bottom=1.5mm,
-    fontupper=\tiny\color{cardtext},
+    fontupper=\fontsize{6.5pt}{8pt}\selectfont\color{cardtext},
     valign=top,
   ]%
     \begin{minipage}[t][\cardinnerh][t]{\linewidth}%
@@ -77,13 +78,13 @@
     \end{tabularx}
     \vspace{0.5mm}
     \ifthenelse{\equal{#6}{}}{}{%
-      {\color{cardtext}\tiny\textit{#6}}\par\vspace{0.5mm}%
+      {\color{cardtext}\cardtextsize\textit{#6}}\par\vspace{0.5mm}%
     }%
-    {\color{cardtext}\tiny #7}
+    {\color{cardtext}\cardtextsize #7}
     \vfill
     {\color{metatext}\rule{\linewidth}{0.4pt}}
     \vspace{0.3mm}
-    {\color{cardtext}\tiny\textbf{#8}\hfill#9}
+    {\color{cardtext}\cardtextsize\textbf{#8}\hfill#9}
     \end{minipage}%
   \end{tcolorbox}%
 }
