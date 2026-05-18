@@ -10,11 +10,14 @@ from typing import List, Optional
 
 from .data_loader import load_spells, filter_spells
 from .models import CardSize, Components, Range, ScalingLevelDice, Spell
-from .templates import render_card, render_document
+from .templates import render_card, render_document, _clean_entries
 
 
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
+
+# Overflow threshold for MTG cards (matching templates/__init__.py)
+_MAX_ENTRIES_CHARS = {CardSize.MTG: 1050, CardSize.THREE_BY_FIVE: 1600}
 
 
 def _chunk(lst: list, size: int) -> list[list]:
@@ -280,18 +283,15 @@ def _output_stem(
 
 
 def generate_spells(
-    data_dir: Optional[str] = None,
+    data_dir: str | None = None,
     output_dir: str = "cards",
-    *,
     size: CardSize = CardSize.MTG,
-    source: Optional[str] = None,
-    spell_class: Optional[str] = None,
+    source: str | None = None,
+    spell_class: str | None = None,
     dry_run: bool = False,
+    skip_overflow: bool = False,
 ) -> List[Spell]:
-    """Generate a single multi-page PDF containing all matching spell cards.
-
-    Spells are sorted by level then name. All pages are packed into one
-    LaTeX document and compiled to a single PDF.
+    """Load, filter, and render spells to a multi-page PDF.
 
     Args:
         data_dir: Path to 5etools spell data directory.
@@ -300,6 +300,7 @@ def generate_spells(
         source: Filter by source abbreviation (e.g. "PHB").
         spell_class: Filter by class name (e.g. "Wizard", "Paladin").
         dry_run: If True, print what would be done without writing files.
+        skip_overflow: If True, drop spells whose entries exceed one card.
 
     Returns:
         List of Spell models that would be (or were) included.
@@ -314,6 +315,23 @@ def generate_spells(
     # Sort by level, then name
     filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
     models: List[Spell] = [_spell_to_model(s) for s in filtered]
+
+    # Skip spells that would overflow when skip_overflow is set
+    if skip_overflow and size == CardSize.MTG:
+        max_chars = _MAX_ENTRIES_CHARS[size]
+        kept: list[Spell] = []
+        skipped: list[str] = []
+        for m in models:
+            entries_len = len(_clean_entries(m.entries))
+            if entries_len > max_chars:
+                skipped.append(f"  {m.name} ({entries_len} chars)")
+            else:
+                kept.append(m)
+        if skipped:
+            print(f"Skipping {len(skipped)} spell(s) that exceed one card:")
+            for s in skipped:
+                print(s)
+        models = kept
 
     stem = _output_stem(output_dir, source, spell_class, size)
     tex_path = stem + ".tex"

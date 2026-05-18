@@ -89,6 +89,11 @@ def info(ctx: click.Context) -> None:
     is_flag=True,
     help="Print what would be done without writing files",
 )
+@click.option(
+    "--skip-overflow",
+    is_flag=True,
+    help="Drop spells that overflow one MTG card instead of splitting",
+)
 @click.pass_context
 def spells(
     ctx: click.Context,
@@ -97,6 +102,7 @@ def spells(
     spell_class: str | None,
     output_dir: str,
     dry_run: bool,
+    skip_overflow: bool,
 ) -> None:
     """Generate spell cards as a single PDF."""
     card_size = CardSize(size)
@@ -108,6 +114,7 @@ def spells(
         source=source,
         spell_class=spell_class,
         dry_run=dry_run,
+        skip_overflow=skip_overflow,
     )
 
     if result:
