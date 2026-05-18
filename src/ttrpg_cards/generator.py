@@ -12,10 +12,6 @@ from .data_loader import load_spells, filter_spells
 from .models import CardSize, Components, Range, ScalingLevelDice, Spell
 from .templates import render_card, render_document
 
-try:
-    from rvid.tex_runner import make_pdf_as_bytestream
-except ImportError:  # pragma: no cover
-    make_pdf_as_bytestream = None  # type: ignore[assignment]
 
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
@@ -30,7 +26,7 @@ def render_pdf(
     tex_path: str,
     output_dir: str = "cards",
 ) -> Optional[str]:
-    """Render a single .tex file to PDF via rvid.tex-runner (fallback: xelatex).
+    """Render a single .tex file to PDF via xelatex.
 
     Args:
         tex_path: Path to the .tex file.
@@ -39,41 +35,22 @@ def render_pdf(
     Returns:
         Path to the generated PDF, or None if rendering failed.
     """
-    # Derive PDF path from tex path (replace .tex with .pdf in-place)
     pdf_output = tex_path.replace(".tex", ".pdf")
 
     pdf_dir = os.path.dirname(pdf_output)
     if pdf_dir:
         os.makedirs(pdf_dir, exist_ok=True)
 
-    if make_pdf_as_bytestream is not None:
-        try:
-            with open(tex_path, "r", encoding="utf-8") as fh:
-                tex_content = fh.read()
-
-            pdf_bytes = make_pdf_as_bytestream(tex_content, [], silent=True)
-
-            with open(pdf_output, "wb") as fh:
-                fh.write(pdf_bytes)
-
-            return pdf_output
-        except RuntimeError:
-            # rvid raises RuntimeError on non-zero xelatex exit even when PDF
-            # is partially generated.  Fall back to direct compilation.
-            pass
-
-    # Fallback: compile via subprocess + xelatex
-    tex_dir = os.path.dirname(tex_path)
+    tex_dir = os.path.dirname(tex_path) or "."
     base_name = os.path.basename(tex_path).replace(".tex", "")
-    tex_file = os.path.join(tex_dir, os.path.basename(tex_path))
 
-    result = subprocess.run(
+    subprocess.run(
         [
             "xelatex",
             "-interaction=nonstopmode",
             "-output-directory",
-            tex_dir or ".",
-            tex_file,
+            tex_dir,
+            tex_path,
         ],
         capture_output=True,
         text=True,

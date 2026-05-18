@@ -24,6 +24,7 @@
 \usepackage{calc}
 \usepackage{array}
 \usepackage{tabularx}
+\usepackage{colortbl}
 \usepackage{ifthen}
 \usepackage{tikz}
 
@@ -40,6 +41,8 @@
 %% 0.25" = 6.35mm page margins (grid anchored top-left, not centred)
 \newlength{\cleft}\setlength{\cleft}{6.35mm}
 \newlength{\ctop}\setlength{\ctop}{6.35mm}
+
+\newlength{\tcbinnerleft}\setlength{\tcbinnerleft}{2mm}
 
 \newcommand{\statlabel}[1]{{\color{metatext}\textbf{\small #1}}\par}
 \newcommand{\statvalue}[1]{{\color{cardtext}\small #1}}
@@ -59,8 +62,9 @@
     {\color{metatext}\rule{\linewidth}{0.4pt}}
     \vspace{1mm}
     \renewcommand{\arraystretch}{1.0}
-    \noindent
-    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X%
+    \arrayrulecolor{metatext}%
+    \hspace*{-\tcbinnerleft}%
+    \begin{tabularx}{\dimexpr\linewidth+2\tcbinnerleft\relax}{|>{\raggedright\arraybackslash}X%
                     |>{\raggedright\arraybackslash}X|}
     \hline
     \statlabel{Casting Time}\statvalue{#2} &
