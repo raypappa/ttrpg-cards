@@ -287,6 +287,7 @@ def _output_stem(
     output_dir: str,
     source: Optional[str],
     spell_class: Optional[str],
+    size: Optional[CardSize] = None,
 ) -> str:
     """Derive output file stem (no extension) from filters."""
     parts = []
@@ -294,6 +295,8 @@ def _output_stem(
         parts.append(source.lower())
     if spell_class:
         parts.append(spell_class.lower().replace(" ", "_"))
+    if size is not None:
+        parts.append(size.value)
     name = "_".join(parts) if parts else "spells"
     return os.path.join(output_dir, name)
 
@@ -336,7 +339,7 @@ def generate_spells(
     cp_page = _CARDS_PER_PAGE[size]
     total_pages = (len(models) + cp_page - 1) // cp_page
 
-    stem = _output_stem(output_dir, source, spell_class)
+    stem = _output_stem(output_dir, source, spell_class, size)
     tex_path = stem + ".tex"
     pdf_path = stem + ".pdf"
 
