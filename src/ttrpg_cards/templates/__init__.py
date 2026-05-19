@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, List, Optional
 from fontTools.ttLib import TTFont
 from jinja2 import Environment, FileSystemLoader
 
-from ..models import CardSize, CardType, Spell
+from ..models import CardSize, CardType, Spell, Feat
 
 if TYPE_CHECKING:
     pass
@@ -213,7 +213,165 @@ _INTERIOR_TEMPLATES: dict[tuple[CardSize, CardType], str] = {
         CardSize.THREE_BY_FIVE,
         CardType.SPELL_WITH_MATERIAL,
     ): "spells/card_interior_spell_has_component.tex.jinja2",
+    (CardSize.MTG, CardType.FEAT): "feats/card_interior_feat.tex.jinja2",
+    (CardSize.THREE_BY_FIVE, CardType.FEAT): "feats/card_interior_feat.tex.jinja2",
 }
+
+# Feat card templates (single card per page)
+_FEAT_UNIFIED_TEMPLATE: dict[CardSize, str] = {
+    CardSize.MTG: "feats/feat_card_mtg.tex.jinja2",
+    CardSize.THREE_BY_FIVE: "feats/feat_card_3x5.tex.jinja2",
+}
+
+# Feat page templates (multi-card per page)
+_FEAT_PAGE_TEMPLATE_MTG = "pages/cards_8_mtg_feat.tex.jinja2"
+_FEAT_PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5_feat.tex.jinja2"
+
+_ABILITY_NAMES = {
+    "str": "Strength",
+    "dex": "Dexterity",
+    "con": "Constitution",
+    "int": "Intelligence",
+    "wis": "Wisdom",
+    "cha": "Charisma",
+}
+
+
+def _format_prerequisite(prereq: list) -> str:
+    """Format a feat prerequisite list into a display string."""
+    parts = []
+    for p in prereq:
+        if isinstance(p, dict):
+            if "other" in p:
+                parts.append(str(p["other"]))
+            elif "level" in p:
+                level = p["level"]
+                if isinstance(level, dict):
+                    cls_name = level.get("class", {}).get("name", "")
+                    lvl = level.get("level", "")
+                    parts.append(f"{cls_name} {lvl}+")
+                else:
+                    parts.append(f"Level {level}+")
+            elif "race" in p:
+                for r in p["race"]:
+                    if isinstance(r, dict):
+                        name = r.get("name", "")
+                        subrace = r.get("subrace", "")
+                        if subrace and subrace != name:
+                            parts.append(f"{subrace} {name}")
+                        else:
+                            parts.append(name.capitalize())
+            elif "ability" in p:
+                for a in p["ability"]:
+                    if isinstance(a, dict):
+                        for abil, val in a.items():
+                            abil_name = _ABILITY_NAMES.get(abil, abil.capitalize())
+                            parts.append(f"{abil_name} {val}+")
+            elif "proficiency" in p:
+                for prof in p["proficiency"]:
+                    if isinstance(prof, dict):
+                        for k, v in prof.items():
+                            parts.append(f"{v.title()} proficiency")
+            elif "spellcasting" in p or "spellcastingFeature" in p:
+                parts.append("Spellcasting ability")
+            elif "spellcasting2020" in p:
+                parts.append("Spellcasting ability")
+            elif "campaign" in p:
+                camps = p["campaign"]
+                if isinstance(camps, list):
+                    for c in camps:
+                        parts.append(f"Campaign: {c}")
+            elif "feat" in p:
+                for f in p["feat"]:
+                    # feat format: "name|source|display"
+                    display = f.split("|")[-1] if isinstance(f, str) else str(f)
+                    parts.append(display.title())
+            elif "background" in p:
+                for b in p["background"]:
+                    if isinstance(b, dict):
+                        parts.append(b.get("name", ""))
+    return "; ".join(parts)
+
+
+def _format_ability(ability: list) -> str:
+    """Format a feat ability score increase into a display string."""
+    parts = []
+    for a in ability:
+        if isinstance(a, dict):
+            if "choose" in a:
+                choose = a["choose"]
+                if isinstance(choose, dict):
+                    amount = choose.get("amount", 1)
+                    from_list = choose.get("from", [])
+                    if len(from_list) == 6:
+                        parts.append(f"+{amount} to any ability score")
+                    elif len(from_list) == 2:
+                        first = _ABILITY_NAMES.get(
+                            from_list[0], from_list[0].capitalize()
+                        )
+                        second = _ABILITY_NAMES.get(
+                            from_list[1], from_list[1].capitalize()
+                        )
+                        parts.append(f"+{amount} to {first} or {second}")
+                    else:
+                        names = ", ".join(
+                            _ABILITY_NAMES.get(s, s.capitalize()) for s in from_list
+                        )
+                        parts.append(f"+{amount} to {names}")
+            else:
+                for abil, val in a.items():
+                    if val == 1:
+                        parts.append(
+                            f"+1 {_ABILITY_NAMES.get(abil, abil.capitalize())}"
+                        )
+    return "; ".join(parts)
+
+
+def _flatten_feat_entries(entries: list) -> list[str]:
+    """Recursively flatten feat entries, extracting plain text strings.
+
+    Handles nested structures: list items, section blocks, item blocks,
+    table entries (condensed), and raw strings.
+    """
+    result: list[str] = []
+    for entry in entries:
+        if isinstance(entry, str):
+            result.append(entry)
+        elif isinstance(entry, dict):
+            etype = entry.get("type", "")
+            if etype == "list":
+                items = entry.get("items", [])
+                for item in items:
+                    if isinstance(item, str):
+                        result.append(item)
+                    elif isinstance(item, dict):
+                        # item with name + entries
+                        name = item.get("name", "")
+                        item_entries = item.get("entries", [])
+                        if name:
+                            result.extend(_flatten_feat_entries([name]))
+                        if item_entries:
+                            result.extend(_flatten_feat_entries(item_entries))
+            elif etype == "section":
+                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+            elif etype == "entries":
+                # May have a name and sub-entries
+                name = entry.get("name", "")
+                if name:
+                    result.extend(_flatten_feat_entries([name]))
+                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+            elif etype == "item":
+                name = entry.get("name", "")
+                if name:
+                    result.extend(_flatten_feat_entries([name]))
+                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+            elif etype == "table":
+                caption = entry.get("caption", "")
+                if caption:
+                    result.append(f"See {caption}")
+            elif etype == "ability":
+                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+    return result
 
 
 def get_template_path(casting_time: str, size: CardSize) -> str:
@@ -380,6 +538,7 @@ def _spell_to_slot(sp: Spell, size: CardSize = CardSize.MTG) -> _SlotProxy:
 def render_document(
     all_slots: List[_SlotProxy],
     size: CardSize,
+    card_type: CardType = CardType.SPELL,
 ) -> str:
     """Render a complete multi-page LaTeX document from pre-built card slots.
 
@@ -389,11 +548,17 @@ def render_document(
     Args:
         all_slots: List of slot proxies (one per card slot on a page).
         size: Card size (MTG or 3×5).
+        card_type: Card type for template selection (e.g. FEAT).
 
     Returns:
         Complete multi-page LaTeX document as a string.
     """
-    template_name = get_page_template_path(size)
+    if card_type == CardType.FEAT:
+        template_name = (
+            _FEAT_PAGE_TEMPLATE_MTG if size == CardSize.MTG else _FEAT_PAGE_TEMPLATE_3X5
+        )
+    else:
+        template_name = get_page_template_path(size)
     capacity = 8 if size == CardSize.MTG else 4
 
     # Build list of pages; each page is a list of _SlotProxy (length <= capacity)
@@ -403,6 +568,57 @@ def render_document(
         pages.append(chunk)
 
     return _jinja_env.get_template(template_name).render(pages=pages)
+
+
+def render_feat_card(
+    feat: Feat,
+    size: CardSize,
+) -> str:
+    """Render a single feat card LaTeX document.
+
+    Args:
+        feat: The feat model to render.
+        size: Card size (MTG or 3×5).
+
+    Returns:
+        Complete LaTeX document as a string.
+    """
+    template_name = _FEAT_UNIFIED_TEMPLATE.get(
+        size, _FEAT_UNIFIED_TEMPLATE[CardSize.MTG]
+    )
+
+    cleaned_entries = _clean_entries(_flatten_feat_entries(feat.entries))
+    prereq = _format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
+    ability = _format_ability(feat.ability) if feat.ability else ""
+
+    return _jinja_env.get_template(template_name).render(
+        feat=feat,
+        font_path=os.path.expanduser("/usr/share/fonts/opentype/opendyslexic"),
+        name=_escape_latex(feat.name),
+        prerequisite=_escape_latex(prereq) if prereq else "",
+        ability=_escape_latex(ability) if ability else "",
+        entries=cleaned_entries,
+        source=_escape_latex(feat.source),
+    )
+
+
+def _feat_to_slot(feat: Feat, size: CardSize = CardSize.MTG) -> _SlotProxy:
+    """Convert a Feat model to a template slot dict with pre-rendered card interior."""
+    prereq = _format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
+    ability = _format_ability(feat.ability) if feat.ability else ""
+
+    slot_dict = {
+        "name": _escape_latex(feat.name),
+        "prerequisite": _escape_latex(prereq) if prereq else "",
+        "ability": _escape_latex(ability) if ability else "",
+        "entries": _clean_entries(_flatten_feat_entries(feat.entries)),
+        "source": _escape_latex(feat.source),
+    }
+
+    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, CardType.FEAT)])
+    slot_dict["_content"] = interior_tpl.render(slot_dict)
+
+    return _SlotProxy(slot_dict)
 
 
 def _find_split_point(text: str, max_chars: int) -> int:

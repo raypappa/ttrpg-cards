@@ -4,8 +4,14 @@ from __future__ import annotations
 
 import click
 
-from .data_loader import load_spells, get_sources, get_classes
-from .generator import generate_spells
+from .data_loader import (
+    load_spells,
+    get_sources,
+    get_classes,
+    load_feats,
+    get_feat_sources,
+)
+from .generator import generate_spells, generate_feats
 from .models import CardSize
 from .templates import get_available_sizes
 
@@ -39,7 +45,7 @@ def main(ctx: click.Context, data_dir: str | None) -> None:
 @main.command()
 @click.pass_context
 def info(ctx: click.Context) -> None:
-    """Show data statistics (sources, classes)."""
+    """Show data statistics (sources, classes, feats)."""
     data_dir = ctx.obj.get("data_dir")
     spells = load_spells(data_dir)
     print(f"Total spells: {len(spells)}")
@@ -53,6 +59,15 @@ def info(ctx: click.Context) -> None:
     print("By class:")
     for cls, count in sorted(get_classes(spells).items(), key=lambda x: -x[1]):
         print(f"  {cls}: {count}")
+
+    print()
+    feats = load_feats(data_dir)
+    print(f"Total feats: {len(feats)}")
+    if feats:
+        print()
+        print("By source:")
+        for src, count in sorted(get_feat_sources(feats).items(), key=lambda x: -x[1]):
+            print(f"  {src}: {count}")
 
 
 @main.command()
@@ -120,6 +135,57 @@ def spells(
     if result:
         click.echo()
         click.echo(f"Done — {len(result)} spell(s).")
+
+
+@main.command()
+@click.option(
+    "-s",
+    "--size",
+    "size",
+    type=click.Choice([s.value for s in get_available_sizes()]),
+    default="mtg",
+    help="Card size (default: mtg)",
+)
+@click.option(
+    "--source",
+    type=str,
+    default=None,
+    help="Filter by source abbreviation (e.g. PHB)",
+)
+@click.option(
+    "-o",
+    "--output-dir",
+    type=click.Path(),
+    default="cards",
+    help="Output directory for generated files",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    help="Print what would be done without writing files",
+)
+@click.pass_context
+def feats(
+    ctx: click.Context,
+    size: str,
+    source: str | None,
+    output_dir: str,
+    dry_run: bool,
+) -> None:
+    """Generate feat cards as a single PDF."""
+    card_size = CardSize(size)
+
+    result = generate_feats(
+        data_dir=ctx.obj.get("data_dir"),
+        output_dir=output_dir,
+        size=card_size,
+        source=source,
+        dry_run=dry_run,
+    )
+
+    if result:
+        click.echo()
+        click.echo(f"Done — {len(result)} feat(s).")
 
 
 if __name__ == "__main__":

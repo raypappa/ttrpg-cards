@@ -185,3 +185,62 @@ def get_casting_times(spells: list[dict]) -> dict[str, int]:
                 unit = t.get("unit", "unknown")
                 counts[unit] = counts.get(unit, 0) + 1
     return counts
+
+
+# ── Feat loading ─────────────────────────────────────────────────────────────
+
+
+def load_feats(data_dir: str | None = None) -> list[dict]:
+    """Load feat data from the 5etools feats.json file.
+
+    Args:
+        data_dir: Path to 5etools data directory. Defaults to
+                  data/5etools/data/ relative to project root.
+
+    Returns:
+        List of raw feat dicts from feats.json.
+    """
+    if data_dir is None:
+        base = Path(__file__).parent.parent.parent
+        data_dir = os.path.join(base, "data", "5etools", "data")
+
+    path = os.path.join(data_dir, "feats.json")
+    if not os.path.exists(path):
+        return []
+
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+
+    return data.get("feat", [])
+
+
+def filter_feats(
+    feats: list[dict],
+    *,
+    source: str | None = None,
+) -> list[dict]:
+    """Filter feats by source.
+
+    Args:
+        feats: Raw feat dicts (from load_feats).
+        source: Filter to feat source abbreviation (e.g. "PHB").
+
+    Returns:
+        Filtered list of feat dicts.
+    """
+    if source is not None:
+        return [f for f in feats if f.get("source") == source]
+    return feats
+
+
+def get_feat_sources(feats: list[dict]) -> dict[str, int]:
+    """Get count of feats per source.
+
+    Returns:
+        Dict mapping source abbreviation to feat count.
+    """
+    counts: dict[str, int] = {}
+    for f in feats:
+        src = f.get("source", "Unknown")
+        counts[src] = counts.get(src, 0) + 1
+    return counts

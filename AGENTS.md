@@ -7,11 +7,9 @@ CLI tool that generates D&D 5e spell cards as LaTeX files from [5etools](https:/
 ## Commands
 
 ```bash
-uv sync                                    # Install dependencies
-uv run ttrpg-cards info                    # Show spell statistics
-uv run ttrpg-cards spells --dry-run --source PHB --level 0 --size mtg  # Dry run
-uv run ttrpg-cards spells --source PHB --size mtg -o cards             # Generate
 uv run ttrpg-cards spells --source PHB --casting-time bonus -o cards   # Filter by casting time
+uv run ttrpg-cards feats --source PHB -o cards                        # Generate feat cards
+uv run ttrpg-cards feats --source PHB --dry-run                       # Feat dry run
 ruff check .                             # Lint
 ruff format .                            # Format
 uv run ty check                              # Type check
@@ -24,21 +22,22 @@ pytest                                   # Tests (none written yet)
 src/ttrpg_cards/
   __init__.py          → exposes main()
   cli.py               → Click CLI (group + commands)
-  models.py            → Pydantic models (Spell, CardSize, etc.)
-  data_loader.py       → loads & filters 5etools JSON
+  models.py            → Pydantic models (Spell, Feat, CardSize, etc.)
+  data_loader.py       → loads & filters 5etools JSON (spells + feats)
   generator.py         → converts raw dicts → models, renders templates, writes .tex
-  templates/__init__.py → Jinja2 env, filters, render_card(), render_page()
-  templates/spells/spell_card_mtg.tex.jinja2 → MTG card layout (63.5×88.9mm)
-  templates/spells/spell_card_3x5.tex.jinja2 → 3×5 card layout (76.2×127mm)
-  templates/pages/cards_8_mtg.tex.jinja2 → 8-card page layout (MTG, 4×2 grid)
-  templates/pages/cards_4_3x5.tex.jinja2 → 4-card page layout (3×5, 2×2 grid)
+  templates/__init__.py → Jinja2 env, filters, render_card(), render_feat_card(), render_document()
+  templates/spells/   → spell card templates
+  templates/feats/    → feat card templates (accent color: purple #C9B8E8)
+  templates/pages/    → multi-card page layouts (8×MTG or 4×3x5 per page)
 data/5etools/data/spells/  → git submodule, 5etools spell JSON files
+data/5etools/data/feats.json → feat data (~108 feats across 13 sources)
 cards/                        → generated .tex output
 ```
 
 ## Architecture
 
 - **Data flow**: `load_spells()` → `filter_spells()` → `_spell_to_model()` → `render_card()` → write `.tex`
+- **Feat data flow**: `load_feats()` → `filter_feats()` → `Feat(...)` → `_feat_to_slot()` → `render_document()` → write `.tex`
 - **Grouping**: Output organized as `cards/spells_<Source>/<level>/spell_XXXX_<Name>.tex`
 - **Templates**: Jinja2 with custom delimiters to avoid LaTeX `{}` conflicts:
   - Variables: `<<name>>`, `<<level>>`, `<<entries>>`
@@ -70,7 +69,11 @@ cards/                        → generated .tex output
 
 8. **Source abbreviations** use a mapping in `data_loader.py:11-28` and duplicated in `templates/__init__.py:138-144`. Keep in sync.
 
-9. **CLI is flat** — only `info` and `spells` commands exist. No casting time shortcut subcommands. Use `--casting-time` filter on the `spells` command.
+9. **CLI is flat** — only `info`, `spells`, and `feats` commands exist. No casting time shortcut subcommands. Use `--casting-time` filter on the `spells` command.
+
+10. **Feat entries are deeply nested** — feats use `{type: "section", entries: [...]}` and `{type: "entries", name: ..., entries: [...]}` structures with deeper nesting than spells. `_flatten_feat_entries()` in `templates/__init__.py` handles recursive flattening of list, section, item, entries, and table blocks.
+
+11. **Feat prerequisites have many formats** — `_format_prerequisite()` handles: `other` text, `level` thresholds, `race`, `ability` scores, `proficiency`, `spellcasting`, `campaign`, `feat` chains, and `background`. The format is wildly varied across sources.
 
 ## Code Patterns
 

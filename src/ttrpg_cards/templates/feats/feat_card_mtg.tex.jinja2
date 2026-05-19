@@ -1,0 +1,77 @@
+%% Feat card: MTG size (63.5mm × 88.9mm)
+\documentclass{article}
+\usepackage[margin=0mm,paperwidth=63.5mm,paperheight=88.9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont[
+  Path = <<font_path>>/,
+  Extension = .otf,
+  UprightFont = OpenDyslexic-Regular,
+  BoldFont = OpenDyslexic-Bold,
+  ItalicFont = OpenDyslexic-Italic,
+  BoldItalicFont = OpenDyslexic-BoldItalic]{OpenDyslexic-Regular}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{array}
+\usepackage{ifthen}
+
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\topmargin}{-1in}
+\setlength{\footskip}{0pt}
+
+% ── Colors ──────────────────────────────────────────────────────────────────
+\definecolor{cardbg}{HTML}{F2EBD9}
+\definecolor{cardborder}{HTML}{8E44AD}
+\definecolor{metatext}{HTML}{8E44AD}
+\definecolor{cardtext}{HTML}{000000}
+
+% ── Dimensions ──────────────────────────────────────────────────────────────
+\setlength{\fboxrule}{3.75pt}
+\setlength{\fboxsep}{0pt}
+
+\newlength{\cardw}
+\setlength{\cardw}{\dimexpr\paperwidth-2\fboxrule\relax}
+
+\newlength{\cardinnerh}
+\setlength{\cardinnerh}{\dimexpr\paperheight-2\fboxrule\relax}
+
+\begin{document}
+\pagestyle{empty}
+
+\fcolorbox{cardborder}{cardbg}{%
+  \begin{minipage}[t][\cardinnerh][t]{\cardw}%
+    % ── Title ───────────────────────────────────────────────────────────────
+    \begin{flushleft}
+      \color{metatext}\normalsize\textbf{<<name>>}
+    \end{flushleft}
+    \vspace{-6mm}
+    {\color{cardborder}\rule{\cardw}{0.4pt}}
+    \vspace{0.5mm}
+
+    <% if prerequisite %>
+    {\color{cardtext}\tiny\textbf{Prerequisites: }}{\color{metatext}\tiny\textit{<<prerequisite>>}}\par
+    <% endif %>
+
+    <% if ability %>
+    <% if prerequisite %>
+    {\color{cardborder}\rule{\cardw}{0.4pt}}
+    \vspace{0.5mm}
+    <% endif %>
+    {\color{cardtext}\tiny\textbf{Ability Increase: }}{\color{metatext}\tiny <<ability>>}\par
+    <% endif %}
+
+    {\color{cardborder}\rule{\cardw}{0.4pt}}
+    \vspace{1mm}
+
+    % ── Description ─────────────────────────────────────────────────────────
+    \noindent{\color{cardtext}\tiny <<entries>>}
+
+    % ── Footer ──────────────────────────────────────────────────────────────
+    \vfill
+    {\color{cardborder}\rule{\cardw}{0.4pt}}
+    \vspace{0.5mm}
+    \noindent{\color{cardtext}\tiny\textbf{<<source>>}}
+  \end{minipage}%
+}
+\end{document}

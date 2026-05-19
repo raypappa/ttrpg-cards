@@ -146,6 +146,17 @@ class Spell(BaseModel):
         return schools.get(self.school, self.school)
 
 
+class Feat(BaseModel):
+    name: str
+    source: str = ""
+    page: int = 0
+    srd: bool = False
+    prerequisite: Optional[list[Any]] = None
+    ability: Optional[list[Any]] = None
+    entries: list[Any] = []
+    hasFluffImages: bool = False
+
+
 # ── Card config models ───────────────────────────────────────────────────────
 
 
@@ -157,6 +168,7 @@ class CardSize(str, Enum):
 class CardType(str, Enum):
     SPELL = "spell"
     SPELL_WITH_MATERIAL = "spell_with_material"
+    FEAT = "feat"
 
 
 # ── Output models ────────────────────────────────────────────────────────────

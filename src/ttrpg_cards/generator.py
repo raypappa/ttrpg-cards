@@ -8,13 +8,14 @@ import shutil
 import subprocess
 from typing import List, Optional
 
-from .data_loader import load_spells, filter_spells
-from .models import CardSize, CardType, Components, Range, ScalingLevelDice, Spell
+from .data_loader import load_spells, filter_spells, load_feats, filter_feats
+from .models import CardSize, CardType, Components, Range, ScalingLevelDice, Spell, Feat
 from .templates import (
     render_document,
     _clean_entries,
     _effective_char_count,
     _slots_for_spell,
+    _feat_to_slot,
 )
 
 
@@ -288,9 +289,12 @@ def _output_stem(
     source: Optional[str],
     spell_class: Optional[str],
     size: Optional[CardSize] = None,
+    prefix: str = "",
 ) -> str:
     """Derive output file stem (no extension) from filters."""
     parts = []
+    if prefix:
+        parts.append(prefix)
     if source:
         parts.append(source.lower())
     if spell_class:
@@ -383,6 +387,69 @@ def generate_spells(
     latex = render_document(all_slots, size)
     total_pages = latex.count("\\clearpage") + 1
     print(f"Found {len(models)} spells → {total_pages} page(s)")
+    with open(tex_path, "w", encoding="utf-8") as fh:
+        fh.write(latex)
+    print(f"  ✓ {tex_path}")
+
+    result = render_pdf(tex_path, output_dir=output_dir)
+    if result:
+        print(f"  ✓ {result}")
+    else:
+        print(f"  ✗ PDF compilation failed — check {tex_path}")
+
+    return models
+
+
+def generate_feats(
+    data_dir: str | None = None,
+    output_dir: str = "cards",
+    size: CardSize = CardSize.MTG,
+    source: str | None = None,
+    dry_run: bool = False,
+) -> list[Feat]:
+    """Load, filter, and render feats to a multi-page PDF.
+
+    Args:
+        data_dir: Path to 5etools data directory.
+        output_dir: Directory to write the output files.
+        size: Card size (MTG or 3×5).
+        source: Filter by source abbreviation (e.g. "PHB").
+        dry_run: If True, print what would be done without writing files.
+
+    Returns:
+        List of Feat models that would be (or were) included.
+    """
+    raw_feats = load_feats(data_dir)
+    filtered = filter_feats(raw_feats, source=source)
+
+    if not filtered:
+        print("No feats match the given filters.")
+        return []
+
+    # Sort by name
+    filtered.sort(key=lambda f: f.get("name", ""))
+    models = [Feat(**f) for f in filtered]
+
+    stem = _output_stem(output_dir, source, None, size, prefix="feats")
+    tex_path = stem + ".tex"
+    pdf_path = stem + ".pdf"
+
+    if dry_run:
+        cp_page = _CARDS_PER_PAGE[size]
+        total_pages = (len(models) + cp_page - 1) // cp_page
+        print(f"Found {len(models)} feats → {total_pages} page(s)")
+        print(f"  [dry run] would write {tex_path}")
+        print(f"  [dry run] would compile {pdf_path}")
+        return models
+
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Build card slots from feat models
+    all_slots = [_feat_to_slot(f, size) for f in models]
+
+    latex = render_document(all_slots, size, card_type=CardType.FEAT)
+    total_pages = latex.count("\\clearpage") + 1
+    print(f"Found {len(models)} feats → {total_pages} page(s)")
     with open(tex_path, "w", encoding="utf-8") as fh:
         fh.write(latex)
     print(f"  ✓ {tex_path}")
