@@ -157,6 +157,21 @@ class Feat(BaseModel):
     hasFluffImages: bool = False
 
 
+class ClassFeature(BaseModel):
+    name: str
+    source: str = ""
+    page: int = 0
+    srd: bool = False
+    basicRules: bool = False
+    className: str = ""
+    classSource: str = ""
+    level: int = 0
+    subclassName: Optional[str] = None
+    subclassSource: Optional[str] = None
+    entries: list[Any] = []
+    hasFluffImages: bool = False
+
+
 # ── Card config models ───────────────────────────────────────────────────────
 
 
@@ -169,6 +184,7 @@ class CardType(str, Enum):
     SPELL = "spell"
     SPELL_WITH_MATERIAL = "spell_with_material"
     FEAT = "feat"
+    FEATURE = "feature"
 
 
 # ── Output models ────────────────────────────────────────────────────────────

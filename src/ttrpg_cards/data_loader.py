@@ -244,3 +244,104 @@ def get_feat_sources(feats: list[dict]) -> dict[str, int]:
         src = f.get("source", "Unknown")
         counts[src] = counts.get(src, 0) + 1
     return counts
+
+
+# ── Class feature loading ──────────────────────────────────────────────────────
+
+
+def load_class_features(data_dir: str | None = None) -> list[dict]:
+    """Load class feature data from all 5etools class JSON files.
+
+    Args:
+        data_dir: Path to 5etools data directory. Defaults to
+                  data/5etools/data/ relative to project root.
+
+    Returns:
+        List of raw class feature dicts (both classFeature and subclassFeature),
+        with ``_className`` and ``_classSource`` attached.
+    """
+    if data_dir is None:
+        base = Path(__file__).parent.parent.parent
+        data_dir = os.path.join(base, "data", "5etools", "data")
+
+    class_dir = os.path.join(data_dir, "class")
+    if not os.path.isdir(class_dir):
+        return []
+
+    features: list[dict] = []
+    for fname in sorted(os.listdir(class_dir)):
+        if not fname.startswith("class-") or not fname.endswith(".json"):
+            continue
+        if fname.startswith("fluff-") or fname in ("index.json", "foundry.json"):
+            continue
+        path = os.path.join(class_dir, fname)
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+
+        for feat in data.get("classFeature", []):
+            feat["_className"] = feat.get("className", "")
+            feat["_classSource"] = feat.get("classSource", "")
+            features.append(feat)
+
+        for feat in data.get("subclassFeature", []):
+            feat["_className"] = feat.get("className", "")
+            feat["_classSource"] = feat.get("classSource", "")
+            feat["subclassName"] = feat.get("subclassShortName", "")
+            features.append(feat)
+
+    return features
+
+
+def filter_class_features(
+    features: list[dict],
+    *,
+    source: str | None = None,
+    class_name: str | None = None,
+) -> list[dict]:
+    """Filter class features by source and/or class name.
+
+    Args:
+        features: Raw feature dicts (from load_class_features).
+        source: Filter to feature source abbreviation (e.g. "PHB").
+        class_name: Filter to class name (e.g. "Wizard", "Paladin").
+                    Case-insensitive.
+
+    Returns:
+        Filtered list of feature dicts.
+    """
+    result = features
+
+    if source is not None:
+        result = [f for f in result if f.get("source") == source]
+
+    if class_name is not None:
+        cls_lower = class_name.lower()
+        result = [f for f in result if f.get("_className", "").lower() == cls_lower]
+
+    return result
+
+
+def get_feature_sources(features: list[dict]) -> dict[str, int]:
+    """Get count of class features per source.
+
+    Returns:
+        Dict mapping source abbreviation to feature count.
+    """
+    counts: dict[str, int] = {}
+    for f in features:
+        src = f.get("source", "Unknown")
+        counts[src] = counts.get(src, 0) + 1
+    return counts
+
+
+def get_feature_classes(features: list[dict]) -> dict[str, int]:
+    """Get count of class features per class.
+
+    Returns:
+        Dict mapping class name to feature count.
+    """
+    counts: dict[str, int] = {}
+    for f in features:
+        cls = f.get("_className", "Unknown")
+        counts[cls] = counts.get(cls, 0) + 1
+    return counts

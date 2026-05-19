@@ -8,15 +8,31 @@ import shutil
 import subprocess
 from typing import List, Optional
 
-from .data_loader import load_spells, filter_spells, load_feats, filter_feats
-from .models import CardSize, CardType, Components, Range, ScalingLevelDice, Spell, Feat
+from .data_loader import (
+    load_spells,
+    filter_spells,
+    load_feats,
+    filter_feats,
+    load_class_features,
+    filter_class_features,
+)
+from .models import (
+    CardSize,
+    CardType,
+    Components,
+    Range,
+    ScalingLevelDice,
+    Spell,
+    Feat,
+    ClassFeature,
+)
 from .templates import (
     render_document,
     _clean_entries,
     _effective_char_count,
     _slots_for_spell,
     _slots_for_feat,
-    _feat_to_slot,
+    _slots_for_feature,
 )
 
 
@@ -32,6 +48,8 @@ _MAX_ENTRIES_CHARS: dict[tuple[CardSize, CardType], int] = {
     (CardSize.THREE_BY_FIVE, CardType.SPELL_WITH_MATERIAL): 1400,
     (CardSize.MTG, CardType.FEAT): 800,
     (CardSize.THREE_BY_FIVE, CardType.FEAT): 1600,
+    (CardSize.MTG, CardType.FEATURE): 800,
+    (CardSize.THREE_BY_FIVE, CardType.FEATURE): 1600,
 }
 
 
@@ -456,6 +474,80 @@ def generate_feats(
     latex = render_document(all_slots, size, card_type=CardType.FEAT)
     total_pages = latex.count("\\clearpage") + 1
     print(f"Found {len(models)} feats → {total_pages} page(s)")
+    with open(tex_path, "w", encoding="utf-8") as fh:
+        fh.write(latex)
+    print(f"  ✓ {tex_path}")
+
+    result = render_pdf(tex_path, output_dir=output_dir)
+    if result:
+        print(f"  ✓ {result}")
+    else:
+        print(f"  ✗ PDF compilation failed — check {tex_path}")
+
+    return models
+
+
+def generate_class_features(
+    data_dir: str | None = None,
+    output_dir: str = "cards",
+    size: CardSize = CardSize.MTG,
+    source: str | None = None,
+    class_name: str | None = None,
+    dry_run: bool = False,
+) -> list[ClassFeature]:
+    """Load, filter, and render class features to a multi-page PDF.
+
+    Args:
+        data_dir: Path to 5etools data directory.
+        output_dir: Directory to write the output files.
+        size: Card size (MTG or 3x5).
+        source: Filter by source abbreviation (e.g. "PHB").
+        class_name: Filter by class name (e.g. "Wizard", "Paladin").
+        dry_run: If True, print what would be done without writing files.
+
+    Returns:
+        List of ClassFeature models that would be (or were) included.
+    """
+    raw_features = load_class_features(data_dir)
+    filtered = filter_class_features(raw_features, source=source, class_name=class_name)
+
+    if not filtered:
+        print("No class features match the given filters.")
+        return []
+
+    # Sort by (class, level, name)
+    filtered.sort(
+        key=lambda f: (
+            f.get("_className", ""),
+            f.get("level", 0),
+            f.get("name", ""),
+        )
+    )
+    models = [ClassFeature(**f) for f in filtered]
+
+    stem = _output_stem(output_dir, source, class_name, size, prefix="features")
+    tex_path = stem + ".tex"
+    pdf_path = stem + ".pdf"
+
+    if dry_run:
+        cp_page = _CARDS_PER_PAGE[size]
+        total_pages = (len(models) + cp_page - 1) // cp_page
+        print(f"Found {len(models)} class features → {total_pages} page(s)")
+        print(f"  [dry run] would write {tex_path}")
+        print(f"  [dry run] would compile {pdf_path}")
+        return models
+
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Build card slots from feature models (handles overflow splitting)
+    max_chars = _MAX_ENTRIES_CHARS[(size, CardType.FEATURE)]
+    all_slots: list = []
+    for m in models:
+        all_slots.extend(_slots_for_feature(m, max_chars, size))
+
+    latex = render_document(all_slots, size, card_type=CardType.FEATURE)
+    total_pages = latex.count("\\clearpage") + 1
+    print(f"Found {len(models)} class features → {total_pages} page(s)")
     with open(tex_path, "w", encoding="utf-8") as fh:
         fh.write(latex)
     print(f"  ✓ {tex_path}")

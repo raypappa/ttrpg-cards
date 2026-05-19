@@ -1,0 +1,19 @@
+\providecommand{\cardtextsize}{\fontsize{6pt}{7.5pt}\selectfont}
+\providecommand{\featurelabel}[1]{{\color{metatext}\textbf{\fontsize{7pt}{8.5pt}\selectfont #1}}\par}
+\begin{minipage}[t][\cardinnerh][t]{\linewidth}%
+\begin{center}\small\textbf{\color{metatext}<< name >>}\end{center}
+\vspace{-6mm}
+\hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
+\par\nobreak\nointerlineskip\vspace{1mm}%
+<% if class_line %>
+{\color{cardtext}\tiny\textbf{<< class_line >>}}\par\nobreak\nointerlineskip\vspace{1mm}%
+\hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
+\par\nobreak\nointerlineskip\vspace{1mm}%
+<% endif %>
+{\color{cardtext}\cardtextsize << entries >>}
+\vfill
+\hspace*{-\tcbinnerleft}{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}
+\vspace{-2mm}
+{\color{cardtext}\cardtextsize\textbf{<< source >>}}
+\vspace*{1mm}
+\end{minipage}

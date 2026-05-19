@@ -10,8 +10,11 @@ from .data_loader import (
     get_classes,
     load_feats,
     get_feat_sources,
+    load_class_features,
+    get_feature_sources,
+    get_feature_classes,
 )
-from .generator import generate_spells, generate_feats
+from .generator import generate_spells, generate_feats, generate_class_features
 from .models import CardSize
 from .templates import get_available_sizes
 
@@ -68,6 +71,23 @@ def info(ctx: click.Context) -> None:
         print("By source:")
         for src, count in sorted(get_feat_sources(feats).items(), key=lambda x: -x[1]):
             print(f"  {src}: {count}")
+
+    print()
+    features = load_class_features(data_dir)
+    print(f"Total class features: {len(features)}")
+    if features:
+        print()
+        print("By source:")
+        for src, count in sorted(
+            get_feature_sources(features).items(), key=lambda x: -x[1]
+        ):
+            print(f"  {src}: {count}")
+        print()
+        print("By class:")
+        for cls, count in sorted(
+            get_feature_classes(features).items(), key=lambda x: -x[1]
+        ):
+            print(f"  {cls}: {count}")
 
 
 @main.command()
@@ -186,6 +206,66 @@ def feats(
     if result:
         click.echo()
         click.echo(f"Done — {len(result)} feat(s).")
+
+
+@main.command()
+@click.option(
+    "-s",
+    "--size",
+    "size",
+    type=click.Choice([s.value for s in get_available_sizes()]),
+    default="mtg",
+    help="Card size (default: mtg)",
+)
+@click.option(
+    "--source",
+    type=str,
+    default=None,
+    help="Filter by source abbreviation (e.g. PHB)",
+)
+@click.option(
+    "--class",
+    "class_name",
+    type=str,
+    default=None,
+    help="Filter by class name (e.g. Wizard, Paladin)",
+)
+@click.option(
+    "-o",
+    "--output-dir",
+    type=click.Path(),
+    default="cards",
+    help="Output directory for generated files",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    help="Print what would be done without writing files",
+)
+@click.pass_context
+def features(
+    ctx: click.Context,
+    size: str,
+    source: str | None,
+    class_name: str | None,
+    output_dir: str,
+    dry_run: bool,
+) -> None:
+    """Generate class feature cards as a single PDF."""
+    card_size = CardSize(size)
+
+    result = generate_class_features(
+        data_dir=ctx.obj.get("data_dir"),
+        output_dir=output_dir,
+        size=card_size,
+        source=source,
+        class_name=class_name,
+        dry_run=dry_run,
+    )
+
+    if result:
+        click.echo()
+        click.echo(f"Done — {len(result)} class feature(s).")
 
 
 if __name__ == "__main__":
