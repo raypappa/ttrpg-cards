@@ -227,6 +227,22 @@ _FEAT_UNIFIED_TEMPLATE: dict[CardSize, str] = {
 _FEAT_PAGE_TEMPLATE_MTG = "pages/cards_8_mtg_feat.tex.jinja2"
 _FEAT_PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5_feat.tex.jinja2"
 
+_SOURCE_NAMES = {
+    "PHB": "Player's Handbook",
+    "XGE": "Xanathar's Guide to Everything",
+    "TCE": "Tasha's Cauldron of Everything",
+    "DSotDQ": "Dragonlance: Shadow of the Dragon Queen",
+    "BGG": "Bigby Presents: Glory of the Giants",
+    "SatO": "Spelljammer: Adventures in Space",
+    "FTD": "Fizban's Treasury of Dragons",
+    "ERLW": "Eberron: Rising from the Last War",
+    "PSK": "Plane Shift: Kaladesh",
+    "SCC": "Strixhaven: A Curriculum of Chaos",
+    "BMT": "The Book of Many Things",
+    "MTF": "Mordenkainen's Tome of Foes",
+    "PSX": "Plane Shift: Ixalan",
+}
+
 _ABILITY_NAMES = {
     "str": "Strength",
     "dex": "Dexterity",
@@ -591,6 +607,7 @@ def render_feat_card(
     prereq = _format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
     ability = _format_ability(feat.ability) if feat.ability else ""
 
+    source_name = _SOURCE_NAMES.get(feat.source, feat.source)
     return _jinja_env.get_template(template_name).render(
         feat=feat,
         font_path=os.path.expanduser("/usr/share/fonts/opentype/opendyslexic"),
@@ -598,7 +615,7 @@ def render_feat_card(
         prerequisite=_escape_latex(prereq) if prereq else "",
         ability=_escape_latex(ability) if ability else "",
         entries=cleaned_entries,
-        source=_escape_latex(feat.source),
+        source=_escape_latex(source_name),
     )
 
 
@@ -606,13 +623,14 @@ def _feat_to_slot(feat: Feat, size: CardSize = CardSize.MTG) -> _SlotProxy:
     """Convert a Feat model to a template slot dict with pre-rendered card interior."""
     prereq = _format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
     ability = _format_ability(feat.ability) if feat.ability else ""
+    source_name = _SOURCE_NAMES.get(feat.source, feat.source)
 
     slot_dict = {
         "name": _escape_latex(feat.name),
         "prerequisite": _escape_latex(prereq) if prereq else "",
         "ability": _escape_latex(ability) if ability else "",
         "entries": _clean_entries(_flatten_feat_entries(feat.entries)),
-        "source": _escape_latex(feat.source),
+        "source": _escape_latex(source_name),
     }
 
     interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, CardType.FEAT)])
@@ -717,6 +735,31 @@ def _slots_for_spell(
         CardType.SPELL_WITH_MATERIAL if base._d.get("material", "") else CardType.SPELL
     )
     interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, card_type)])
+    for i, raw in enumerate(raws, start=1):
+        raw["name"] = raw["name"] + f" [{i}/{total}]"
+        raw["_content"] = interior_tpl.render(raw)
+
+    return [_SlotProxy(r) for r in raws]
+
+
+def _slots_for_feat(
+    feat: Feat, max_entries_chars: int, size: CardSize = CardSize.MTG
+) -> list[_SlotProxy]:
+    """Convert a Feat model to one or more template slots.
+
+    Long feats are split into multiple slots so entries fit on a single card.
+    Each split slot gets a card number appended to the name, e.g. \"[1/3]\".
+    """
+    base = _feat_to_slot(feat, size)
+    entries = base._d["entries"]
+
+    if _effective_char_count(entries) <= max_entries_chars:
+        return [base]
+
+    raws = _split_slot_raw(base._d, entries, max_entries_chars)
+    total = len(raws)
+
+    interior_tpl = _jinja_env.get_template(_INTERIOR_TEMPLATES[(size, CardType.FEAT)])
     for i, raw in enumerate(raws, start=1):
         raw["name"] = raw["name"] + f" [{i}/{total}]"
         raw["_content"] = interior_tpl.render(raw)

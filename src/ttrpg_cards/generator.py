@@ -15,6 +15,7 @@ from .templates import (
     _clean_entries,
     _effective_char_count,
     _slots_for_spell,
+    _slots_for_feat,
     _feat_to_slot,
 )
 
@@ -29,6 +30,8 @@ _MAX_ENTRIES_CHARS: dict[tuple[CardSize, CardType], int] = {
     (CardSize.MTG, CardType.SPELL_WITH_MATERIAL): 650,
     (CardSize.THREE_BY_FIVE, CardType.SPELL): 1600,
     (CardSize.THREE_BY_FIVE, CardType.SPELL_WITH_MATERIAL): 1400,
+    (CardSize.MTG, CardType.FEAT): 800,
+    (CardSize.THREE_BY_FIVE, CardType.FEAT): 1600,
 }
 
 
@@ -444,8 +447,11 @@ def generate_feats(
 
     os.makedirs(output_dir, exist_ok=True)
 
-    # Build card slots from feat models
-    all_slots = [_feat_to_slot(f, size) for f in models]
+    # Build card slots from feat models (handles overflow splitting)
+    max_chars = _MAX_ENTRIES_CHARS[(size, CardType.FEAT)]
+    all_slots: list = []
+    for m in models:
+        all_slots.extend(_slots_for_feat(m, max_chars, size))
 
     latex = render_document(all_slots, size, card_type=CardType.FEAT)
     total_pages = latex.count("\\clearpage") + 1
