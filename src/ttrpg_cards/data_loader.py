@@ -345,3 +345,137 @@ def get_feature_classes(features: list[dict]) -> dict[str, int]:
         cls = f.get("_className", "Unknown")
         counts[cls] = counts.get(cls, 0) + 1
     return counts
+
+
+# ── Racial feature loading ──────────────────────────────────────────────────────
+
+
+_SKIP_RACIAL_ENTRY_NAMES = {
+    "Age",
+    "Alignment",
+    "Size",
+    "Languages",
+    "Language",
+    "Creature Type",
+}
+
+
+def _extract_racial_traits(race: dict) -> list[dict]:
+    """Extract individual racial traits from a race dict's entries.
+
+    Each entry with a ``name`` and ``entries`` field becomes a separate trait.
+    Generic descriptive entries (Age, Alignment, Size, Languages) are skipped.
+    """
+    traits: list[dict] = []
+    race_name = race.get("name", "Unknown Race")
+    race_source = race.get("source", "")
+    for entry in race.get("entries", []):
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("name", "")
+        if not name:
+            continue
+        if name in _SKIP_RACIAL_ENTRY_NAMES:
+            continue
+        sub_entries = entry.get("entries", [])
+        if not sub_entries:
+            continue
+        traits.append(
+            {
+                "name": name,
+                "raceName": race_name,
+                "raceSource": race_source,
+                "source": race.get("source", ""),
+                "page": race.get("page", 0),
+                "srd": race.get("srd", False),
+                "basicRules": race.get("basicRules", False),
+                "entries": sub_entries,
+                "hasFluffImages": race.get("hasFluffImages", False),
+            }
+        )
+    return traits
+
+
+def load_racial_features(data_dir: str | None = None) -> list[dict]:
+    """Load racial feature data from the 5etools races.json file.
+
+    Extracts individual racial traits from each race's entries.
+    Each trait becomes a separate feature card.
+
+    Args:
+        data_dir: Path to 5etools data directory. Defaults to
+                  data/5etools/data/ relative to project root.
+
+    Returns:
+        List of raw racial feature dicts.
+    """
+    if data_dir is None:
+        base = Path(__file__).parent.parent.parent
+        data_dir = os.path.join(base, "data", "5etools", "data")
+
+    path = os.path.join(data_dir, "races.json")
+    if not os.path.exists(path):
+        return []
+
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+
+    features: list[dict] = []
+    for race in data.get("race", []):
+        features.extend(_extract_racial_traits(race))
+    return features
+
+
+def filter_racial_features(
+    features: list[dict],
+    *,
+    source: str | None = None,
+    race_name: str | None = None,
+) -> list[dict]:
+    """Filter racial features by source and/or race name.
+
+    Args:
+        features: Raw racial feature dicts (from load_racial_features).
+        source: Filter to source abbreviation (e.g. "PHB").
+        race_name: Filter to race name (e.g. "Elf", "Dwarf").
+                   Case-insensitive.
+
+    Returns:
+        Filtered list of racial feature dicts.
+    """
+    result = features
+
+    if source is not None:
+        result = [f for f in result if f.get("source") == source]
+
+    if race_name is not None:
+        rn_lower = race_name.lower()
+        result = [f for f in result if f.get("raceName", "").lower() == rn_lower]
+
+    return result
+
+
+def get_racial_feature_sources(features: list[dict]) -> dict[str, int]:
+    """Get count of racial features per source.
+
+    Returns:
+        Dict mapping source abbreviation to racial feature count.
+    """
+    counts: dict[str, int] = {}
+    for f in features:
+        src = f.get("source", "Unknown")
+        counts[src] = counts.get(src, 0) + 1
+    return counts
+
+
+def get_races(features: list[dict]) -> dict[str, int]:
+    """Get count of racial features per race name.
+
+    Returns:
+        Dict mapping race name to feature count.
+    """
+    counts: dict[str, int] = {}
+    for f in features:
+        race = f.get("raceName", "Unknown")
+        counts[race] = counts.get(race, 0) + 1
+    return counts

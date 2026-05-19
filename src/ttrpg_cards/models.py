@@ -185,9 +185,22 @@ class CardType(str, Enum):
     SPELL_WITH_MATERIAL = "spell_with_material"
     FEAT = "feat"
     FEATURE = "feature"
+    RACIAL_FEATURE = "racial_feature"
 
 
 # ── Output models ────────────────────────────────────────────────────────────
+
+
+class RacialFeature(BaseModel):
+    name: str
+    source: str = ""
+    page: int = 0
+    srd: bool = False
+    basicRules: bool = False
+    raceName: str = ""
+    raceSource: str = ""
+    entries: list[Any] = []
+    hasFluffImages: bool = False
 
 
 class CardPath(BaseModel):

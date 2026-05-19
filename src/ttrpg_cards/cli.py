@@ -13,8 +13,16 @@ from .data_loader import (
     load_class_features,
     get_feature_sources,
     get_feature_classes,
+    load_racial_features,
+    get_racial_feature_sources,
+    get_races,
 )
-from .generator import generate_spells, generate_feats, generate_class_features
+from .generator import (
+    generate_spells,
+    generate_feats,
+    generate_class_features,
+    generate_racial_features,
+)
 from .models import CardSize
 from .templates import get_available_sizes
 
@@ -88,6 +96,23 @@ def info(ctx: click.Context) -> None:
             get_feature_classes(features).items(), key=lambda x: -x[1]
         ):
             print(f"  {cls}: {count}")
+
+    print()
+    racial_features = load_racial_features(data_dir)
+    print(f"Total racial features: {len(racial_features)}")
+    if racial_features:
+        print()
+        print("By source:")
+        for src, count in sorted(
+            get_racial_feature_sources(racial_features).items(), key=lambda x: -x[1]
+        ):
+            print(f"  {src}: {count}")
+        print()
+        print("By race:")
+        for race, count in sorted(
+            get_races(racial_features).items(), key=lambda x: -x[1]
+        ):
+            print(f"  {race}: {count}")
 
 
 @main.command()
@@ -266,6 +291,66 @@ def features(
     if result:
         click.echo()
         click.echo(f"Done — {len(result)} class feature(s).")
+
+
+@main.command()
+@click.option(
+    "-s",
+    "--size",
+    "size",
+    type=click.Choice([s.value for s in get_available_sizes()]),
+    default="mtg",
+    help="Card size (default: mtg)",
+)
+@click.option(
+    "--source",
+    type=str,
+    default=None,
+    help="Filter by source abbreviation (e.g. PHB)",
+)
+@click.option(
+    "--race",
+    "race_name",
+    type=str,
+    default=None,
+    help="Filter by race name (e.g. Elf, Dwarf)",
+)
+@click.option(
+    "-o",
+    "--output-dir",
+    type=click.Path(),
+    default="cards",
+    help="Output directory for generated files",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    help="Print what would be done without writing files",
+)
+@click.pass_context
+def racial_features(
+    ctx: click.Context,
+    size: str,
+    source: str | None,
+    race_name: str | None,
+    output_dir: str,
+    dry_run: bool,
+) -> None:
+    """Generate racial feature cards as a single PDF."""
+    card_size = CardSize(size)
+
+    result = generate_racial_features(
+        data_dir=ctx.obj.get("data_dir"),
+        output_dir=output_dir,
+        size=card_size,
+        source=source,
+        race_name=race_name,
+        dry_run=dry_run,
+    )
+
+    if result:
+        click.echo()
+        click.echo(f"Done — {len(result)} racial feature(s).")
 
 
 if __name__ == "__main__":

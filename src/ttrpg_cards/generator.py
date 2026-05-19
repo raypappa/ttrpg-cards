@@ -15,6 +15,8 @@ from .data_loader import (
     filter_feats,
     load_class_features,
     filter_class_features,
+    load_racial_features,
+    filter_racial_features,
 )
 from .models import (
     CardSize,
@@ -25,6 +27,7 @@ from .models import (
     Spell,
     Feat,
     ClassFeature,
+    RacialFeature,
 )
 from .templates import (
     render_document,
@@ -33,6 +36,7 @@ from .templates import (
     _slots_for_spell,
     _slots_for_feat,
     _slots_for_feature,
+    _slots_for_racial_feature,
 )
 
 
@@ -50,6 +54,8 @@ _MAX_ENTRIES_CHARS: dict[tuple[CardSize, CardType], int] = {
     (CardSize.THREE_BY_FIVE, CardType.FEAT): 1600,
     (CardSize.MTG, CardType.FEATURE): 800,
     (CardSize.THREE_BY_FIVE, CardType.FEATURE): 1600,
+    (CardSize.MTG, CardType.RACIAL_FEATURE): 800,
+    (CardSize.THREE_BY_FIVE, CardType.RACIAL_FEATURE): 1600,
 }
 
 
@@ -548,6 +554,78 @@ def generate_class_features(
     latex = render_document(all_slots, size, card_type=CardType.FEATURE)
     total_pages = latex.count("\\clearpage") + 1
     print(f"Found {len(models)} class features → {total_pages} page(s)")
+    with open(tex_path, "w", encoding="utf-8") as fh:
+        fh.write(latex)
+    print(f"  ✓ {tex_path}")
+
+    result = render_pdf(tex_path, output_dir=output_dir)
+    if result:
+        print(f"  ✓ {result}")
+    else:
+        print(f"  ✗ PDF compilation failed — check {tex_path}")
+
+    return models
+
+
+def generate_racial_features(
+    data_dir: str | None = None,
+    output_dir: str = "cards",
+    size: CardSize = CardSize.MTG,
+    source: str | None = None,
+    race_name: str | None = None,
+    dry_run: bool = False,
+) -> list[RacialFeature]:
+    """Load, filter, and render racial features to a multi-page PDF.
+
+    Args:
+        data_dir: Path to 5etools data directory.
+        output_dir: Directory to write the output files.
+        size: Card size (MTG or 3x5).
+        source: Filter by source abbreviation (e.g. "PHB").
+        race_name: Filter by race name (e.g. "Elf", "Dwarf").
+        dry_run: If True, print what would be done without writing files.
+
+    Returns:
+        List of RacialFeature models that would be (or were) included.
+    """
+    raw_features = load_racial_features(data_dir)
+    filtered = filter_racial_features(raw_features, source=source, race_name=race_name)
+
+    if not filtered:
+        print("No racial features match the given filters.")
+        return []
+
+    # Sort by (race name, trait name)
+    filtered.sort(
+        key=lambda f: (
+            f.get("raceName", ""),
+            f.get("name", ""),
+        )
+    )
+    models = [RacialFeature(**f) for f in filtered]
+
+    stem = _output_stem(output_dir, source, race_name, size, prefix="racial_features")
+    tex_path = stem + ".tex"
+    pdf_path = stem + ".pdf"
+
+    if dry_run:
+        cp_page = _CARDS_PER_PAGE[size]
+        total_pages = (len(models) + cp_page - 1) // cp_page
+        print(f"Found {len(models)} racial features → {total_pages} page(s)")
+        print(f"  [dry run] would write {tex_path}")
+        print(f"  [dry run] would compile {pdf_path}")
+        return models
+
+    os.makedirs(output_dir, exist_ok=True)
+
+    max_chars = _MAX_ENTRIES_CHARS[(size, CardType.RACIAL_FEATURE)]
+    all_slots: list = []
+    for m in models:
+        all_slots.extend(_slots_for_racial_feature(m, max_chars, size))
+
+    latex = render_document(all_slots, size, card_type=CardType.RACIAL_FEATURE)
+    total_pages = latex.count("\\clearpage") + 1
+    print(f"Found {len(models)} racial features → {total_pages} page(s)")
     with open(tex_path, "w", encoding="utf-8") as fh:
         fh.write(latex)
     print(f"  ✓ {tex_path}")

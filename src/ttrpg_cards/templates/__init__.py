@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, List, Optional
 from fontTools.ttLib import TTFont
 from jinja2 import Environment, FileSystemLoader
 
-from ..models import CardSize, CardType, Spell, Feat, ClassFeature
+from ..models import CardSize, CardType, Spell, Feat, ClassFeature, RacialFeature
 
 if TYPE_CHECKING:
     pass
@@ -220,6 +220,14 @@ _INTERIOR_TEMPLATES: dict[tuple[CardSize, CardType], str] = {
         CardSize.THREE_BY_FIVE,
         CardType.FEATURE,
     ): "features/card_interior_feature.tex.jinja2",
+    (
+        CardSize.MTG,
+        CardType.RACIAL_FEATURE,
+    ): "features/card_interior_racial_feature.tex.jinja2",
+    (
+        CardSize.THREE_BY_FIVE,
+        CardType.RACIAL_FEATURE,
+    ): "features/card_interior_racial_feature.tex.jinja2",
 }
 
 # Feat card templates (single card per page)
@@ -234,6 +242,9 @@ _FEAT_PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5_feat.tex.jinja2"
 
 _FEATURE_PAGE_TEMPLATE_MTG = "pages/cards_8_mtg_feature.tex.jinja2"
 _FEATURE_PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5_feature.tex.jinja2"
+
+_RACIAL_FEATURE_PAGE_TEMPLATE_MTG = "pages/cards_8_mtg_racial_feature.tex.jinja2"
+_RACIAL_FEATURE_PAGE_TEMPLATE_3X5 = "pages/cards_4_3x5_racial_feature.tex.jinja2"
 
 _SOURCE_NAMES = {
     "PHB": "Player's Handbook",
@@ -349,6 +360,11 @@ def _format_ability(ability: list) -> str:
                             f"+1 {_ABILITY_NAMES.get(abil, abil.capitalize())}"
                         )
     return "; ".join(parts)
+
+
+def _format_race_line(feature: RacialFeature) -> str:
+    """Format a racial feature's race line for display on a card."""
+    return feature.raceName
 
 
 def _format_class_line(feature: ClassFeature) -> str:
@@ -604,6 +620,12 @@ def render_document(
             _FEATURE_PAGE_TEMPLATE_MTG
             if size == CardSize.MTG
             else _FEATURE_PAGE_TEMPLATE_3X5
+        )
+    elif card_type == CardType.RACIAL_FEATURE:
+        template_name = (
+            _RACIAL_FEATURE_PAGE_TEMPLATE_MTG
+            if size == CardSize.MTG
+            else _RACIAL_FEATURE_PAGE_TEMPLATE_3X5
         )
     else:
         template_name = get_page_template_path(size)
@@ -876,6 +898,60 @@ def _slots_for_feature(
 
     interior_tpl = _jinja_env.get_template(
         _INTERIOR_TEMPLATES[(size, CardType.FEATURE)]
+    )
+    for i, raw in enumerate(raws, start=1):
+        raw["name"] = raw["name"] + f" [{i}/{total}]"
+        raw["_content"] = interior_tpl.render(raw)
+
+    return [_SlotProxy(r) for r in raws]
+
+
+# ── Racial feature rendering ─────────────────────────────────────────────────
+
+
+def _racial_feature_to_slot(
+    feature: RacialFeature, size: CardSize = CardSize.MTG
+) -> _SlotProxy:
+    """Convert a RacialFeature model to a template slot dict with pre-rendered card interior."""
+    source_name = _SOURCE_NAMES.get(feature.source, feature.source)
+    race_line = _format_race_line(feature)
+
+    slot_dict = {
+        "name": _escape_latex(feature.name),
+        "race_line": _escape_latex(race_line),
+        "entries": _clean_entries(_flatten_feat_entries(feature.entries)),
+        "source": _escape_latex(source_name),
+    }
+
+    interior_tpl = _jinja_env.get_template(
+        _INTERIOR_TEMPLATES[(size, CardType.RACIAL_FEATURE)]
+    )
+    slot_dict["_content"] = interior_tpl.render(slot_dict)
+
+    return _SlotProxy(slot_dict)
+
+
+def _slots_for_racial_feature(
+    feature: RacialFeature,
+    max_entries_chars: int,
+    size: CardSize = CardSize.MTG,
+) -> list[_SlotProxy]:
+    """Convert a RacialFeature model to one or more template slots.
+
+    Long features are split into multiple slots so entries fit on a single card.
+    Each split slot gets a card number appended to the name, e.g. \"[1/3]\".
+    """
+    base = _racial_feature_to_slot(feature, size)
+    entries = base._d["entries"]
+
+    if _effective_char_count(entries) <= max_entries_chars:
+        return [base]
+
+    raws = _split_slot_raw(base._d, entries, max_entries_chars)
+    total = len(raws)
+
+    interior_tpl = _jinja_env.get_template(
+        _INTERIOR_TEMPLATES[(size, CardType.RACIAL_FEATURE)]
     )
     for i, raw in enumerate(raws, start=1):
         raw["name"] = raw["name"] + f" [{i}/{total}]"
