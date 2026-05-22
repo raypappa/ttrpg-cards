@@ -33,13 +33,11 @@ from .models import (
     Entry,
 )
 from .latex import CardSlot, MultiCardDocument
-from .templates import (
-    escape_latex,
-    strip_5etools_tags,
+from .text import escape_latex, strip_5etools_tags, effective_char_count
+from .feat_utils import (
     flatten_feat_entries,
     format_prerequisite,
     format_ability,
-    effective_char_count,
     SOURCE_NAMES,
 )
 
