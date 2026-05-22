@@ -1,0 +1,209 @@
+"""Preamble builders that install packages, colors, dimensions and macros."""
+
+from __future__ import annotations
+
+from pylatex import Command, Document
+from pylatex.package import Package
+from pylatex.table import ColumnType
+
+from ..models import CardSize, CardType
+from .commands import NewLength, ProvideCommand, RenewCommand, SetLength
+from .config import FONT_DIR, card_dimensions
+
+
+def _common_packages(doc: Document) -> None:
+    """Install packages shared by all card types."""
+    doc.packages.add(Package("fontspec"))
+    doc.packages.add(Package("xcolor"))
+    doc.packages.add(Package("calc"))
+    doc.packages.add(Package("array"))
+    doc.packages.add(Package("textpos", options=["absolute", "overlay"]))
+    doc.packages.add(Package("enumitem"))
+    doc.preamble.append(Command("setlist", arguments="[itemize]{nosep}"))
+    doc.preamble.append(Command("setlist", arguments="[enumerate]{nosep}"))
+    # Option C1: zero out \topsep and \partopsep so Center/list envs add no extra padding
+    doc.preamble.append(SetLength("\\topsep", "0pt"))
+    doc.preamble.append(SetLength("\\partopsep", "0pt"))
+
+
+def _setmainfont(doc: Document) -> None:
+    """Install OpenDyslexic as the document font."""
+    doc.preamble.append(
+        Command(
+            "setmainfont",
+            options=[
+                "Path=" + FONT_DIR + "/",
+                "Extension=.otf",
+                "UprightFont=OpenDyslexic-Regular",
+                "BoldFont=OpenDyslexic-Bold",
+                "ItalicFont=OpenDyslexic-Italic",
+                "BoldItalicFont=OpenDyslexic-BoldItalic",
+            ],
+            arguments="OpenDyslexic-Regular",
+        )
+    )
+
+
+def _card_dimension_lengths(doc: Document, size: CardSize) -> None:
+    """Install card width/height/frame length registers."""
+    card_w, card_h, card_inner_h, gutter, tcb_inner = card_dimensions(size)
+    doc.preamble.append(NewLength("\\cardw"))
+    doc.preamble.append(SetLength("\\cardw", card_w))
+    doc.preamble.append(NewLength("\\cardh"))
+    doc.preamble.append(SetLength("\\cardh", card_h))
+    doc.preamble.append(NewLength("\\cardinnerh"))
+    doc.preamble.append(SetLength("\\cardinnerh", card_inner_h))
+    doc.preamble.append(NewLength("\\tcbinnerleft"))
+    doc.preamble.append(SetLength("\\tcbinnerleft", tcb_inner))
+    doc.preamble.append(NewLength("\\cgap"))
+    doc.preamble.append(SetLength("\\cgap", gutter))
+    doc.preamble.append(SetLength("\\TPHorizModule", r"\cardw + \cgap"))
+    doc.preamble.append(SetLength("\\TPVertModule", r"\cardh + \cgap"))
+    doc.preamble.append(SetLength("\\parindent", "0pt"))
+
+
+def add_spell_preamble(doc: Document, size: CardSize) -> None:
+    """Install preamble for spell cards (red accent)."""
+    _common_packages(doc)
+    _setmainfont(doc)
+    # tcolorbox + tabularx for spell stat tables
+    doc.packages.add(Package("tcolorbox"))
+    doc.packages.add(Package("tabularx"))
+    doc.packages.add(Package("colortbl"))
+    doc.preamble.append(Command("tcbuselibrary", "skins"))
+    # Colors
+    doc.add_color("cardbg", "HTML", "F2EBD9")
+    doc.add_color("cardborder", "HTML", "C03E2E")
+    doc.add_color("metatext", "HTML", "C03E2E")
+    doc.add_color("cardtext", "HTML", "000000")
+    # Dimensions
+    _card_dimension_lengths(doc, size)
+    # Card text size
+    doc.preamble.append(
+        ProvideCommand(
+            "\\cardtextsize",
+            definition=r"\fontsize{6pt}{7.5pt}\selectfont",
+        )
+    )
+    # Stat label / value commands
+    doc.preamble.append(
+        ProvideCommand(
+            "\\statlabel",
+            nargs=1,
+            definition=(
+                r"{\color{metatext}\textbf{\fontsize{7pt}{8.5pt}\selectfont #1}}"
+                r"\par\vspace{-1.5mm}"
+            ),
+        )
+    )
+    doc.preamble.append(
+        ProvideCommand(
+            "\\statvalue",
+            nargs=1,
+            definition=r"{\color{cardtext}\cardtextsize #1}",
+        )
+    )
+    # Table formatting
+    doc.preamble.append(RenewCommand("\\arraystretch", definition="0.85"))
+    doc.preamble.append(Command("arrayrulecolor", "cardborder"))
+    doc.preamble.append(SetLength("\\arrayrulewidth", "1pt"))
+    doc.preamble.append(SetLength("\\tabcolsep", "0pt"))
+    # Column types with embedded \hspace{2pt} (raw LaTeX, cannot decompose)
+    doc.preamble.append(
+        ColumnType(
+            "C",
+            "X",
+            r">{\hspace{2pt}\centering\arraybackslash}",
+        )
+    )
+    doc.preamble.append(
+        ColumnType(
+            "D",
+            "X",
+            r">{\hspace{2pt}\centering\arraybackslash}<{\hspace{2pt}}",
+        )
+    )
+
+
+def add_feat_preamble(doc: Document, size: CardSize) -> None:
+    """Install preamble for feat cards (purple accent)."""
+    _common_packages(doc)
+    _setmainfont(doc)
+    doc.packages.add(Package("tcolorbox"))
+    doc.preamble.append(Command("tcbuselibrary", "skins"))
+    # Colors — purple accent
+    doc.add_color("cardbg", "HTML", "F2EBD9")
+    doc.add_color("cardborder", "HTML", "8E44AD")
+    doc.add_color("metatext", "HTML", "8E44AD")
+    doc.add_color("cardtext", "HTML", "000000")
+    # Dimensions
+    _card_dimension_lengths(doc, size)
+    # Card text size
+    doc.preamble.append(
+        ProvideCommand(
+            "\\cardtextsize",
+            definition=r"\fontsize{6pt}{7.5pt}\selectfont",
+        )
+    )
+    # Feat label command
+    doc.preamble.append(
+        ProvideCommand(
+            "\\featlabel",
+            nargs=1,
+            definition=(
+                r"{\color{metatext}\textbf{\fontsize{7pt}{8.5pt}\selectfont #1}}\par"
+            ),
+        )
+    )
+
+
+def add_feature_preamble(doc: Document, size: CardSize) -> None:
+    """Install preamble for class feature cards (blue/purple accent)."""
+    _common_packages(doc)
+    _setmainfont(doc)
+    doc.packages.add(Package("tcolorbox"))
+    doc.preamble.append(Command("tcbuselibrary", "skins"))
+    # Colors — same as feats (purple)
+    doc.add_color("cardbg", "HTML", "F2EBD9")
+    doc.add_color("cardborder", "HTML", "8E44AD")
+    doc.add_color("metatext", "HTML", "8E44AD")
+    doc.add_color("cardtext", "HTML", "000000")
+    # Dimensions
+    _card_dimension_lengths(doc, size)
+    # Card text size
+    doc.preamble.append(
+        ProvideCommand(
+            "\\cardtextsize",
+            definition=r"\fontsize{6pt}{7.5pt}\selectfont",
+        )
+    )
+    # Feat label command (reused for class feature header line)
+    doc.preamble.append(
+        ProvideCommand(
+            "\\featlabel",
+            nargs=1,
+            definition=(
+                r"{\color{metatext}\textbf{\fontsize{7pt}{8.5pt}\selectfont #1}}\par"
+            ),
+        )
+    )
+
+
+def add_racial_feature_preamble(doc: Document, size: CardSize) -> None:
+    """Install preamble for racial feature cards (purple accent)."""
+    # Same as feat preamble for now
+    add_feat_preamble(doc, size)
+
+
+_PREAMBLE_BUILDERS = {
+    CardType.SPELL: add_spell_preamble,
+    CardType.FEAT: add_feat_preamble,
+    CardType.FEATURE: add_feature_preamble,
+    CardType.RACIAL_FEATURE: add_racial_feature_preamble,
+}
+
+
+def add_preamble(doc: Document, size: CardSize, card_type: CardType) -> None:
+    """Dispatch to the correct preamble builder by card type."""
+    builder = _PREAMBLE_BUILDERS.get(card_type, add_spell_preamble)
+    builder(doc, size)

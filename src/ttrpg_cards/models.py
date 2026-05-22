@@ -2,10 +2,31 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from enum import Enum
 from typing import Any, List, Optional, Union
 
 from pydantic import BaseModel
+
+
+# ── Entry types (structured, not flat string) ─────────────────────────────────
+
+
+@dataclass
+class TextEntry:
+    """A plain-text paragraph."""
+
+    text: str
+
+
+@dataclass
+class ListEntry:
+    """A bullet list of items."""
+
+    items: list[str]
+
+
+Entry = TextEntry | ListEntry
 
 
 # ── 5etools data models ──────────────────────────────────────────────────────
@@ -78,7 +99,7 @@ class Spell(BaseModel):
     range: Range
     components: Components
     duration: List[Duration]
-    entries: List[str]
+    entries: List[Any]  # list[TextEntry | ListEntry]
     scalingLevelDice: Optional[List[ScalingLevelDice]] = None
     damageInflict: Optional[List[str]] = None
     savingThrow: Optional[List[str]] = None

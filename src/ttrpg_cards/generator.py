@@ -22,29 +22,32 @@ from .models import (
     CardSize,
     CardType,
     Components,
+    ListEntry,
     Range,
     ScalingLevelDice,
     Spell,
+    TextEntry,
     Feat,
     ClassFeature,
     RacialFeature,
+    Entry,
 )
+from .latex import CardSlot, MultiCardDocument
 from .templates import (
-    render_document,
-    _clean_entries,
+    _escape_latex,
+    _strip_5etools_tags,
+    _flatten_feat_entries,
+    _format_prerequisite,
+    _format_ability,
     _effective_char_count,
-    _slots_for_spell,
-    _slots_for_feat,
-    _slots_for_feature,
-    _slots_for_racial_feature,
+    _SOURCE_NAMES,
 )
 
 
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
 
-# Overflow thresholds keyed by (CardSize, has_material_component)
-# With-material entries consume vertical space for italic text + rule, so threshold is lower.
+# Overflow thresholds keyed by (CardSize, CardType)
 _MAX_ENTRIES_CHARS: dict[tuple[CardSize, CardType], int] = {
     (CardSize.MTG, CardType.SPELL): 700,
     (CardSize.MTG, CardType.SPELL_WITH_MATERIAL): 650,
@@ -68,17 +71,8 @@ def render_pdf(
     tex_path: str,
     output_dir: str = "cards",
 ) -> Optional[str]:
-    """Render a single .tex file to PDF via xelatex.
-
-    Args:
-        tex_path: Path to the .tex file.
-        output_dir: Output directory for PDF files.
-
-    Returns:
-        Path to the generated PDF, or None if rendering failed.
-    """
+    """Render a single .tex file to PDF via xelatex."""
     pdf_output = tex_path.replace(".tex", ".pdf")
-
     pdf_dir = os.path.dirname(pdf_output)
     if pdf_dir:
         os.makedirs(pdf_dir, exist_ok=True)
@@ -93,19 +87,9 @@ def render_pdf(
         tex_dir,
         tex_path,
     ]
-    subprocess.run(
-        _xelatex_cmd,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
+    subprocess.run(_xelatex_cmd, capture_output=True, text=True, timeout=60)
     # Two passes required for tikz remember picture positioning
-    subprocess.run(
-        _xelatex_cmd,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
+    subprocess.run(_xelatex_cmd, capture_output=True, text=True, timeout=60)
     pdf_file = os.path.join(tex_dir, base_name + ".pdf")
     if os.path.exists(pdf_file):
         if os.path.abspath(pdf_file) != os.path.abspath(pdf_output):
@@ -114,7 +98,7 @@ def render_pdf(
     return None
 
 
-def _compile_time_pattern() -> re.Pattern:
+def _compile_time_pattern() -> re.Pattern:  # type: ignore[type-arg]
     return re.compile(
         r"^(\d+)\s+(second|minute|hour|turn|rounds?|action|bonus action|reaction|special)$",
         re.I,
@@ -126,7 +110,6 @@ def _parse_time(time_str: str) -> tuple[int, str]:
     m = _compile_time_pattern().match(time_str.strip())
     if m:
         return int(m.group(1)), m.group(2).lower()
-    # Handle special cases
     lower = time_str.strip().lower()
     if "bonus" in lower:
         return 1, "bonus action"
@@ -136,91 +119,101 @@ def _parse_time(time_str: str) -> tuple[int, str]:
         return 1, "special"
     if "minute" in lower:
         return 1, "minute"
-    return 1, "action"  # default
+    return 1, "action"
 
 
-def _parse_duration(duration_str: str) -> str:
-    """Parse duration string like '1 min', 'concentration, up to 10 min'."""
-    return duration_str.strip()
+def _clean_entry_text(text: str) -> str:
+    """Strip 5etools tags, escape LaTeX, collapse whitespace."""
+    cleaned = _strip_5etools_tags(text)
+    cleaned = _escape_latex(cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def _parse_range(range_str: str) -> str:
-    """Parse range string like '60 ft.' or 'Self (10-foot radius)'."""
-    return range_str.strip()
+def _entries_char_count(entries: list[Entry]) -> float:
+    """Measure effective rendered width of a list of entries."""
+    parts: list[str] = []
+    for e in entries:
+        if isinstance(e, TextEntry):
+            parts.append(e.text)
+        elif isinstance(e, ListEntry):
+            parts.extend(e.items)
+    return _effective_char_count("  ".join(parts))
 
 
-def _parse_components(components_str: str) -> str:
-    """Parse components string like 'V, S, M (a tiny bell)'."""
-    return components_str.strip()
+def _split_entries(entries: list[Entry], max_chars: int) -> list[list[Entry]]:
+    """Split entries list into card-sized chunks using cumulative char counting.
+
+    Returns a list of entry sublists, each fitting within max_chars.
+    """
+    if _entries_char_count(entries) <= max_chars:
+        return [entries]
+
+    # Try to find cut after adding each entry
+    chunks: list[list[Entry]] = []
+    current: list[Entry] = []
+    for entry in entries:
+        candidate = current + [entry]
+        if _entries_char_count(candidate) > max_chars and current:
+            chunks.append(current)
+            current = [entry]
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
+    return chunks if chunks else [entries]
 
 
-def _get_casting_time_key(spell: dict) -> str:
-    """Determine which casting time template key matches this spell."""
-    raw_time = spell.get("time_raw", "")
-    _, unit = _parse_time(raw_time)
-    unit = unit.lower().strip()
-    # Normalize
-    if unit == "bonus action":
-        return "bonus"
-    if unit == "action":
-        return "action"
-    if unit == "reaction":
-        return "reaction"
-    if unit == "minute":
-        return "minute"
-    return "action"  # default
+def _make_continuation_entries(
+    chunks: list[list[Entry]], name: str
+) -> list[tuple[str, list[Entry]]]:
+    """Tag each chunk with a [N/total] suffix on the name."""
+    total = len(chunks)
+    if total == 1:
+        return [(name, chunks[0])]
+    return [(f"{name} [{i}/{total}]", chunk) for i, chunk in enumerate(chunks, 1)]
 
 
-def _spell_to_model(raw: dict) -> Spell:
+def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
     """Convert a raw 5etools spell dict to a Spell model."""
-    # Time parsing
     time_list = raw.get("time", [])
     time_models = []
     for t in time_list:
         if isinstance(t, dict):
             time_models.append(
-                {
-                    "number": t.get("number", 1),
-                    "unit": t.get("unit", "action"),
-                }
+                {"number": t.get("number", 1), "unit": t.get("unit", "action")}
             )
 
     if not time_models:
-        # Fallback: parse from time_raw
         raw_time = raw.get("time_raw", "1 action")
         num, unit = _parse_time(raw_time)
         time_models.append({"number": num, "unit": unit})
 
-    # Range parsing
     range_data = raw.get("range", {})
-    range_model: dict = {"type": "point"}
+    range_model: dict = {"type": "point"}  # type: ignore[type-arg]
     if isinstance(range_data, dict):
         range_model["type"] = range_data.get("type", "point")
         dist = range_data.get("distance", {})
         if isinstance(dist, dict):
-            dist_amount = dist.get("amount", None)
             range_model["distance"] = {
                 "type": dist.get("type", "feet"),
-                "amount": dist_amount,
+                "amount": dist.get("amount", None),
             }
         elif isinstance(dist, (int, float)):
             range_model["distance"] = {"type": "feet", "amount": dist}
         elif isinstance(dist, str):
             range_model["distance"] = {"type": "self", "amount": dist}
 
-    # Duration parsing
     duration_list = raw.get("duration", [])
     duration_models = []
     for d in duration_list:
         if isinstance(d, dict):
-            inner = {}
+            inner: dict = {}  # type: ignore[type-arg]
             if "type" in d:
                 inner["type"] = d["type"]
             if "value" in d:
                 inner["value"] = d["value"]
             if "unit" in d:
                 inner["unit"] = d["unit"]
-            # Handle nested duration format: {"duration": {"type": "minute", "amount": 1}}
             if "duration" in d and isinstance(d["duration"], dict):
                 nested = d["duration"]
                 if "type" not in inner:
@@ -229,7 +222,6 @@ def _spell_to_model(raw: dict) -> Spell:
                     inner["value"] = nested.get("amount")
                 if "unit" not in inner:
                     inner["unit"] = nested.get("type")
-            # Handle "duration" key as unit with implicit value
             if (
                 "duration" in d
                 and not isinstance(d["duration"], dict)
@@ -245,41 +237,36 @@ def _spell_to_model(raw: dict) -> Spell:
     if not duration_models:
         duration_models.append({"type": "instant", "value": None, "unit": None})
 
-    # Components
     comp_data = raw.get("components", {})
-    components_model = {
-        "v": False,
-        "s": False,
-        "m": False,
-    }
+    components_model: dict = {"v": False, "s": False, "m": False}  # type: ignore[type-arg]
     if isinstance(comp_data, dict):
         components_model["v"] = bool(comp_data.get("v"))
         components_model["s"] = bool(comp_data.get("s"))
         m_val = comp_data.get("m")
         if isinstance(m_val, dict):
-            # {"text": "a diamond worth...", "cost": 5000}
             components_model["m"] = m_val.get("text", "material")
         elif isinstance(m_val, str):
             components_model["m"] = m_val if m_val != "false" else False
         else:
             components_model["m"] = bool(m_val)
 
-    # Meta
     meta = raw.get("meta", {})
 
-    # Entries flattening: handle {'type': 'list', 'items': [...]} structures
     raw_entries = raw.get("entries", [])
-    entries: list[str] = []
+    entries: list[TextEntry | ListEntry] = []
     for entry in raw_entries:
         if isinstance(entry, dict) and entry.get("type") == "list":
-            for item in entry.get("items", []):
-                if isinstance(item, str):
-                    entries.append(item)
+            items = [
+                _clean_entry_text(item)
+                for item in entry.get("items", [])
+                if isinstance(item, str)
+            ]
+            if items:
+                entries.append(ListEntry(items=items))
         elif isinstance(entry, str):
-            entries.append(entry)
+            entries.append(TextEntry(text=_clean_entry_text(entry)))
 
     components_obj = Components(**components_model)
-
     range_obj = Range(**range_model)
 
     sd = raw.get("scalingLevelDice")
@@ -332,6 +319,119 @@ def _output_stem(
     return os.path.join(output_dir, name)
 
 
+def _slots_for_spell(sp: Spell, max_chars: int, size: CardSize) -> list[CardSlot]:
+    """Convert a Spell model to one or more CardSlots, splitting on overflow."""
+    m_val = sp.components.m
+    m_text = m_val if isinstance(m_val, str) and m_val not in ("", "false") else ""
+    card_type = CardType.SPELL_WITH_MATERIAL if m_text else CardType.SPELL
+    source_name = _SOURCE_NAMES.get(sp.source, sp.source)
+    level_str = "Cantrip" if sp.level == 0 else f"Level {sp.level}"
+
+    chunks = _split_entries(sp.entries, max_chars)
+    named = _make_continuation_entries(chunks, _escape_latex(sp.name))
+
+    return [
+        CardSlot(
+            name=escaped_name,
+            time=sp.display_time(),
+            range=sp.display_range(),
+            components=sp.components.display(),
+            duration=sp.duration[0].display() if sp.duration else "Special",
+            material=m_text,
+            entries=chunk,
+            footer=sp.school_display(),
+            level=level_str,
+            source=source_name,
+            size=size,
+            card_type=card_type,
+        )
+        for escaped_name, chunk in named
+    ]
+
+
+def _slots_for_feat(feat: Feat, max_chars: int, size: CardSize) -> list[CardSlot]:
+    """Convert a Feat model to one or more CardSlots, splitting on overflow."""
+    source_name = _SOURCE_NAMES.get(feat.source, feat.source)
+    prereq = _format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
+    ability = _format_ability(feat.ability) if feat.ability else ""
+
+    # Flatten feat entries (deeply nested) into TextEntry/ListEntry list
+    flat_strs = _flatten_feat_entries(feat.entries)
+    entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
+
+    chunks = _split_entries(entries, max_chars)
+    named = _make_continuation_entries(chunks, _escape_latex(feat.name))
+
+    return [
+        CardSlot(
+            name=escaped_name,
+            entries=chunk,
+            footer=source_name,
+            prerequisite=prereq,
+            ability=ability,
+            source=source_name,
+            size=size,
+            card_type=CardType.FEAT,
+        )
+        for escaped_name, chunk in named
+    ]
+
+
+def _slots_for_feature(
+    feature: ClassFeature, max_chars: int, size: CardSize
+) -> list[CardSlot]:
+    """Convert a ClassFeature model to one or more CardSlots."""
+    source_name = _SOURCE_NAMES.get(feature.source, feature.source)
+    subclass = f" ({feature.subclassName})" if feature.subclassName else ""
+    class_line = _escape_latex(f"{feature.className}{subclass} Level {feature.level}")
+
+    flat_strs = _flatten_feat_entries(feature.entries)
+    entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
+
+    chunks = _split_entries(entries, max_chars)
+    named = _make_continuation_entries(chunks, _escape_latex(feature.name))
+
+    return [
+        CardSlot(
+            name=escaped_name,
+            entries=chunk,
+            footer=source_name,
+            class_line=class_line,
+            source=source_name,
+            size=size,
+            card_type=CardType.FEATURE,
+        )
+        for escaped_name, chunk in named
+    ]
+
+
+def _slots_for_racial_feature(
+    feature: RacialFeature, max_chars: int, size: CardSize
+) -> list[CardSlot]:
+    """Convert a RacialFeature model to one or more CardSlots."""
+    source_name = _SOURCE_NAMES.get(feature.source, feature.source)
+    race_line = _escape_latex(feature.raceName) if feature.raceName else ""
+
+    flat_strs = _flatten_feat_entries(feature.entries)
+    entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
+
+    chunks = _split_entries(entries, max_chars)
+    named = _make_continuation_entries(chunks, _escape_latex(feature.name))
+
+    return [
+        CardSlot(
+            name=escaped_name,
+            entries=chunk,
+            footer=source_name,
+            race_line=race_line,
+            source=source_name,
+            size=size,
+            card_type=CardType.RACIAL_FEATURE,
+        )
+        for escaped_name, chunk in named
+    ]
+
+
 def generate_spells(
     data_dir: str | None = None,
     output_dir: str = "cards",
@@ -341,20 +441,7 @@ def generate_spells(
     dry_run: bool = False,
     skip_overflow: bool = False,
 ) -> List[Spell]:
-    """Load, filter, and render spells to a multi-page PDF.
-
-    Args:
-        data_dir: Path to 5etools spell data directory.
-        output_dir: Directory to write the output files.
-        size: Card size (MTG or 3×5).
-        source: Filter by source abbreviation (e.g. "PHB").
-        spell_class: Filter by class name (e.g. "Wizard", "Paladin").
-        dry_run: If True, print what would be done without writing files.
-        skip_overflow: If True, drop spells whose entries exceed one card.
-
-    Returns:
-        List of Spell models that would be (or were) included.
-    """
+    """Load, filter, and render spells to a multi-page PDF."""
     raw_spells = load_spells(data_dir)
     filtered = filter_spells(raw_spells, source=source, spell_class=spell_class)
 
@@ -362,7 +449,6 @@ def generate_spells(
         print("No spells match the given filters.")
         return []
 
-    # Sort by level, then name
     filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
     models: List[Spell] = [_spell_to_model(s) for s in filtered]
 
@@ -372,16 +458,15 @@ def generate_spells(
             return CardType.SPELL_WITH_MATERIAL
         return CardType.SPELL
 
-    # Skip spells that would overflow when skip_overflow is set
     if skip_overflow and size == CardSize.MTG:
         kept: list[Spell] = []
         skipped: list[str] = []
         for m in models:
             ct = _card_type(m)
             max_chars = _MAX_ENTRIES_CHARS[(size, ct)]
-            entries_len = _effective_char_count(_clean_entries(m.entries))
-            if entries_len > max_chars:
-                skipped.append(f"  {m.name} ({entries_len:.1f} eff chars)")
+            count = _entries_char_count(m.entries)
+            if count > max_chars:
+                skipped.append(f"  {m.name} ({count:.1f} eff chars)")
             else:
                 kept.append(m)
         if skipped:
@@ -404,18 +489,22 @@ def generate_spells(
 
     os.makedirs(output_dir, exist_ok=True)
 
-    # Build card slots from spell models (handles overflow splitting)
-    all_slots: list = []
+    all_slots: list[CardSlot] = []
     for m in models:
         ct = _card_type(m)
         max_chars = _MAX_ENTRIES_CHARS[(size, ct)]
         all_slots.extend(_slots_for_spell(m, max_chars, size))
 
-    latex = render_document(all_slots, size)
-    total_pages = latex.count("\\clearpage") + 1
+    card_type = (
+        CardType.SPELL_WITH_MATERIAL
+        if any(s.card_type == CardType.SPELL_WITH_MATERIAL for s in all_slots)
+        else CardType.SPELL
+    )
+
+    doc = MultiCardDocument(all_slots, size, card_type)
+    doc.write_tex(tex_path)
+    total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} spells → {total_pages} page(s)")
-    with open(tex_path, "w", encoding="utf-8") as fh:
-        fh.write(latex)
     print(f"  ✓ {tex_path}")
 
     result = render_pdf(tex_path, output_dir=output_dir)
@@ -434,18 +523,7 @@ def generate_feats(
     source: str | None = None,
     dry_run: bool = False,
 ) -> list[Feat]:
-    """Load, filter, and render feats to a multi-page PDF.
-
-    Args:
-        data_dir: Path to 5etools data directory.
-        output_dir: Directory to write the output files.
-        size: Card size (MTG or 3×5).
-        source: Filter by source abbreviation (e.g. "PHB").
-        dry_run: If True, print what would be done without writing files.
-
-    Returns:
-        List of Feat models that would be (or were) included.
-    """
+    """Load, filter, and render feats to a multi-page PDF."""
     raw_feats = load_feats(data_dir)
     filtered = filter_feats(raw_feats, source=source)
 
@@ -453,7 +531,6 @@ def generate_feats(
         print("No feats match the given filters.")
         return []
 
-    # Sort by name
     filtered.sort(key=lambda f: f.get("name", ""))
     models = [Feat(**f) for f in filtered]
 
@@ -471,17 +548,15 @@ def generate_feats(
 
     os.makedirs(output_dir, exist_ok=True)
 
-    # Build card slots from feat models (handles overflow splitting)
     max_chars = _MAX_ENTRIES_CHARS[(size, CardType.FEAT)]
-    all_slots: list = []
+    all_slots: list[CardSlot] = []
     for m in models:
         all_slots.extend(_slots_for_feat(m, max_chars, size))
 
-    latex = render_document(all_slots, size, card_type=CardType.FEAT)
-    total_pages = latex.count("\\clearpage") + 1
+    doc = MultiCardDocument(all_slots, size, CardType.FEAT)
+    doc.write_tex(tex_path)
+    total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} feats → {total_pages} page(s)")
-    with open(tex_path, "w", encoding="utf-8") as fh:
-        fh.write(latex)
     print(f"  ✓ {tex_path}")
 
     result = render_pdf(tex_path, output_dir=output_dir)
@@ -501,19 +576,7 @@ def generate_class_features(
     class_name: str | None = None,
     dry_run: bool = False,
 ) -> list[ClassFeature]:
-    """Load, filter, and render class features to a multi-page PDF.
-
-    Args:
-        data_dir: Path to 5etools data directory.
-        output_dir: Directory to write the output files.
-        size: Card size (MTG or 3x5).
-        source: Filter by source abbreviation (e.g. "PHB").
-        class_name: Filter by class name (e.g. "Wizard", "Paladin").
-        dry_run: If True, print what would be done without writing files.
-
-    Returns:
-        List of ClassFeature models that would be (or were) included.
-    """
+    """Load, filter, and render class features to a multi-page PDF."""
     raw_features = load_class_features(data_dir)
     filtered = filter_class_features(raw_features, source=source, class_name=class_name)
 
@@ -521,13 +584,8 @@ def generate_class_features(
         print("No class features match the given filters.")
         return []
 
-    # Sort by (class, level, name)
     filtered.sort(
-        key=lambda f: (
-            f.get("_className", ""),
-            f.get("level", 0),
-            f.get("name", ""),
-        )
+        key=lambda f: (f.get("_className", ""), f.get("level", 0), f.get("name", ""))
     )
     models = [ClassFeature(**f) for f in filtered]
 
@@ -545,17 +603,15 @@ def generate_class_features(
 
     os.makedirs(output_dir, exist_ok=True)
 
-    # Build card slots from feature models (handles overflow splitting)
     max_chars = _MAX_ENTRIES_CHARS[(size, CardType.FEATURE)]
-    all_slots: list = []
+    all_slots: list[CardSlot] = []
     for m in models:
         all_slots.extend(_slots_for_feature(m, max_chars, size))
 
-    latex = render_document(all_slots, size, card_type=CardType.FEATURE)
-    total_pages = latex.count("\\clearpage") + 1
+    doc = MultiCardDocument(all_slots, size, CardType.FEATURE)
+    doc.write_tex(tex_path)
+    total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} class features → {total_pages} page(s)")
-    with open(tex_path, "w", encoding="utf-8") as fh:
-        fh.write(latex)
     print(f"  ✓ {tex_path}")
 
     result = render_pdf(tex_path, output_dir=output_dir)
@@ -575,19 +631,7 @@ def generate_racial_features(
     race_name: str | None = None,
     dry_run: bool = False,
 ) -> list[RacialFeature]:
-    """Load, filter, and render racial features to a multi-page PDF.
-
-    Args:
-        data_dir: Path to 5etools data directory.
-        output_dir: Directory to write the output files.
-        size: Card size (MTG or 3x5).
-        source: Filter by source abbreviation (e.g. "PHB").
-        race_name: Filter by race name (e.g. "Elf", "Dwarf").
-        dry_run: If True, print what would be done without writing files.
-
-    Returns:
-        List of RacialFeature models that would be (or were) included.
-    """
+    """Load, filter, and render racial features to a multi-page PDF."""
     raw_features = load_racial_features(data_dir)
     filtered = filter_racial_features(raw_features, source=source, race_name=race_name)
 
@@ -595,13 +639,7 @@ def generate_racial_features(
         print("No racial features match the given filters.")
         return []
 
-    # Sort by (race name, trait name)
-    filtered.sort(
-        key=lambda f: (
-            f.get("raceName", ""),
-            f.get("name", ""),
-        )
-    )
+    filtered.sort(key=lambda f: (f.get("raceName", ""), f.get("name", "")))
     models = [RacialFeature(**f) for f in filtered]
 
     stem = _output_stem(output_dir, source, race_name, size, prefix="racial_features")
@@ -619,15 +657,14 @@ def generate_racial_features(
     os.makedirs(output_dir, exist_ok=True)
 
     max_chars = _MAX_ENTRIES_CHARS[(size, CardType.RACIAL_FEATURE)]
-    all_slots: list = []
+    all_slots: list[CardSlot] = []
     for m in models:
         all_slots.extend(_slots_for_racial_feature(m, max_chars, size))
 
-    latex = render_document(all_slots, size, card_type=CardType.RACIAL_FEATURE)
-    total_pages = latex.count("\\clearpage") + 1
+    doc = MultiCardDocument(all_slots, size, CardType.RACIAL_FEATURE)
+    doc.write_tex(tex_path)
+    total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} racial features → {total_pages} page(s)")
-    with open(tex_path, "w", encoding="utf-8") as fh:
-        fh.write(latex)
     print(f"  ✓ {tex_path}")
 
     result = render_pdf(tex_path, output_dir=output_dir)

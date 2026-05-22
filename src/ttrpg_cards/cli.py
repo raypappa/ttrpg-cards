@@ -24,7 +24,10 @@ from .generator import (
     generate_racial_features,
 )
 from .models import CardSize
-from .templates import get_available_sizes
+
+
+def get_available_sizes() -> list[CardSize]:
+    return list(CardSize)
 
 
 def _get_data_dir(
