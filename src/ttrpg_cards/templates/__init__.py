@@ -18,7 +18,7 @@ from fontTools.ttLib import TTFont
 
 # ── Source name mapping ───────────────────────────────────────────────────────
 
-_SOURCE_NAMES = {
+SOURCE_NAMES = {
     "PHB": "Player's Handbook",
     "XGE": "Xanathar's Guide to Everything",
     "TCE": "Tasha's Cauldron of Everything",
@@ -47,7 +47,7 @@ _ABILITY_NAMES = {
 # ── LaTeX escaping / 5etools tag stripping ────────────────────────────────────
 
 
-def _escape_latex(text: str) -> str:
+def escape_latex(text: str) -> str:
     """Escape LaTeX special characters."""
     replacements = {
         "&": r"\&",
@@ -66,7 +66,7 @@ def _escape_latex(text: str) -> str:
     return text
 
 
-def _strip_5etools_tags(text: str) -> str:
+def strip_5etools_tags(text: str) -> str:
     """Remove 5etools {@tag content} markup from raw text, keeping display text.
 
     Works by repeatedly stripping innermost (non-nested) {@...} tags,
@@ -142,7 +142,7 @@ def _un_escape_latex(text: str) -> str:
     return text
 
 
-def _effective_char_count(text: str) -> float:
+def effective_char_count(text: str) -> float:
     """Return character count adjusted for glyph widths.
 
     Measures total rendered glyph width relative to the font's average,
@@ -159,7 +159,7 @@ def _effective_char_count(text: str) -> float:
 # ── Feat / feature entry helpers ─────────────────────────────────────────────
 
 
-def _format_prerequisite(prereq: list) -> str:  # type: ignore[type-arg]
+def format_prerequisite(prereq: list) -> str:  # type: ignore[type-arg]
     """Format a feat prerequisite list into a display string."""
     parts = []
     for p in prereq:
@@ -214,7 +214,7 @@ def _format_prerequisite(prereq: list) -> str:  # type: ignore[type-arg]
     return "; ".join(parts)
 
 
-def _format_ability(ability: list) -> str:  # type: ignore[type-arg]
+def format_ability(ability: list) -> str:  # type: ignore[type-arg]
     """Format a feat ability score increase into a display string."""
     parts = []
     for a in ability:
@@ -248,7 +248,7 @@ def _format_ability(ability: list) -> str:  # type: ignore[type-arg]
     return "; ".join(parts)
 
 
-def _flatten_feat_entries(entries: list) -> list[str]:  # type: ignore[type-arg]
+def flatten_feat_entries(entries: list) -> list[str]:  # type: ignore[type-arg]
     """Recursively flatten feat entries, extracting plain text strings.
 
     Handles nested structures: list items, section blocks, item blocks,
@@ -269,29 +269,29 @@ def _flatten_feat_entries(entries: list) -> list[str]:  # type: ignore[type-arg]
                         name = item.get("name", "")
                         item_entries = item.get("entries", [])
                         if name:
-                            result.extend(_flatten_feat_entries([name]))
+                            result.extend(flatten_feat_entries([name]))
                         if item_entries:
-                            result.extend(_flatten_feat_entries(item_entries))
+                            result.extend(flatten_feat_entries(item_entries))
             elif etype == "section":
-                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+                result.extend(flatten_feat_entries(entry.get("entries", [])))
             elif etype == "entries":
                 name = entry.get("name", "")
                 if name:
-                    result.extend(_flatten_feat_entries([name]))
-                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+                    result.extend(flatten_feat_entries([name]))
+                result.extend(flatten_feat_entries(entry.get("entries", [])))
             elif etype == "item":
                 name = entry.get("name", "")
                 if name:
-                    result.extend(_flatten_feat_entries([name]))
-                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+                    result.extend(flatten_feat_entries([name]))
+                result.extend(flatten_feat_entries(entry.get("entries", [])))
             elif etype == "table":
                 caption = entry.get("caption", "")
                 if caption:
                     result.append(f"See {caption}")
             elif etype == "ability":
-                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+                result.extend(flatten_feat_entries(entry.get("entries", [])))
             elif etype == "inset":
-                result.extend(_flatten_feat_entries(entry.get("entries", [])))
+                result.extend(flatten_feat_entries(entry.get("entries", [])))
             elif etype == "refSubclassFeature":
                 ref = entry.get("subclassFeature", "")
                 if ref:

@@ -161,10 +161,10 @@ class FeatSingleCard:
         return doc
 
     def _slot_from_feat(self, feat, size: CardSize) -> CardSlot:
-        from ..templates import _format_prerequisite, _format_ability
+        from ..templates import format_prerequisite, format_ability
 
-        prereq = _format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
-        ability = _format_ability(feat.ability) if feat.ability else ""
+        prereq = format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
+        ability = format_ability(feat.ability) if feat.ability else ""
 
         return CardSlot(
             name=feat.name,
