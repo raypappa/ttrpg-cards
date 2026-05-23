@@ -33,12 +33,11 @@ _CARD_H: dict[CardSize, float] = {
 }
 
 # tcolorbox frame: boxrule + inner padding (left+right, top+bottom)
-# card_inner_h = cardh - top_pad - bottom_pad - 2*boxrule  (approx)
-# config.py uses: \dimexpr\cardh - 3mm - 3pt\relax  (MTG)
-#                 \dimexpr\cardh - 4mm - 4pt\relax  (3x5)
+# config.py uses: \dimexpr\cardh - 2mm - 3pt\relax   (MTG:   top=1.5mm + bottom=0.5mm + 2×1.5pt)
+#                 \dimexpr\cardh - 2.5mm - 4pt\relax  (3x5:   top=2mm   + bottom=0.5mm + 2×2pt)
 _INNER_H_SUBTRACT: dict[CardSize, float] = {
-    CardSize.MTG: mm(3.0) + 3.0,  # 3mm + 3pt
-    CardSize.THREE_BY_FIVE: mm(4.0) + 4.0,  # 4mm + 4pt
+    CardSize.MTG: mm(2.0) + 3.0,  # 2mm + 3pt
+    CardSize.THREE_BY_FIVE: mm(2.5) + 4.0,  # 2.5mm + 4pt
 }
 
 # Usable text width inside the tcolorbox (card width minus left+right padding)

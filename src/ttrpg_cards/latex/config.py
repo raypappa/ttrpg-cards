@@ -13,8 +13,8 @@ FONT_DIR = os.path.expanduser("/usr/share/fonts/opentype/opendyslexic")
 def card_dimensions(size: CardSize) -> tuple[str, str, str, str, str]:
     """Return (card_width, card_height, card_inner_height, gutter, tcb_inner_left)."""
     if size == CardSize.MTG:
-        return ("63.5mm", "88.9mm", r"\dimexpr\cardh-3mm-3pt\relax", "2.646mm", "1.5mm")
-    return ("76.2mm", "127mm", r"\dimexpr\cardh-4mm-4pt\relax", "2.646mm", "2mm")
+        return ("63.5mm", "88.9mm", r"\dimexpr\cardh-2mm-3pt\relax", "2.646mm", "1.5mm")
+    return ("76.2mm", "127mm", r"\dimexpr\cardh-2.5mm-4pt\relax", "2.646mm", "2mm")
 
 
 CARD_FRAME_OPTIONS: dict[CardSize, dict[str, str]] = {
@@ -24,7 +24,7 @@ CARD_FRAME_OPTIONS: dict[CardSize, dict[str, str]] = {
         "left": "1.5mm",
         "right": "1.5mm",
         "top": "1.5mm",
-        "bottom": "1.5mm",
+        "bottom": "0.5mm",
     },
     CardSize.THREE_BY_FIVE: {
         "boxrule": "2pt",
@@ -32,7 +32,7 @@ CARD_FRAME_OPTIONS: dict[CardSize, dict[str, str]] = {
         "left": "2mm",
         "right": "2mm",
         "top": "2mm",
-        "bottom": "2mm",
+        "bottom": "0.5mm",
     },
 }
 
