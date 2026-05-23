@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, cast
 
 from pylatex import Command, HFill, NoEscape, VerticalSpace, Center, MiniPage, Itemize
 from pylatex.base_classes import Container
-from pylatex.position import HorizontalSpace
 from pylatex.utils import bold
 
 from .card_base import CardInteriorBuilder, CardSlot
@@ -43,16 +42,7 @@ class FeatInteriorBuilder(CardInteriorBuilder):
         has_prereq = bool(self.slot.prerequisite)
         has_ability = bool(self.slot.ability)
 
-        mp.append(HorizontalSpace(r"-\tcbinnerleft"))
-        mp.append(
-            NoEscape(
-                r"{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}"
-            )
-        )
-        mp.append(Command("par"))
-        mp.append(Command("nobreak"))
-        mp.append(Command("nointerlineskip"))
-        mp.append(VerticalSpace("1mm"))
+        self._add_section_rule(mp)
 
         if has_prereq:
             mp.append(
@@ -69,16 +59,7 @@ class FeatInteriorBuilder(CardInteriorBuilder):
         if has_ability:
             if has_prereq:
                 # separator rule between prereq and ability
-                mp.append(HorizontalSpace(r"-\tcbinnerleft"))
-                mp.append(
-                    NoEscape(
-                        r"{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}"
-                    )
-                )
-                mp.append(Command("par"))
-                mp.append(Command("nobreak"))
-                mp.append(Command("nointerlineskip"))
-                mp.append(VerticalSpace("1mm"))
+                self._add_section_rule(mp)
             mp.append(
                 NoEscape(
                     r"{\color{cardtext}\tiny\textbf{Ability Increase: }}"
@@ -91,16 +72,7 @@ class FeatInteriorBuilder(CardInteriorBuilder):
             mp.append(VerticalSpace("1mm"))
 
         if has_prereq or has_ability:
-            mp.append(HorizontalSpace(r"-\tcbinnerleft"))
-            mp.append(
-                NoEscape(
-                    r"{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}"
-                )
-            )
-            mp.append(Command("par"))
-            mp.append(Command("nobreak"))
-            mp.append(Command("nointerlineskip"))
-            mp.append(VerticalSpace("1mm"))
+            self._add_section_rule(mp)
 
     def _add_entries(self, mp: Container) -> None:
         for entry in self.slot.entries:

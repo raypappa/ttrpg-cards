@@ -118,22 +118,6 @@ class SpellInteriorBuilder(CardInteriorBuilder):
                         )
         mp.append(HFill())
 
-    def _add_rule(self, container: Container) -> None:
-        """Add a horizontal rule."""
-        container.append(HorizontalSpace(r"-\tcbinnerleft"))
-        container.append(
-            TextColor(
-                "cardborder",
-                Command(
-                    "rule",
-                    arguments=[
-                        NoEscape(r"\dimexpr\linewidth+2\tcbinnerleft\relax"),
-                        "1pt",
-                    ],
-                ),
-            )
-        )
-
     def _add_footer(self, mp: Container) -> None:
         """Add the footer with rule, level, and footer text."""
         self._add_rule(mp)

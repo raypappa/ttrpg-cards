@@ -77,10 +77,17 @@ class CardInteriorBuilder(ABC):
             )
         )
 
-    def _add_footer_bar(self, container: Container) -> None:
-        """Add footer bar with rule and spacing."""
+    def _add_section_rule(self, container: Container) -> None:
+        """Add a full-bleed rule with par/nobreak/nointerlineskip/1mm spacing.
+
+        Use between card sections (title→meta, meta→body, body→footer).
+        """
         self._add_rule(container)
         container.append(Command("par"))
         container.append(Command("nobreak"))
         container.append(Command("nointerlineskip"))
         container.append(VerticalSpace("1mm"))
+
+    def _add_footer_bar(self, container: Container) -> None:
+        """Add footer bar with rule and spacing."""
+        self._add_section_rule(container)

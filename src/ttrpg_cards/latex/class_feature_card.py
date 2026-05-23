@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, cast
 
 from pylatex import Command, HFill, NoEscape, VerticalSpace, Center, MiniPage, Itemize
 from pylatex.base_classes import Container
-from pylatex.position import HorizontalSpace
 from pylatex.utils import bold
 
 from .card_base import CardInteriorBuilder, CardSlot
@@ -40,16 +39,7 @@ class ClassFeatureInteriorBuilder(CardInteriorBuilder):
 
     def _add_class_line(self, mp: Container) -> None:
         """Add horizontal rule then optional class/level line."""
-        mp.append(HorizontalSpace(r"-\tcbinnerleft"))
-        mp.append(
-            NoEscape(
-                r"{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}"
-            )
-        )
-        mp.append(Command("par"))
-        mp.append(Command("nobreak"))
-        mp.append(Command("nointerlineskip"))
-        mp.append(VerticalSpace("1mm"))
+        self._add_section_rule(mp)
 
         if self.slot.class_line:
             mp.append(
@@ -61,16 +51,7 @@ class ClassFeatureInteriorBuilder(CardInteriorBuilder):
             mp.append(Command("nobreak"))
             mp.append(Command("nointerlineskip"))
             mp.append(VerticalSpace("1mm"))
-            mp.append(HorizontalSpace(r"-\tcbinnerleft"))
-            mp.append(
-                NoEscape(
-                    r"{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}"
-                )
-            )
-            mp.append(Command("par"))
-            mp.append(Command("nobreak"))
-            mp.append(Command("nointerlineskip"))
-            mp.append(VerticalSpace("1mm"))
+            self._add_section_rule(mp)
 
     def _add_entries(self, mp: Container) -> None:
         for entry in self.slot.entries:
