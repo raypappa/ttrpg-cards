@@ -62,14 +62,24 @@ def card_text_width(size: CardSize) -> float:
 
 
 # ── Fixed section heights (pt) ────────────────────────────────────────────────
-# Measured empirically from compiled output at the relevant font sizes.
-# Title uses \small (≈8.5pt text) in Center{}; stat table uses two tabularx rows.
-
-_TITLE_HEIGHT_PT = 13.0  # Center{} with \small text + implicit spacing
-_STAT_TABLE_HEIGHT_PT = 28.0  # tabularx with 2 data rows + 3 hlines
-_MATERIAL_HEIGHT_PT = 14.0  # italic line + rule + 0.5mm vspace each side
-# Footer: 1pt rule + 0.5mm gap (1.42pt) + 7.5pt baselineskip of fixed 6pt text
+# Measured from compiled output at the relevant font sizes.
+#
+# Title: \small (8.5pt/10.2pt baselineskip) in Center{} with \topsep=0pt = ~12pt
+_TITLE_HEIGHT_PT = 12.0
+#
+# Stat table: tabularx with 2 data rows + 3 hlines.
+# Each cell stacks \statlabel (5pt/6pt bls) + \statvalue (7pt/8pt bls) via \\.
+# Row height ≈ 6+8+6pt padding = ~20pt per row; 2 rows + 3×1pt hlines + 0.2mm gap
+# = 40 + 3 + 0.57 ≈ 44pt
+_STAT_TABLE_HEIGHT_PT = 44.0
+#
+# Material: 7.5pt bls line + \par\nobreak\nointerlineskip + 0.5mm + 1pt rule + 0.5mm
+# = 7.5 + 0 + 1.42 + 1 + 1.42 ≈ 12pt
+_MATERIAL_HEIGHT_PT = 12.0
+#
+# Footer: 1pt rule + 0.5mm (1.42pt) + 7.5pt fixed text baselineskip ≈ 10pt
 _FOOTER_HEIGHT_PT = 10.0
+#
 _FEAT_HEADER_LINE_PT = 10.0  # one prereq or ability line (tiny text + spacing)
 _FEAT_SECTION_RULE_PT = 3.0  # rule + par/nobreak/nointerlineskip/1mm
 
@@ -86,7 +96,9 @@ def available_entries_height(
 ) -> float:
     """Return available height in points for the entries section.
 
-    Subtracts fixed-height sections from the card interior height.
+    Subtracts fixed-height sections from the card interior height, then
+    applies a 10% safety margin to account for \\par inter-paragraph spacing,
+    list environment overhead, and measurement uncertainty.
     """
     h = card_inner_height(size)
     h -= _TITLE_HEIGHT_PT
@@ -106,6 +118,9 @@ def available_entries_height(
             h -= _FEAT_SECTION_RULE_PT  # closing rule (header→entries)
 
     h -= _FOOTER_HEIGHT_PT
+    # 10% safety margin: accounts for \par inter-paragraph spacing,
+    # list environment overhead, and fixed-section measurement uncertainty.
+    h *= 0.90
     return max(h, 0.0)
 
 
