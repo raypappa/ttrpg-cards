@@ -96,6 +96,7 @@ class SpellInteriorBuilder(CardInteriorBuilder):
             )
             mp.append(Command("par"))
             mp.append(Command("nobreak"))
+            mp.append(Command("nointerlineskip"))
             mp.append(VerticalSpace("0.5mm"))
             self._add_rule(mp)
             mp.append(VerticalSpace("0.5mm"))
