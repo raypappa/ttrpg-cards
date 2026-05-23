@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, cast
 
 from pylatex import (
     Command,
-    HFill,
     NoEscape,
     VerticalSpace,
     Center,
@@ -95,6 +94,8 @@ class SpellInteriorBuilder(CardInteriorBuilder):
                     + r"}"
                 )
             )
+            mp.append(Command("par"))
+            mp.append(Command("nobreak"))
             mp.append(VerticalSpace("0.5mm"))
             self._add_rule(mp)
             mp.append(VerticalSpace("0.5mm"))
@@ -115,28 +116,29 @@ class SpellInteriorBuilder(CardInteriorBuilder):
                                 r"{\color{cardtext}\cardtextsize " + item + r"}",
                             )
                         )
-        mp.append(HFill())
+        # Push footer to bottom of minipage
+        mp.append(NoEscape(r"\vfill"))
 
     def _add_footer(self, mp: Container) -> None:
-        """Add the footer with rule, level, and footer text."""
+        """Add the footer rule + school + level, pinned to bottom of card.
+
+        Layout (bottom-up):
+          2mm tcolorbox bottom padding  (from boxrule config)
+          6pt  level text line
+          0.5mm gap
+          1pt  rule
+        """
         self._add_rule(mp)
         mp.append(VerticalSpace("0.5mm"))
         mp.append(
             NoEscape(
                 r"{\color{cardtext}\fontsize{6pt}{7.5pt}\selectfont "
                 + bold(NoEscape(self.slot.footer))
-                + r"}"
-            )
-        )
-        mp.append(HFill())
-        mp.append(
-            NoEscape(
-                r"{\color{cardtext}\fontsize{6pt}{7.5pt}\selectfont "
+                + r"\hfill "
                 + self.slot.level
                 + r"}"
             )
         )
-        mp.append(VerticalSpace("0.5mm"))
 
 
 class SpellSingleCard:
