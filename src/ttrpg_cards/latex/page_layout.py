@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from pylatex import Document, NewPage, NoEscape
+from pylatex import Document, NoEscape
 from pylatex.position import TextBlock
 
 from ..models import CardSize, CardType
@@ -113,7 +113,14 @@ class MultiCardDocument:
         pages = [slots[i : i + per_page] for i in range(0, len(slots), per_page)]
         for i, page_slots in enumerate(pages):
             if i > 0:
-                doc.append(NewPage())
+                # \clearpage (not \newpage) forces a physical page boundary.
+                # textpos "overlay" removes boxes from normal flow, so we also
+                # need a zero-height strut to give LaTeX something to typeset
+                # on each page — otherwise \clearpage collapses empty pages.
+                doc.append(NoEscape(r"\clearpage\strut"))
+            else:
+                # First page also needs a strut so the page isn't empty.
+                doc.append(NoEscape(r"\strut"))
             self._add_page(doc, page_slots)
         return doc
 
