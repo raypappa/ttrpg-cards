@@ -19,8 +19,8 @@ def _common_packages(doc: Document) -> None:
     doc.packages.add(Package("array"))
     doc.packages.add(Package("textpos", options=["absolute", "overlay"]))
     doc.packages.add(Package("enumitem"))
-    doc.preamble.append(Command("setlist", arguments="[itemize]{nosep}"))
-    doc.preamble.append(Command("setlist", arguments="[enumerate]{nosep}"))
+    doc.preamble.append(NoEscape(r"\setlist[itemize]{nosep}"))
+    doc.preamble.append(NoEscape(r"\setlist[enumerate]{nosep}"))
     # Option C1: zero out \topsep and \partopsep so Center/list envs add no extra padding
     doc.preamble.append(SetLength("\\topsep", "0pt"))
     doc.preamble.append(SetLength("\\partopsep", "0pt"))
