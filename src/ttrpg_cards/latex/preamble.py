@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pylatex import Command, Document, NoEscape
 from pylatex.package import Package
-from pylatex.table import ColumnType
+from pylatex.table import COLUMN_LETTERS
 
 from ..models import CardSize, CardType
 from .commands import NewLength, ProvideCommand, RenewCommand, SetLength
@@ -108,19 +108,22 @@ def add_spell_preamble(doc: Document, size: CardSize) -> None:
     doc.preamble.append(Command("arrayrulecolor", "cardborder"))
     doc.preamble.append(SetLength("\\arrayrulewidth", "1pt"))
     doc.preamble.append(SetLength("\\tabcolsep", "0pt"))
-    # Column types with embedded \hspace{2pt} (raw LaTeX, cannot decompose)
+    # Column types for spell stat table.
+    # ColumnType wraps modifications as >{...\arraybackslash}base which breaks
+    # when the modification string already contains >{}. Use NoEscape directly.
+    # Register C and D with pylatex's column-letter set so Tabularx validates correctly.
+    COLUMN_LETTERS.update({"C", "D"})
     doc.preamble.append(
-        ColumnType(
-            "C",
-            "X",
-            r">{\hspace{2pt}\centering\arraybackslash}",
+        NoEscape(r"\newcolumntype{C}{>{\hspace{2pt}\centering\arraybackslash}X}")
+    )
+    doc.preamble.append(
+        NoEscape(
+            r"\newcolumntype{D}{>{\hspace{2pt}\centering\arraybackslash}X<{\hspace{2pt}}}"
         )
     )
     doc.preamble.append(
-        ColumnType(
-            "D",
-            "X",
-            r">{\hspace{2pt}\centering\arraybackslash}<{\hspace{2pt}}",
+        NoEscape(
+            r"\newcolumntype{D}{>{\hspace{2pt}\centering\arraybackslash}X<{\hspace{2pt}}}"
         )
     )
 

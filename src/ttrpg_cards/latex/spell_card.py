@@ -86,11 +86,11 @@ class SpellInteriorBuilder(CardInteriorBuilder):
         mp.append(VerticalSpace("0.2mm"))
 
     def _add_material_component(self, mp: Container) -> None:
-        """Add the material component line if present."""
+        """Add the material component line if present (fixed 6pt — not adaptive)."""
         if self.slot.material:
             mp.append(
                 NoEscape(
-                    r"{\color{cardtext}\cardtextsize "
+                    r"{\color{cardtext}\fontsize{6pt}{7.5pt}\selectfont "
                     + italic(NoEscape(self.slot.material))
                     + r"}"
                 )
@@ -123,13 +123,19 @@ class SpellInteriorBuilder(CardInteriorBuilder):
         mp.append(VerticalSpace("0.5mm"))
         mp.append(
             NoEscape(
-                r"{\color{cardtext}\cardtextsize "
+                r"{\color{cardtext}\fontsize{6pt}{7.5pt}\selectfont "
                 + bold(NoEscape(self.slot.footer))
                 + r"}"
             )
         )
         mp.append(HFill())
-        mp.append(NoEscape(self.slot.level))
+        mp.append(
+            NoEscape(
+                r"{\color{cardtext}\fontsize{6pt}{7.5pt}\selectfont "
+                + self.slot.level
+                + r"}"
+            )
+        )
         mp.append(VerticalSpace("0.5mm"))
 
 
