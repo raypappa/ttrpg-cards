@@ -155,6 +155,7 @@ def _split_entries(
             has_prereq=has_prereq,
             has_ability=has_ability,
             n_paragraphs=sum(1 for e in chunk if isinstance(e, TextEntry)),
+            n_list_items=sum(len(e.items) for e in chunk if isinstance(e, ListEntry)),
         )
 
     if _fits(entries):
@@ -350,12 +351,14 @@ def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
     slots: list[CardSlot] = []
     for escaped_name, chunk in named:
         n_paragraphs = sum(1 for e in chunk if isinstance(e, TextEntry))
+        n_list_items = sum(len(e.items) for e in chunk if isinstance(e, ListEntry))
         font_pt, baseline_pt = pick_font_size(
             _entries_text(chunk),
             size=size,
             card_type=card_type,
             has_material=has_material,
             n_paragraphs=n_paragraphs,
+            n_list_items=n_list_items,
         )
         slots.append(
             CardSlot(
@@ -402,6 +405,7 @@ def _slots_for_feat(feat: Feat, size: CardSize) -> list[CardSlot]:
     slots: list[CardSlot] = []
     for escaped_name, chunk in named:
         n_paragraphs = sum(1 for e in chunk if isinstance(e, TextEntry))
+        n_list_items = sum(len(e.items) for e in chunk if isinstance(e, ListEntry))
         font_pt, baseline_pt = pick_font_size(
             _entries_text(chunk),
             size=size,
@@ -409,6 +413,7 @@ def _slots_for_feat(feat: Feat, size: CardSize) -> list[CardSlot]:
             has_prereq=has_prereq,
             has_ability=has_ability,
             n_paragraphs=n_paragraphs,
+            n_list_items=n_list_items,
         )
         slots.append(
             CardSlot(
@@ -442,11 +447,13 @@ def _slots_for_feature(feature: ClassFeature, size: CardSize) -> list[CardSlot]:
     slots: list[CardSlot] = []
     for escaped_name, chunk in named:
         n_paragraphs = sum(1 for e in chunk if isinstance(e, TextEntry))
+        n_list_items = sum(len(e.items) for e in chunk if isinstance(e, ListEntry))
         font_pt, baseline_pt = pick_font_size(
             _entries_text(chunk),
             size=size,
             card_type=CardType.FEATURE,
             n_paragraphs=n_paragraphs,
+            n_list_items=n_list_items,
         )
         slots.append(
             CardSlot(
@@ -478,11 +485,13 @@ def _slots_for_racial_feature(feature: RacialFeature, size: CardSize) -> list[Ca
     slots: list[CardSlot] = []
     for escaped_name, chunk in named:
         n_paragraphs = sum(1 for e in chunk if isinstance(e, TextEntry))
+        n_list_items = sum(len(e.items) for e in chunk if isinstance(e, ListEntry))
         font_pt, baseline_pt = pick_font_size(
             _entries_text(chunk),
             size=size,
             card_type=CardType.RACIAL_FEATURE,
             n_paragraphs=n_paragraphs,
+            n_list_items=n_list_items,
         )
         slots.append(
             CardSlot(
@@ -552,12 +561,16 @@ def generate_spells(
 
             text = _entries_text(m.entries)
             n_paragraphs = sum(1 for e in m.entries if isinstance(e, TextEntry))
+            n_list_items = sum(
+                len(e.items) for e in m.entries if isinstance(e, ListEntry)
+            )
             if not _entries_fit(
                 text,
                 size=size,
                 card_type=ct,
                 has_material=has_mat,
                 n_paragraphs=n_paragraphs,
+                n_list_items=n_list_items,
             ):
                 count = _entries_char_count(m.entries)
                 skipped.append(f"  {m.name} ({count:.1f} eff chars)")
