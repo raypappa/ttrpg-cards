@@ -137,8 +137,11 @@ _FONT_CANDIDATES: list[tuple[float, float]] = [
     (5.0, 6.0),
 ]
 
-# OpenDyslexic average glyph advance in em units (measured from font metrics)
-_AVG_GLYPH_EM = 0.5373
+# OpenDyslexic average glyph advance in em units (measured from font metrics).
+# Actual mean across all glyphs in OpenDyslexic-Regular.otf = 0.6350.
+# Must match _font_avg_advance() in text.py — effective_char_count() normalises
+# by that constant, so estimate_lines() must use the same value.
+_AVG_GLYPH_EM = 0.6350
 
 
 def estimate_lines(
