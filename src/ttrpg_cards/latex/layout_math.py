@@ -69,9 +69,8 @@ def card_text_width(size: CardSize) -> float:
 _TITLE_HEIGHT_PT = 13.0  # Center{} with \small text + implicit spacing
 _STAT_TABLE_HEIGHT_PT = 28.0  # tabularx with 2 data rows + 3 hlines
 _MATERIAL_HEIGHT_PT = 14.0  # italic line + rule + 0.5mm vspace each side
-# Footer height = rule line (inline \rule occupies one baselineskip of surrounding
-# adaptive font) + 0.5mm gap (1.42pt) + fixed 7.5pt footer-text baselineskip.
-_FOOTER_FIXED_PT = mm(0.5) + 7.5  # 1.42 + 7.5 = ~8.92 pt (font-independent part)
+# Footer: 1pt rule + 0.5mm gap (1.42pt) + 7.5pt baselineskip of fixed 6pt text
+_FOOTER_HEIGHT_PT = 10.0
 _FEAT_HEADER_LINE_PT = 10.0  # one prereq or ability line (tiny text + spacing)
 _FEAT_SECTION_RULE_PT = 3.0  # rule + par/nobreak/nointerlineskip/1mm
 
@@ -79,20 +78,9 @@ _FEAT_SECTION_RULE_PT = 3.0  # rule + par/nobreak/nointerlineskip/1mm
 # ── Available height for entries ──────────────────────────────────────────────
 
 
-def footer_height(baselineskip_pt: float) -> float:
-    """Height consumed by the spell-card footer at the given adaptive baselineskip.
-
-    The footer rule is an inline \\rule — it occupies one line of the surrounding
-    adaptive font (= baselineskip_pt), then a 0.5mm gap, then one fixed 6pt/7.5pt
-    text line.
-    """
-    return baselineskip_pt + _FOOTER_FIXED_PT
-
-
 def available_entries_height(
     size: CardSize,
     card_type: CardType,
-    baselineskip_pt: float,
     has_material: bool = False,
     has_prereq: bool = False,
     has_ability: bool = False,
@@ -118,7 +106,7 @@ def available_entries_height(
                 h -= _FEAT_SECTION_RULE_PT  # separator between prereq and ability
             h -= _FEAT_SECTION_RULE_PT  # closing rule (header→entries)
 
-    h -= footer_height(baselineskip_pt)
+    h -= _FOOTER_HEIGHT_PT
     return max(h, 0.0)
 
 
@@ -171,7 +159,7 @@ def pick_font_size(
 
     for font_pt, line_pt in _FONT_CANDIDATES:
         avail_h = available_entries_height(
-            size, card_type, line_pt, has_material, has_prereq, has_ability
+            size, card_type, has_material, has_prereq, has_ability
         )
         lines = estimate_lines(entries_text, font_pt, line_pt, text_w)
         if lines * line_pt <= avail_h:
@@ -192,7 +180,7 @@ def entries_fit(
     """Return True if entries fit on one card at the smallest font size."""
     font_pt, line_pt = _FONT_CANDIDATES[-1]
     avail_h = available_entries_height(
-        size, card_type, line_pt, has_material, has_prereq, has_ability
+        size, card_type, has_material, has_prereq, has_ability
     )
     text_w = card_text_width(size)
     lines = estimate_lines(entries_text, font_pt, line_pt, text_w)
