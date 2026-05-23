@@ -34,6 +34,7 @@ from .models import (
 )
 from .latex import CardSlot, MultiCardDocument
 from .latex.layout_math import pick_font_size
+from .latex.validator import print_validation, validate_tex
 from .text import escape_latex, strip_5etools_tags, effective_char_count
 from .feat_utils import (
     flatten_feat_entries,
@@ -581,6 +582,7 @@ def generate_spells(
     total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} spells → {total_pages} page(s)")
     print(f"  ✓ {tex_path}")
+    print_validation(tex_path, validate_tex(tex_path))
 
     result = render_pdf(tex_path, output_dir=output_dir)
     if result:
@@ -632,6 +634,7 @@ def generate_feats(
     total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} feats → {total_pages} page(s)")
     print(f"  ✓ {tex_path}")
+    print_validation(tex_path, validate_tex(tex_path))
 
     result = render_pdf(tex_path, output_dir=output_dir)
     if result:
@@ -686,6 +689,7 @@ def generate_class_features(
     total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} class features → {total_pages} page(s)")
     print(f"  ✓ {tex_path}")
+    print_validation(tex_path, validate_tex(tex_path))
 
     result = render_pdf(tex_path, output_dir=output_dir)
     if result:
@@ -738,6 +742,7 @@ def generate_racial_features(
     total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} racial features → {total_pages} page(s)")
     print(f"  ✓ {tex_path}")
+    print_validation(tex_path, validate_tex(tex_path))
 
     result = render_pdf(tex_path, output_dir=output_dir)
     if result:
