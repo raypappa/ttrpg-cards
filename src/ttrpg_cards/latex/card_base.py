@@ -63,7 +63,7 @@ class CardInteriorBuilder(ABC):
 
     def _add_rule(self, container: Container) -> None:
         """Add a horizontal rule with proper spacing and color."""
-        container.append(HorizontalSpace(r"-\tcbinnerleft"))
+        container.append(HorizontalSpace(NoEscape(r"-\tcbinnerleft")))
         container.append(
             TextColor(
                 "cardborder",

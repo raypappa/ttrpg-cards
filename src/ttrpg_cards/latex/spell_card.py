@@ -15,7 +15,6 @@ from pylatex import (
     Itemize,
 )
 from pylatex.base_classes import Container
-from pylatex.basic import TextColor
 from pylatex.position import HorizontalSpace
 from pylatex.utils import bold, italic
 from .commands import RenewCommand
@@ -63,12 +62,12 @@ class SpellInteriorBuilder(CardInteriorBuilder):
         self._set_font_size(mp)
         with mp.create(Center()):
             mp.append(Command("small"))
-            mp.append(bold(TextColor("cardtext", self.slot.name)))
+            mp.append(NoEscape(r"{\color{cardtext}\textbf{" + self.slot.name + r"}}"))
         # No \vspace correction needed — \topsep/\partopsep are 0pt (Option C1)
 
     def _add_stat_table(self, mp: Container) -> None:
         """Add the spell statistics table (casting time, range, components, duration)."""
-        mp.append(HorizontalSpace(r"-\tcbinnerleft"))
+        mp.append(HorizontalSpace(NoEscape(r"-\tcbinnerleft")))
         width_arg = NoEscape(r"\dimexpr\linewidth+2\tcbinnerleft\relax")
         with mp.create(Tabularx("C|D", width_argument=width_arg)) as table:
             table.add_hline()

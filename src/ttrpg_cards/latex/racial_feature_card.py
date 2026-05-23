@@ -40,7 +40,7 @@ class RacialFeatureInteriorBuilder(CardInteriorBuilder):
 
     def _add_race_line(self, mp: Container) -> None:
         """Add horizontal rule then optional race/subrace line."""
-        mp.append(HorizontalSpace(r"-\tcbinnerleft"))
+        mp.append(HorizontalSpace(NoEscape(r"-\tcbinnerleft")))
         mp.append(
             NoEscape(
                 r"{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}"
@@ -61,7 +61,7 @@ class RacialFeatureInteriorBuilder(CardInteriorBuilder):
             mp.append(Command("nobreak"))
             mp.append(Command("nointerlineskip"))
             mp.append(VerticalSpace("1mm"))
-            mp.append(HorizontalSpace(r"-\tcbinnerleft"))
+            mp.append(HorizontalSpace(NoEscape(r"-\tcbinnerleft")))
             mp.append(
                 NoEscape(
                     r"{\color{cardborder}\rule{\dimexpr\linewidth+2\tcbinnerleft\relax}{1pt}}"

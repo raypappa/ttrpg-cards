@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pylatex import Command, Document
+from pylatex import Command, Document, NoEscape
 from pylatex.package import Package
 from pylatex.table import ColumnType
 
@@ -32,14 +32,14 @@ def _setmainfont(doc: Document) -> None:
         Command(
             "setmainfont",
             options=[
-                "Path=" + FONT_DIR + "/",
-                "Extension=.otf",
-                "UprightFont=OpenDyslexic-Regular",
-                "BoldFont=OpenDyslexic-Bold",
-                "ItalicFont=OpenDyslexic-Italic",
-                "BoldItalicFont=OpenDyslexic-BoldItalic",
+                NoEscape("Path=" + FONT_DIR + "/"),
+                NoEscape("Extension=.otf"),
+                NoEscape("UprightFont=OpenDyslexic-Regular"),
+                NoEscape("BoldFont=OpenDyslexic-Bold"),
+                NoEscape("ItalicFont=OpenDyslexic-Italic"),
+                NoEscape("BoldItalicFont=OpenDyslexic-BoldItalic"),
             ],
-            arguments="OpenDyslexic-Regular",
+            arguments=NoEscape("OpenDyslexic-Regular"),
         )
     )
 

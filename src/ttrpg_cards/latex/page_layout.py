@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from pylatex import Document, NewPage
+from pylatex import Document, NewPage, NoEscape
 from pylatex.position import TextBlock
 
 from ..models import CardSize, CardType
@@ -52,35 +52,23 @@ _BUILDER_MAP: dict[CardType, type[CardInteriorBuilder]] = {
 }
 
 
-def _tcolorbox_options(size: CardSize, blank: bool = False) -> dict[str, object]:
-    """Return tcolorbox option dict for a card (or blank placeholder)."""
+def _tcolorbox_options(size: CardSize, blank: bool = False) -> NoEscape:
+    """Return tcolorbox option string for a card (or blank placeholder)."""
     is_mtg = size == CardSize.MTG
     arc = "2mm" if is_mtg else "3mm"
     if blank:
-        return {
-            "width": r"\cardw",
-            "height": r"\cardh",
-            "colback": "cardbg",
-            "colframe": "cardbg",
-            "boxrule": "0pt",
-            "arc": arc,
-        }
-    return {
-        "width": r"\cardw",
-        "height": r"\cardh",
-        "colback": "cardbg",
-        "colframe": "cardborder",
-        "boxrule": "1.5pt" if is_mtg else "2pt",
-        "arc": arc,
-        "boxsep": "0mm",
-        "left": "1.5mm" if is_mtg else "2mm",
-        "right": "1.5mm" if is_mtg else "2mm",
-        "top": "1.5mm" if is_mtg else "2mm",
-        "bottom": "1.5mm" if is_mtg else "2mm",
-        "valign": "top",
-        "enhanced": None,
-        "clip upper": "true",
-    }
+        return NoEscape(
+            r"width=\cardw,height=\cardh"
+            f",colback=cardbg,colframe=cardbg,boxrule=0pt,arc={arc}"
+        )
+    left = right = top = bottom = "1.5mm" if is_mtg else "2mm"
+    boxrule = "1.5pt" if is_mtg else "2pt"
+    return NoEscape(
+        r"width=\cardw,height=\cardh"
+        f",colback=cardbg,colframe=cardborder,boxrule={boxrule},arc={arc}"
+        f",boxsep=0mm,left={left},right={right},top={top},bottom={bottom}"
+        ",valign=top,enhanced,clip upper=true"
+    )
 
 
 class MultiCardDocument:
@@ -147,7 +135,10 @@ class MultiCardDocument:
                     pass
 
     def write_tex(self, path: str) -> None:
-        self.doc.generate_tex(path)
+        # generate_tex() appends ".tex" automatically — strip it first to avoid
+        # producing "foo.tex.tex".
+        stem = path[:-4] if path.endswith(".tex") else path
+        self.doc.generate_tex(stem)
 
     def write_pdf(self, path: str) -> None:
         self.doc.generate_pdf(
