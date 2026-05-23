@@ -146,14 +146,22 @@ def estimate_lines(
     font_pt: float,
     line_pt: float,
     text_width_pt: float,
+    n_paragraphs: int = 1,
 ) -> float:
-    """Estimate number of lines entries will occupy at the given font size."""
+    """Estimate number of lines entries will occupy at the given font size.
+
+    Each paragraph boundary (\\par) forces the current line to end and starts
+    a new one, effectively adding one extra line per paragraph break.
+    """
     glyph_width_pt = font_pt * _AVG_GLYPH_EM
     chars_per_line = text_width_pt / glyph_width_pt
     eff_chars = effective_char_count(entries_text)
     if chars_per_line <= 0:
         return eff_chars
-    return math.ceil(eff_chars / chars_per_line)
+    text_lines = math.ceil(eff_chars / chars_per_line)
+    # Each paragraph break forces a new line (last line of paragraph is short)
+    par_breaks = max(0, n_paragraphs - 1)
+    return text_lines + par_breaks
 
 
 def pick_font_size(
@@ -163,6 +171,7 @@ def pick_font_size(
     has_material: bool = False,
     has_prereq: bool = False,
     has_ability: bool = False,
+    n_paragraphs: int = 1,
 ) -> tuple[float, float]:
     """Return (font_pt, baselineskip_pt) — the largest size where entries fit.
 
@@ -175,7 +184,7 @@ def pick_font_size(
         avail_h = available_entries_height(
             size, card_type, has_material, has_prereq, has_ability
         )
-        lines = estimate_lines(entries_text, font_pt, line_pt, text_w)
+        lines = estimate_lines(entries_text, font_pt, line_pt, text_w, n_paragraphs)
         if lines * line_pt <= avail_h:
             return font_pt, line_pt
 
@@ -190,6 +199,7 @@ def entries_fit(
     has_material: bool = False,
     has_prereq: bool = False,
     has_ability: bool = False,
+    n_paragraphs: int = 1,
 ) -> bool:
     """Return True if entries fit on one card at the smallest font size."""
     font_pt, line_pt = _FONT_CANDIDATES[-1]
@@ -197,5 +207,5 @@ def entries_fit(
         size, card_type, has_material, has_prereq, has_ability
     )
     text_w = card_text_width(size)
-    lines = estimate_lines(entries_text, font_pt, line_pt, text_w)
+    lines = estimate_lines(entries_text, font_pt, line_pt, text_w, n_paragraphs)
     return lines * line_pt <= avail_h
