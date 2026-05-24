@@ -272,15 +272,6 @@ wheels = [
 ]
 
 [[package]]
-name = "ordered-set"
-version = "4.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4c/ca/bfac8bc689799bcca4157e0e0ced07e70ce125193fc2e166d2e685b7e2fe/ordered-set-4.1.0.tar.gz", hash = "sha256:694a8e44c87657c59292ede72891eb91d34131f6531463aab3009191c77364a8", size = 12826, upload-time = "2022-01-26T14:38:56.6Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/33/55/af02708f230eb77084a299d7b08175cff006dea4f2721074b92cdb0296c0/ordered_set-4.1.0-py3-none-any.whl", hash = "sha256:046e1132c71fcf3330438a539928932caf51ddbc582496833e23de611de14562", size = 7634, upload-time = "2022-01-26T14:38:48.677Z" },
-]
-
-[[package]]
 name = "packaging"
 version = "26.2"
 source = { registry = "https://pypi.org/simple" }
@@ -473,15 +464,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pylatex"
-version = "1.4.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "ordered-set" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/6d/a8/10cf6b955b5fa19438790d9949867e04c785ae845e631c5ef6db444401d1/PyLaTeX-1.4.2.tar.gz", hash = "sha256:bb7b21bec57ecdba3f6f44c856ebebdf6549fd6e80661bd44fd5094236729242", size = 59710, upload-time = "2023-10-19T16:22:54.096Z" }
-
-[[package]]
 name = "pyphen"
 version = "0.17.2"
 source = { registry = "https://pypi.org/simple" }
@@ -546,14 +528,6 @@ wheels = [
 ]
 
 [[package]]
-name = "rvid-tex-runner"
-version = "0.2.0"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ac/84/f9880de8bc1e4b3bbeb7cfd3993d4c66976725156cb18d0030d01e88fc7f/rvid.tex_runner-0.2.0-py3-none-any.whl", hash = "sha256:edc49847d7224444f6818f52019b96fa01e0f07f03ed073512fd967678a8a9e3", size = 5596, upload-time = "2023-04-23T20:53:59.008Z" },
-]
-
-[[package]]
 name = "tinycss2"
 version = "1.5.1"
 source = { registry = "https://pypi.org/simple" }
@@ -586,8 +560,6 @@ dependencies = [
     { name = "fontools" },
     { name = "fonttools" },
     { name = "pydantic" },
-    { name = "pylatex" },
-    { name = "rvid-tex-runner" },
     { name = "weasyprint" },
     { name = "yattag" },
 ]
@@ -607,8 +579,6 @@ requires-dist = [
     { name = "fontools", specifier = ">=0.8.0" },
     { name = "fonttools", specifier = ">=4.63.0" },
     { name = "pydantic", specifier = ">=2.0.0" },
-    { name = "pylatex", specifier = ">=1.4.2" },
-    { name = "rvid-tex-runner", specifier = ">=0.2.0" },
     { name = "weasyprint", specifier = ">=68.1" },
     { name = "yattag", specifier = ">=1.16.1" },
 ]
