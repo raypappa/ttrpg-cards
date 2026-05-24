@@ -31,7 +31,7 @@ from .models import (
     RacialFeature,
     Entry,
 )
-from .latex.layout_math import pick_font_size, entries_fit
+from .renderer.layout import pick_font_size
 from .text import strip_5etools_tags, effective_char_count
 from .feat_utils import (
     flatten_feat_entries,
@@ -104,13 +104,22 @@ def _split_entries(
     has_material: bool = False,
     has_prereq: bool = False,
     has_ability: bool = False,
+    material_text: str = "",
 ) -> list[list[Entry]]:
-    """Split entries into card-sized chunks using height-based overflow detection.
+    """Split entries into card-sized chunks, splitting within entries as needed.
+
+    TextEntry can be split at a word boundary; ListEntry can be split at an
+    item boundary; individual list items are atomic.
 
     Returns a list of entry sublists, each fitting within one card at the
     smallest supported font size.
     """
-    from .latex.layout_math import entries_fit as _entries_fit
+    from .renderer.layout import entries_fit as _entries_fit, FONT_CANDIDATES as _FC
+    from .renderer.layout import available_entries_height as _avail_h
+    from .renderer.layout import chars_per_line as _cpl
+    from .renderer.layout import estimate_lines as _est_lines
+
+    fp, lp = _FC[-1]  # minimum font size
 
     def _fits(chunk: list[Entry]) -> bool:
         return _entries_fit(
@@ -122,22 +131,161 @@ def _split_entries(
             has_ability=has_ability,
             n_paragraphs=sum(1 for e in chunk if isinstance(e, TextEntry)),
             n_list_items=sum(len(e.items) for e in chunk if isinstance(e, ListEntry)),
+            material_text=material_text,
         )
+
+    def _remaining_lines(chunk: list[Entry]) -> float:
+        """Estimated lines still available in the card at min font."""
+        if not chunk:
+            return 0.0
+        avail = _avail_h(
+            size, card_type, has_material, has_prereq, has_ability, material_text
+        )
+        used_lines = _est_lines(
+            _entries_text(chunk),
+            fp,
+            lp,
+            size,
+            n_paragraphs=sum(1 for e in chunk if isinstance(e, TextEntry)),
+            n_list_items=sum(len(e.items) for e in chunk if isinstance(e, ListEntry)),
+        )
+        used_mm = used_lines * lp / 72 * 25.4
+        return max(0.0, (avail - used_mm) / (lp / 72 * 25.4))
 
     if _fits(entries):
         return [entries]
 
     chunks: list[list[Entry]] = []
     current: list[Entry] = []
-    for entry in entries:
+    i = 0
+    while i < len(entries):
+        entry = entries[i]
         candidate = current + [entry]
-        if not _fits(candidate) and current:
-            chunks.append(current)
-            current = [entry]
-        else:
+
+        if _fits(candidate):
             current = candidate
-    if current:
+            i += 1
+            continue
+
+        # Entry doesn't fit in the current card — split it
+        if isinstance(entry, TextEntry):
+            remaining = _remaining_lines(current)
+            cpl = _cpl(size, fp)
+            avail_chars = max(1.0, remaining * cpl)
+            # Binary search for the split point
+            lo, hi = 0, len(entry.text)
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                test_text = entry.text[:mid]
+                test_par = sum(1 for e in current if isinstance(e, TextEntry)) + 1
+                test_li = sum(len(e.items) for e in current if isinstance(e, ListEntry))
+                test_lines = _est_lines(
+                    _entries_text(current) + " " + test_text,
+                    fp,
+                    lp,
+                    size,
+                    n_paragraphs=test_par,
+                    n_list_items=test_li,
+                )
+                test_mm = test_lines * lp / 72 * 25.4
+                if test_mm <= _avail_h(
+                    size,
+                    card_type,
+                    has_material,
+                    has_prereq,
+                    has_ability,
+                    material_text,
+                ):
+                    lo = mid
+                else:
+                    hi = mid - 1
+            split_at = lo
+            # Find nearest word boundary going backward
+            if split_at > 0 and split_at < len(entry.text):
+                pos = split_at
+                while (
+                    pos > split_at - 40
+                    and pos > 0
+                    and entry.text[pos] not in (" ", "\n")
+                ):
+                    pos -= 1
+                if pos > 0:
+                    split_at = pos
+            if split_at <= 0:
+                split_at = max(1, int(avail_chars * 0.8))
+
+            first = entry.text[:split_at].rstrip()
+            rest = entry.text[split_at:].lstrip()
+
+            # Don't split off a tiny fragment — ugly break isn't worth it
+            MIN_SPLIT = 100
+            if first and len(first) >= MIN_SPLIT and rest and len(rest) >= MIN_SPLIT:
+                if current:
+                    chunks.append(current + [TextEntry(text=first)])
+                else:
+                    chunks.append([TextEntry(text=first)])
+                current = [TextEntry(text=rest)]
+            else:
+                if current:
+                    chunks.append(current)
+                current = [entry]
+                i += 1
+                continue
+
+        elif isinstance(entry, ListEntry):
+            remaining = _remaining_lines(current)
+            cpl = _cpl(size, fp)
+            avail_chars = max(1.0, remaining * cpl)
+
+            items = entry.items
+            split_idx = 0
+            char_total = 0.0
+            for item in items:
+                item_chars = effective_char_count(item)
+                if split_idx > 0 and char_total + item_chars > avail_chars:
+                    break
+                char_total += item_chars
+                split_idx += 1
+            if split_idx <= 0:
+                split_idx = 1
+
+            first_items = items[:split_idx]
+            rest_items = items[split_idx:]
+
+            # Don't split off too few items — avoid a card with barely any content
+            MIN_ITEMS = 3
+            if (
+                first_items
+                and len(first_items) >= MIN_ITEMS
+                and rest_items
+                and len(rest_items) >= MIN_ITEMS
+            ):
+                if current:
+                    chunks.append(current + [ListEntry(items=first_items)])
+                else:
+                    chunks.append([ListEntry(items=first_items)])
+                current = [ListEntry(items=rest_items)]
+            else:
+                if current:
+                    chunks.append(current)
+                current = [entry]
+                i += 1
+                continue
+
+        else:
+            if current:
+                chunks.append(current)
+            current = [entry]
+
+        i += 1
+
+    if current and _fits(current):
         chunks.append(current)
+    elif current:
+        # Last chunk doesn't fit at min font — shouldn't happen,
+        # but try appending anyway
+        chunks.append(current)
+
     return chunks if chunks else [entries]
 
 
@@ -315,6 +463,7 @@ def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
         has_material=has_material,
         n_paragraphs=n_paragraphs,
         n_list_items=n_list_items,
+        material_text=m_text,
     )
 
     chunks = _split_entries(
@@ -322,11 +471,12 @@ def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
         size=size,
         card_type=card_type,
         has_material=has_material,
+        material_text=m_text,
     )
     named = _make_continuation_entries(chunks, sp.name)
 
     slots: list[CardSlot] = []
-    for escaped_name, chunk in named:
+    for i, (escaped_name, chunk) in enumerate(named):
         slots.append(
             CardSlot(
                 name=escaped_name,
@@ -334,7 +484,7 @@ def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
                 range=sp.display_range(),
                 components=sp.components.display(),
                 duration=sp.duration[0].display() if sp.duration else "Special",
-                material=m_text,
+                material=m_text if i == 0 else "",
                 entries=chunk,
                 footer=sp.school_display(),
                 level=level_str,
@@ -514,7 +664,7 @@ def generate_spells(
                 "",
                 "false",
             )
-            from .latex.layout_math import entries_fit as _entries_fit
+            from .renderer.layout import entries_fit as _entries_fit
 
             text = _entries_text(m.entries)
             n_paragraphs = sum(1 for e in m.entries if isinstance(e, TextEntry))
