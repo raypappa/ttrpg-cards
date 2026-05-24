@@ -4,8 +4,8 @@ import os
 
 from ..models import CardSize, CardType
 
-FONT_DIR = os.path.expanduser("~/.fonts/OpenDyslexic")
-FONT_DIR_SYSTEM = "/usr/share/fonts/opentype/opendyslexic"
+FONT_DIR = "/usr/share/fonts/opentype/opendyslexic"
+FONT_FAMILY = "OpenDyslexicMono"
 
 CARD_COLORS: dict[CardType, dict[str, str]] = {
     CardType.SPELL: {
@@ -89,22 +89,22 @@ def grid_positions(size: CardSize) -> list[tuple[int, int]]:
 def font_css() -> str:
     return f"""
 @font-face {{
-  font-family: 'OpenDyslexic';
-  src: url('file://{FONT_DIR}/OpenDyslexic3-Regular.ttf') format('truetype');
+  font-family: '{FONT_FAMILY}';
+  src: url('file://{FONT_DIR}/OpenDyslexicMono-Regular.otf') format('opentype');
 }}
 @font-face {{
-  font-family: 'OpenDyslexic';
-  src: url('file://{FONT_DIR}/OpenDyslexic3-Bold.ttf') format('truetype');
+  font-family: '{FONT_FAMILY}';
+  src: url('file://{FONT_DIR}/OpenDyslexicMono-Regular.otf') format('opentype');
   font-weight: bold;
 }}
 @font-face {{
-  font-family: 'OpenDyslexic';
-  src: url('file://{FONT_DIR_SYSTEM}/OpenDyslexic-Italic.otf') format('opentype');
+  font-family: '{FONT_FAMILY}';
+  src: url('file://{FONT_DIR}/OpenDyslexicMono-Regular.otf') format('opentype');
   font-style: italic;
 }}
 @font-face {{
-  font-family: 'OpenDyslexic';
-  src: url('file://{FONT_DIR_SYSTEM}/OpenDyslexic-BoldItalic.otf') format('opentype');
+  font-family: '{FONT_FAMILY}';
+  src: url('file://{FONT_DIR}/OpenDyslexicMono-Regular.otf') format('opentype');
   font-weight: bold;
   font-style: italic;
 }}
@@ -136,7 +136,8 @@ body {{
 
 
 def card_base_css() -> str:
-    return """
+    return (
+        """
 .card {
   position: absolute;
   overflow: hidden;
@@ -147,7 +148,9 @@ def card_base_css() -> str:
   flex-direction: column;
   height: 100%;
   box-sizing: border-box;
-  font-family: 'OpenDyslexic', serif;
+  font-family: '"""
+        + FONT_FAMILY
+        + """', serif;
   hyphens: auto;
   word-wrap: break-word;
   overflow-wrap: break-word;
@@ -228,3 +231,4 @@ def card_base_css() -> str:
   margin-top: 0.3mm;
 }
 """
+    )
