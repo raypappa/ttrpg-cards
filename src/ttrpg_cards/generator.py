@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import os
 import re
-import shutil
-import subprocess
 from typing import List, Optional
 
 from .data_loader import (
@@ -21,6 +19,7 @@ from .data_loader import (
 from .models import (
     CardSize,
     CardType,
+    CardSlot,
     Components,
     ListEntry,
     Range,
@@ -32,16 +31,15 @@ from .models import (
     RacialFeature,
     Entry,
 )
-from .latex import CardSlot, MultiCardDocument
-from .latex.layout_math import pick_font_size
-from .latex.validator import print_validation, validate_tex
-from .text import escape_latex, strip_5etools_tags, effective_char_count
+from .latex.layout_math import pick_font_size, entries_fit
+from .text import strip_5etools_tags, effective_char_count
 from .feat_utils import (
     flatten_feat_entries,
     format_prerequisite,
     format_ability,
     SOURCE_NAMES,
 )
+from .renderer import render_document, write_pdf
 
 
 # Cards per page for layout generation
@@ -51,37 +49,6 @@ _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
 def _chunk(lst: list, size: int) -> list[list]:
     """Split a list into chunks of the given size."""
     return [lst[i : i + size] for i in range(0, len(lst), size)]
-
-
-def render_pdf(
-    tex_path: str,
-    output_dir: str = "cards",
-) -> Optional[str]:
-    """Render a single .tex file to PDF via xelatex."""
-    pdf_output = tex_path.replace(".tex", ".pdf")
-    pdf_dir = os.path.dirname(pdf_output)
-    if pdf_dir:
-        os.makedirs(pdf_dir, exist_ok=True)
-
-    tex_dir = os.path.dirname(tex_path) or "."
-    base_name = os.path.basename(tex_path).replace(".tex", "")
-
-    _xelatex_cmd = [
-        "xelatex",
-        "-interaction=nonstopmode",
-        "-output-directory",
-        tex_dir,
-        tex_path,
-    ]
-    subprocess.run(_xelatex_cmd, capture_output=True, text=True, timeout=60)
-    # Two passes required for tikz remember picture positioning
-    subprocess.run(_xelatex_cmd, capture_output=True, text=True, timeout=60)
-    pdf_file = os.path.join(tex_dir, base_name + ".pdf")
-    if os.path.exists(pdf_file):
-        if os.path.abspath(pdf_file) != os.path.abspath(pdf_output):
-            shutil.copy2(pdf_file, pdf_output)
-        return pdf_file
-    return None
 
 
 def _compile_time_pattern() -> re.Pattern:  # type: ignore[type-arg]
@@ -109,9 +76,8 @@ def _parse_time(time_str: str) -> tuple[int, str]:
 
 
 def _clean_entry_text(text: str) -> str:
-    """Strip 5etools tags, escape LaTeX, collapse whitespace."""
+    """Strip 5etools tags, collapse whitespace."""
     cleaned = strip_5etools_tags(text)
-    cleaned = escape_latex(cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
@@ -346,7 +312,7 @@ def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
         card_type=card_type,
         has_material=has_material,
     )
-    named = _make_continuation_entries(chunks, escape_latex(sp.name))
+    named = _make_continuation_entries(chunks, sp.name)
 
     slots: list[CardSlot] = []
     for escaped_name, chunk in named:
@@ -400,7 +366,7 @@ def _slots_for_feat(feat: Feat, size: CardSize) -> list[CardSlot]:
         has_prereq=has_prereq,
         has_ability=has_ability,
     )
-    named = _make_continuation_entries(chunks, escape_latex(feat.name))
+    named = _make_continuation_entries(chunks, feat.name)
 
     slots: list[CardSlot] = []
     for escaped_name, chunk in named:
@@ -436,13 +402,13 @@ def _slots_for_feature(feature: ClassFeature, size: CardSize) -> list[CardSlot]:
     """Convert a ClassFeature model to one or more CardSlots."""
     source_name = SOURCE_NAMES.get(feature.source, feature.source)
     subclass = f" ({feature.subclassName})" if feature.subclassName else ""
-    class_line = escape_latex(f"{feature.className}{subclass} Level {feature.level}")
+    class_line = f"{feature.className}{subclass} Level {feature.level}"
 
     flat_strs = flatten_feat_entries(feature.entries)
     entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
 
     chunks = _split_entries(entries, size=size, card_type=CardType.FEATURE)
-    named = _make_continuation_entries(chunks, escape_latex(feature.name))
+    named = _make_continuation_entries(chunks, feature.name)
 
     slots: list[CardSlot] = []
     for escaped_name, chunk in named:
@@ -474,13 +440,13 @@ def _slots_for_feature(feature: ClassFeature, size: CardSize) -> list[CardSlot]:
 def _slots_for_racial_feature(feature: RacialFeature, size: CardSize) -> list[CardSlot]:
     """Convert a RacialFeature model to one or more CardSlots."""
     source_name = SOURCE_NAMES.get(feature.source, feature.source)
-    race_line = escape_latex(feature.raceName) if feature.raceName else ""
+    race_line = feature.raceName if feature.raceName else ""
 
     flat_strs = flatten_feat_entries(feature.entries)
     entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
 
     chunks = _split_entries(entries, size=size, card_type=CardType.RACIAL_FEATURE)
-    named = _make_continuation_entries(chunks, escape_latex(feature.name))
+    named = _make_continuation_entries(chunks, feature.name)
 
     slots: list[CardSlot] = []
     for escaped_name, chunk in named:
@@ -606,18 +572,11 @@ def generate_spells(
         else CardType.SPELL
     )
 
-    doc = MultiCardDocument(all_slots, size, card_type)
-    doc.write_tex(tex_path)
+    html = render_document(all_slots, size, card_type)
+    write_pdf(html, pdf_path)
     total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} spells → {total_pages} page(s)")
-    print(f"  ✓ {tex_path}")
-    print_validation(tex_path, validate_tex(tex_path))
-
-    result = render_pdf(tex_path, output_dir=output_dir)
-    if result:
-        print(f"  ✓ {result}")
-    else:
-        print(f"  ✗ PDF compilation failed — check {tex_path}")
+    print(f"  ✓ {pdf_path}")
 
     return models
 
@@ -658,18 +617,11 @@ def generate_feats(
     for m in models:
         all_slots.extend(_slots_for_feat(m, size))
 
-    doc = MultiCardDocument(all_slots, size, CardType.FEAT)
-    doc.write_tex(tex_path)
+    html = render_document(all_slots, size, CardType.FEAT)
+    write_pdf(html, pdf_path)
     total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} feats → {total_pages} page(s)")
-    print(f"  ✓ {tex_path}")
-    print_validation(tex_path, validate_tex(tex_path))
-
-    result = render_pdf(tex_path, output_dir=output_dir)
-    if result:
-        print(f"  ✓ {result}")
-    else:
-        print(f"  ✗ PDF compilation failed — check {tex_path}")
+    print(f"  ✓ {pdf_path}")
 
     return models
 
@@ -713,18 +665,11 @@ def generate_class_features(
     for m in models:
         all_slots.extend(_slots_for_feature(m, size))
 
-    doc = MultiCardDocument(all_slots, size, CardType.FEATURE)
-    doc.write_tex(tex_path)
+    html = render_document(all_slots, size, CardType.FEATURE)
+    write_pdf(html, pdf_path)
     total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} class features → {total_pages} page(s)")
-    print(f"  ✓ {tex_path}")
-    print_validation(tex_path, validate_tex(tex_path))
-
-    result = render_pdf(tex_path, output_dir=output_dir)
-    if result:
-        print(f"  ✓ {result}")
-    else:
-        print(f"  ✗ PDF compilation failed — check {tex_path}")
+    print(f"  ✓ {pdf_path}")
 
     return models
 
@@ -766,17 +711,10 @@ def generate_racial_features(
     for m in models:
         all_slots.extend(_slots_for_racial_feature(m, size))
 
-    doc = MultiCardDocument(all_slots, size, CardType.RACIAL_FEATURE)
-    doc.write_tex(tex_path)
+    html = render_document(all_slots, size, CardType.RACIAL_FEATURE)
+    write_pdf(html, pdf_path)
     total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
     print(f"Found {len(models)} racial features → {total_pages} page(s)")
-    print(f"  ✓ {tex_path}")
-    print_validation(tex_path, validate_tex(tex_path))
-
-    result = render_pdf(tex_path, output_dir=output_dir)
-    if result:
-        print(f"  ✓ {result}")
-    else:
-        print(f"  ✗ PDF compilation failed — check {tex_path}")
+    print(f"  ✓ {pdf_path}")
 
     return models

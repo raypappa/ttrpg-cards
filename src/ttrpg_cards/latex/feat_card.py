@@ -82,7 +82,7 @@ class FeatInteriorBuilder(CardInteriorBuilder):
                 )
                 mp.append(Command("par"))
             elif isinstance(entry, ListEntry):
-                with mp.create(Itemize(options="nosep")) as it:
+                with mp.create(Itemize(options="nosep,leftmargin=*,labelsep=2pt")) as it:
                     for item in entry.items:
                         it.add_item(
                             NoEscape(r"{\color{cardtext}\cardtextsize " + item + r"}")

@@ -19,11 +19,13 @@ def _common_packages(doc: Document) -> None:
     doc.packages.add(Package("array"))
     doc.packages.add(Package("textpos", options=["absolute", "overlay"]))
     doc.packages.add(Package("enumitem"))
-    doc.preamble.append(NoEscape(r"\setlist[itemize]{nosep}"))
+    doc.preamble.append(NoEscape(r"\setlist[itemize]{nosep,leftmargin=*,labelsep=2pt}"))
     doc.preamble.append(NoEscape(r"\setlist[enumerate]{nosep}"))
     # Option C1: zero out \topsep and \partopsep so Center/list envs add no extra padding
     doc.preamble.append(SetLength("\\topsep", "0pt"))
     doc.preamble.append(SetLength("\\partopsep", "0pt"))
+    # Allow looser line breaks to prevent overfull hboxes from character-width variance
+    doc.preamble.append(SetLength("\\emergencystretch", "1em"))
 
 
 def _setmainfont(doc: Document) -> None:

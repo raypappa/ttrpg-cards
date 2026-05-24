@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, List, Optional, Union
 
@@ -230,3 +230,27 @@ class CardPath(BaseModel):
     tex_path: str
     pdf_path: str
     grouping: str  # e.g. "spells/action/0/"
+
+
+@dataclass
+class CardSlot:
+    """Data structure holding all information needed to render a card."""
+
+    name: str
+    time: str = ""
+    range: str = ""
+    components: str = ""
+    duration: str = ""
+    material: str = ""
+    entries: list[Entry] = field(default_factory=list)
+    footer: str = ""
+    level: str = ""
+    source: str = ""
+    prerequisite: str = ""
+    ability: str = ""
+    class_line: str = ""
+    race_line: str = ""
+    font_pt: float = 6.0
+    baselineskip_pt: float = 7.0
+    size: CardSize = CardSize.MTG
+    card_type: CardType = CardType.SPELL
