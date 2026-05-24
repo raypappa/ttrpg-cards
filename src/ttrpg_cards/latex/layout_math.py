@@ -128,13 +128,12 @@ def available_entries_height(
 
 # (font_pt, baselineskip_pt) — largest first so we pick the biggest that fits
 _FONT_CANDIDATES: list[tuple[float, float]] = [
+    (8.5, 9.5),
     (8.0, 9.0),
     (7.5, 8.5),
     (7.0, 8.0),
     (6.5, 7.5),
     (6.0, 7.0),
-    (5.5, 6.5),
-    (5.0, 6.0),
 ]
 
 # ── Measured chars-per-line lookup table ──────────────────────────────────────
@@ -142,20 +141,18 @@ _FONT_CANDIDATES: list[tuple[float, float]] = [
 # OpenDyslexic-Regular at each font size inside a savebox matching each card's
 # text width. No guessed constants; re-run the script if font or geometry changes.
 _CHARS_PER_LINE: dict[tuple[CardSize, float], float] = {
+    (CardSize.MTG, 8.5): 33.5,
     (CardSize.MTG, 8.0): 36.6,
     (CardSize.MTG, 7.5): 39.6,
     (CardSize.MTG, 7.0): 43.1,
     (CardSize.MTG, 6.5): 43.9,
     (CardSize.MTG, 6.0): 48.4,
-    (CardSize.MTG, 5.5): 53.0,
-    (CardSize.MTG, 5.0): 59.8,
+    (CardSize.THREE_BY_FIVE, 8.5): 39.0,
     (CardSize.THREE_BY_FIVE, 8.0): 43.1,
     (CardSize.THREE_BY_FIVE, 7.5): 47.4,
     (CardSize.THREE_BY_FIVE, 7.0): 48.2,
     (CardSize.THREE_BY_FIVE, 6.5): 52.6,
     (CardSize.THREE_BY_FIVE, 6.0): 59.3,
-    (CardSize.THREE_BY_FIVE, 5.5): 60.8,
-    (CardSize.THREE_BY_FIVE, 5.0): 68.2,
 }
 
 

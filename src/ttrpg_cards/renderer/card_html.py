@@ -14,7 +14,8 @@ def _bleed_margins(pl: float) -> tuple[float, float]:
 def _full_bleed_style(pl: float, border_color: str) -> str:
     neg, extra = _bleed_margins(pl)
     return (
-        f"margin:{neg}mm;"
+        f"margin-left:{neg}mm;margin-right:{neg}mm;"
+        f"margin-top:0;margin-bottom:0;"
         f"width:calc(100% - {2 * neg}mm);"
         f"border:none;border-top:1pt solid {border_color};"
     )
@@ -73,11 +74,12 @@ def _render_stat_table(
     neg, extra = _bleed_margins(pl)
     table_style = (
         f"width:calc(100% - {2 * neg}mm);"
-        f"margin:{neg}mm;"
+        f"margin-left:{neg}mm;margin-right:{neg}mm;"
         f"border-collapse:collapse;"
         f"table-layout:fixed; "
         f"border-top:1pt solid {c['border']};"
         f"border-bottom:1pt solid {c['border']};"
+        f"margin-top:0.5mm;margin-bottom:0;"
     )
     with tag("table", klass="stats", style=table_style):
         # Row 1: Casting Time | Range
@@ -113,7 +115,7 @@ def _render_stat_table(
                 with tag("div", klass="statvalue"):
                     text(slot.duration)
 
-    stag("hr", style=f"height:0.2mm;border:none;margin:0;background:transparent;")
+    stag("hr", style="height:0;border:none;margin:0;padding:0;")
 
 
 def _render_material(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
@@ -122,11 +124,7 @@ def _render_material(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -
 
     with tag("div", klass="material"):
         text(slot.material)
-    stag(
-        "hr",
-        style=_full_bleed_style(pl, c["border"])
-        + "margin-top:0.3mm;margin-bottom:0.3mm;",
-    )
+    stag("hr", style=_full_bleed_style(pl, c["border"]))
 
 
 def _render_header_section(
@@ -200,7 +198,7 @@ def _render_race_line(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) 
 
 
 def _render_entries(doc, tag, text, slot: CardSlot) -> None:
-    with tag("div", klass="entries"):
+    with tag("div", klass="entries", style="padding-top:0.2mm;"):
         for entry in slot.entries:
             if isinstance(entry, TextEntry):
                 with tag("p"):

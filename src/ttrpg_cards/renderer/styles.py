@@ -4,7 +4,8 @@ import os
 
 from ..models import CardSize, CardType
 
-FONT_DIR = os.path.expanduser("/usr/share/fonts/opentype/opendyslexic")
+FONT_DIR = os.path.expanduser("~/.fonts/OpenDyslexic")
+FONT_DIR_SYSTEM = "/usr/share/fonts/opentype/opendyslexic"
 
 CARD_COLORS: dict[CardType, dict[str, str]] = {
     CardType.SPELL: {
@@ -45,7 +46,7 @@ CARD_DIMS: dict[CardSize, dict[str, float]] = {
         "card_h": 88.9,
         "boxrule": 1.5,
         "arc": 2.0,
-        "pad_lr": 1.5,
+        "pad_lr": 1.0,
         "pad_top": 1.5,
         "pad_bot": 0.5,
         "gap": 2.646,
@@ -59,7 +60,7 @@ CARD_DIMS: dict[CardSize, dict[str, float]] = {
         "card_h": 127.0,
         "boxrule": 2.0,
         "arc": 3.0,
-        "pad_lr": 2.0,
+        "pad_lr": 1.0,
         "pad_top": 2.0,
         "pad_bot": 0.5,
         "gap": 2.646,
@@ -89,21 +90,21 @@ def font_css() -> str:
     return f"""
 @font-face {{
   font-family: 'OpenDyslexic';
-  src: url('file://{FONT_DIR}/OpenDyslexic-Regular.otf') format('opentype');
+  src: url('file://{FONT_DIR}/OpenDyslexic3-Regular.ttf') format('truetype');
 }}
 @font-face {{
   font-family: 'OpenDyslexic';
-  src: url('file://{FONT_DIR}/OpenDyslexic-Bold.otf') format('opentype');
+  src: url('file://{FONT_DIR}/OpenDyslexic3-Bold.ttf') format('truetype');
   font-weight: bold;
 }}
 @font-face {{
   font-family: 'OpenDyslexic';
-  src: url('file://{FONT_DIR}/OpenDyslexic-Italic.otf') format('opentype');
+  src: url('file://{FONT_DIR_SYSTEM}/OpenDyslexic-Italic.otf') format('opentype');
   font-style: italic;
 }}
 @font-face {{
   font-family: 'OpenDyslexic';
-  src: url('file://{FONT_DIR}/OpenDyslexic-BoldItalic.otf') format('opentype');
+  src: url('file://{FONT_DIR_SYSTEM}/OpenDyslexic-BoldItalic.otf') format('opentype');
   font-weight: bold;
   font-style: italic;
 }}
@@ -157,7 +158,8 @@ def card_base_css() -> str:
   font-size: 8.5pt;
   line-height: 1.2;
   color: var(--meta);
-  margin: 0 0 1mm 0;
+  margin: 0 0 1.5mm 0;
+  padding-top: 0.3mm;
 }
 .stats {
   border-collapse: collapse;
@@ -178,8 +180,8 @@ def card_base_css() -> str:
   color: var(--meta);
 }
 .statvalue {
-  font-size: var(--cardtext-size);
-  line-height: var(--baselineskip);
+  font-size: 6.5pt;
+  line-height: 8pt;
   color: var(--text);
 }
 .material {
@@ -223,5 +225,6 @@ def card_base_css() -> str:
   display: flex;
   justify-content: space-between;
   color: var(--text);
+  margin-top: 0.3mm;
 }
 """

@@ -34,6 +34,11 @@ def render_document(
     card_w = d["card_w"]
     card_h = d["card_h"]
 
+    grid_w = cols * card_w + (cols - 1) * gap
+    grid_h = rows * card_h + (rows - 1) * gap
+    offset_x = (d["page_w"] - grid_w) / 2
+    offset_y = (d["page_h"] - grid_h) / 2
+
     pages = [slots[i : i + per_page] for i in range(0, len(slots), per_page)]
     positions = grid_positions(size)
 
@@ -52,8 +57,8 @@ def render_document(
                 with tag("div", klass="page"):
                     for idx, slot in enumerate(page_slots):
                         col, row = positions[idx]
-                        left = col * (card_w + gap)
-                        top = row * (card_h + gap)
+                        left = offset_x + col * (card_w + gap)
+                        top = offset_y + row * (card_h + gap)
                         pos = f"left:{left}mm;top:{top}mm;"
                         html = render_card(slot, pos_style=pos)
                         doc.asis(html)
@@ -61,8 +66,8 @@ def render_document(
                     # Fill empty grid positions with blank cards
                     for idx in range(len(page_slots), per_page):
                         col, row = positions[idx]
-                        left = col * (card_w + gap)
-                        top = row * (card_h + gap)
+                        left = offset_x + col * (card_w + gap)
+                        top = offset_y + row * (card_h + gap)
                         pos = f"left:{left}mm;top:{top}mm;"
                         doc.asis(_blank_card_html(size, pos))
 
