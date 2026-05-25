@@ -8,12 +8,12 @@ max_cards = 1
 
 [cards.spells.AI."Distort Value"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.AI."Fast Friends"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.AI."Gift of Gab"]
@@ -30,7 +30,7 @@ max_cards = 1
 
 [cards.spells.AI."Jim's Magic Missile"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.AI."Motivational Speech"]
@@ -39,7 +39,7 @@ max_cards = 1
 
 [cards.spells.AitFR-AVT."Linked Glyphs"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.BMT.Antagonize]
@@ -48,7 +48,7 @@ max_cards = 1
 
 [cards.spells.BMT."Spirit of Death"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.BMT."Spray of Cards"]
@@ -57,12 +57,12 @@ max_cards = 1
 
 [cards.spells.EGW."Dark Star"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.EGW."Fortune's Favor"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.EGW."Gift of Alacrity"]
@@ -79,7 +79,7 @@ max_cards = 1
 
 [cards.spells.EGW."Immovable Object"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.EGW."Magnify Gravity"]
@@ -92,7 +92,7 @@ max_cards = 1
 
 [cards.spells.EGW."Ravenous Void"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.EGW."Reality Break"]
@@ -145,17 +145,17 @@ max_cards = 1
 
 [cards.spells.FTD."Summon Draconic Spirit"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.GGR."Encode Thoughts"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.IDRotF."Create Magen"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.IDRotF."Frost Fingers"]
@@ -164,17 +164,17 @@ max_cards = 1
 
 [cards.spells.LLK."Flock of Familiars"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.LLK."Galder's Speedy Courier"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.LLK."Galder's Tower"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Acid Splash"]
@@ -199,22 +199,22 @@ max_cards = 1
 
 [cards.spells.PHB."Animal Messenger"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Animal Shapes"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Animate Dead"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Animate Objects"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Antilife Shell"]
@@ -235,7 +235,7 @@ max_cards = 1
 
 [cards.spells.PHB."Arcane Gate"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Arcane Lock"]
@@ -252,12 +252,12 @@ max_cards = 1
 
 [cards.spells.PHB."Astral Projection"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Augury]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Aura of Life"]
@@ -274,7 +274,7 @@ max_cards = 1
 
 [cards.spells.PHB.Awaken]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Bane]
@@ -287,7 +287,7 @@ max_cards = 1
 
 [cards.spells.PHB.Banishment]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Barkskin]
@@ -304,12 +304,12 @@ max_cards = 1
 
 [cards.spells.PHB."Bestow Curse"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Bigby's Hand"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Blade Barrier"]
@@ -338,7 +338,7 @@ max_cards = 1
 
 [cards.spells.PHB.Blink]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Blur]
@@ -355,12 +355,12 @@ max_cards = 1
 
 [cards.spells.PHB."Call Lightning"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Calm Emotions"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Chain Lightning"]
@@ -389,12 +389,12 @@ max_cards = 1
 
 [cards.spells.PHB.Clairvoyance]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Clone]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Cloud of Daggers"]
@@ -403,12 +403,12 @@ max_cards = 1
 
 [cards.spells.PHB.Cloudkill]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Color Spray"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Command]
@@ -417,12 +417,12 @@ max_cards = 1
 
 [cards.spells.PHB.Commune]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Commune with Nature"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Compelled Duel"]
@@ -447,7 +447,7 @@ max_cards = 1
 
 [cards.spells.PHB."Conjure Animals"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Conjure Barrage"]
@@ -460,17 +460,17 @@ max_cards = 1
 
 [cards.spells.PHB."Conjure Elemental"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Conjure Fey"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Conjure Minor Elementals"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Conjure Volley"]
@@ -479,12 +479,12 @@ max_cards = 1
 
 [cards.spells.PHB."Conjure Woodland Beings"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Contact Other Plane"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Contagion]
@@ -493,7 +493,7 @@ max_cards = 1
 
 [cards.spells.PHB.Contingency]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Continual Flame"]
@@ -506,12 +506,12 @@ max_cards = 1
 
 [cards.spells.PHB."Control Weather"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Cordon of Arrows"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Counterspell]
@@ -524,7 +524,7 @@ max_cards = 1
 
 [cards.spells.PHB."Create Undead"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Create or Destroy Water"]
@@ -533,7 +533,7 @@ max_cards = 1
 
 [cards.spells.PHB.Creation]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Crown of Madness"]
@@ -554,7 +554,7 @@ max_cards = 1
 
 [cards.spells.PHB.Darkness]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Darkvision]
@@ -571,12 +571,12 @@ max_cards = 1
 
 [cards.spells.PHB."Delayed Blast Fireball"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Demiplane]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Destructive Wave"]
@@ -597,22 +597,22 @@ max_cards = 1
 
 [cards.spells.PHB."Detect Thoughts"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Dimension Door"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Disguise Self"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Disintegrate]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Dispel Evil and Good"]
@@ -629,7 +629,7 @@ max_cards = 1
 
 [cards.spells.PHB.Divination]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Divine Favor"]
@@ -638,32 +638,32 @@ max_cards = 1
 
 [cards.spells.PHB."Divine Word"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Dominate Beast"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Dominate Monster"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Dominate Person"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Drawmij's Instant Summons"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Dream]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Druidcraft]
@@ -672,7 +672,7 @@ max_cards = 1
 
 [cards.spells.PHB.Earthquake]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Eldritch Blast"]
@@ -705,12 +705,12 @@ max_cards = 1
 
 [cards.spells.PHB.Etherealness]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Evard's Black Tentacles"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Expeditious Retreat"]
@@ -723,7 +723,7 @@ max_cards = 1
 
 [cards.spells.PHB.Fabricate]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Faerie Fire"]
@@ -744,7 +744,7 @@ max_cards = 1
 
 [cards.spells.PHB.Feeblemind]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Feign Death"]
@@ -753,12 +753,12 @@ max_cards = 1
 
 [cards.spells.PHB."Find Familiar"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Find Steed"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Find Traps"]
@@ -767,7 +767,7 @@ max_cards = 1
 
 [cards.spells.PHB."Find the Path"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Finger of Death"]
@@ -800,12 +800,12 @@ max_cards = 1
 
 [cards.spells.PHB."Flaming Sphere"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Flesh to Stone"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Fly]
@@ -818,12 +818,12 @@ max_cards = 1
 
 [cards.spells.PHB.Forbiddance]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Forcecage]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Foresight]
@@ -840,17 +840,17 @@ max_cards = 1
 
 [cards.spells.PHB."Gaseous Form"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Gate]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Geas]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Gentle Repose"]
@@ -859,7 +859,7 @@ max_cards = 1
 
 [cards.spells.PHB."Giant Insect"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Glibness]
@@ -872,7 +872,7 @@ max_cards = 1
 
 [cards.spells.PHB."Glyph of Warding"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Goodberry]
@@ -901,7 +901,7 @@ max_cards = 1
 
 [cards.spells.PHB."Guards and Wards"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Guidance]
@@ -914,7 +914,7 @@ max_cards = 1
 
 [cards.spells.PHB."Gust of Wind"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Hail of Thorns"]
@@ -923,12 +923,12 @@ max_cards = 1
 
 [cards.spells.PHB.Hallow]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Hallucinatory Terrain"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Harm]
@@ -965,7 +965,7 @@ max_cards = 1
 
 [cards.spells.PHB.Hex]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Hold Monster"]
@@ -982,7 +982,7 @@ max_cards = 1
 
 [cards.spells.PHB."Hunger of Hadar"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Hunter's Mark"]
@@ -1003,12 +1003,12 @@ max_cards = 1
 
 [cards.spells.PHB."Illusory Script"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Imprisonment]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Incendiary Cloud"]
@@ -1037,17 +1037,17 @@ max_cards = 1
 
 [cards.spells.PHB."Legend Lore"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Leomund's Secret Chest"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Leomund's Tiny Hut"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Lesser Restoration"]
@@ -1056,7 +1056,7 @@ max_cards = 1
 
 [cards.spells.PHB.Levitate]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Light]
@@ -1077,7 +1077,7 @@ max_cards = 1
 
 [cards.spells.PHB."Locate Creature"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Locate Object"]
@@ -1098,12 +1098,12 @@ max_cards = 1
 
 [cards.spells.PHB."Magic Circle"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Magic Jar"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Magic Missile"]
@@ -1112,7 +1112,7 @@ max_cards = 1
 
 [cards.spells.PHB."Magic Mouth"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Magic Weapon"]
@@ -1121,7 +1121,7 @@ max_cards = 1
 
 [cards.spells.PHB."Major Image"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Mass Cure Wounds"]
@@ -1138,7 +1138,7 @@ max_cards = 1
 
 [cards.spells.PHB."Mass Suggestion"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Maze]
@@ -1147,7 +1147,7 @@ max_cards = 1
 
 [cards.spells.PHB."Meld into Stone"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Melf's Acid Arrow"]
@@ -1172,17 +1172,17 @@ max_cards = 1
 
 [cards.spells.PHB."Minor Illusion"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Mirage Arcane"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Mirror Image"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Mislead]
@@ -1195,27 +1195,27 @@ max_cards = 1
 
 [cards.spells.PHB."Modify Memory"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Moonbeam]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Mordenkainen's Faithful Hound"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Mordenkainen's Magnificent Mansion"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Mordenkainen's Private Sanctum"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Mordenkainen's Sword"]
@@ -1224,7 +1224,7 @@ max_cards = 1
 
 [cards.spells.PHB."Move Earth"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Nondetection]
@@ -1237,12 +1237,12 @@ max_cards = 1
 
 [cards.spells.PHB."Otiluke's Freezing Sphere"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Otiluke's Resilient Sphere"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Otto's Irresistible Dance"]
@@ -1259,7 +1259,7 @@ max_cards = 1
 
 [cards.spells.PHB."Phantasmal Force"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Phantasmal Killer"]
@@ -1272,17 +1272,17 @@ max_cards = 1
 
 [cards.spells.PHB."Planar Ally"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Planar Binding"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Plane Shift"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Plant Growth"]
@@ -1295,7 +1295,7 @@ max_cards = 1
 
 [cards.spells.PHB.Polymorph]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Power Word Heal"]
@@ -1316,7 +1316,7 @@ max_cards = 1
 
 [cards.spells.PHB.Prestidigitation]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Prismatic Spray"]
@@ -1325,7 +1325,7 @@ max_cards = 1
 
 [cards.spells.PHB."Prismatic Wall"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Produce Flame"]
@@ -1334,12 +1334,12 @@ max_cards = 1
 
 [cards.spells.PHB."Programmed Illusion"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Project Image"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Protection from Energy"]
@@ -1360,7 +1360,7 @@ max_cards = 1
 
 [cards.spells.PHB."Raise Dead"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Rary's Telepathic Bond"]
@@ -1385,7 +1385,7 @@ max_cards = 1
 
 [cards.spells.PHB.Reincarnate]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Remove Curse"]
@@ -1398,12 +1398,12 @@ max_cards = 1
 
 [cards.spells.PHB.Resurrection]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Reverse Gravity"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Revivify]
@@ -1412,7 +1412,7 @@ max_cards = 1
 
 [cards.spells.PHB."Rope Trick"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Sacred Flame"]
@@ -1429,7 +1429,7 @@ max_cards = 1
 
 [cards.spells.PHB.Scrying]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Searing Smite"]
@@ -1442,7 +1442,7 @@ max_cards = 1
 
 [cards.spells.PHB.Seeming]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Sending]
@@ -1451,12 +1451,12 @@ max_cards = 1
 
 [cards.spells.PHB.Sequester]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Shapechange]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Shatter]
@@ -1485,17 +1485,17 @@ max_cards = 1
 
 [cards.spells.PHB."Silent Image"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Simulacrum]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Sleep]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Sleet Storm"]
@@ -1504,7 +1504,7 @@ max_cards = 1
 
 [cards.spells.PHB.Slow]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Spare the Dying"]
@@ -1517,12 +1517,12 @@ max_cards = 1
 
 [cards.spells.PHB."Speak with Dead"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Speak with Plants"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Spider Climb"]
@@ -1539,7 +1539,7 @@ max_cards = 1
 
 [cards.spells.PHB."Spiritual Weapon"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Staggering Smite"]
@@ -1548,7 +1548,7 @@ max_cards = 1
 
 [cards.spells.PHB."Stinking Cloud"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Stone Shape"]
@@ -1565,7 +1565,7 @@ max_cards = 1
 
 [cards.spells.PHB.Suggestion]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Sunbeam]
@@ -1582,7 +1582,7 @@ max_cards = 1
 
 [cards.spells.PHB.Symbol]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Tasha's Hideous Laughter"]
@@ -1599,22 +1599,22 @@ max_cards = 1
 
 [cards.spells.PHB.Teleport]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Teleportation Circle"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Tenser's Floating Disk"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Thaumaturgy]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Thorn Whip"]
@@ -1647,12 +1647,12 @@ max_cards = 1
 
 [cards.spells.PHB."True Polymorph"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."True Resurrection"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."True Seeing"]
@@ -1665,12 +1665,12 @@ max_cards = 1
 
 [cards.spells.PHB.Tsunami]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Unseen Servant"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Vampiric Touch"]
@@ -1683,27 +1683,27 @@ max_cards = 1
 
 [cards.spells.PHB."Wall of Fire"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Wall of Force"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Wall of Ice"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Wall of Stone"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Wall of Thorns"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Warding Bond"]
@@ -1720,7 +1720,7 @@ max_cards = 1
 
 [cards.spells.PHB.Web]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Weird]
@@ -1729,17 +1729,17 @@ max_cards = 1
 
 [cards.spells.PHB."Wind Walk"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Wind Wall"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB.Wish]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.PHB."Witch Bolt"]
@@ -1788,7 +1788,7 @@ max_cards = 1
 
 [cards.spells.TCE."Blade of Disaster"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Booming Blade"]
@@ -1797,12 +1797,12 @@ max_cards = 1
 
 [cards.spells.TCE."Dream of the Blue Veil"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Green-Flame Blade"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Intellect Fortress"]
@@ -1823,47 +1823,47 @@ max_cards = 1
 
 [cards.spells.TCE."Summon Aberration"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Summon Beast"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Summon Celestial"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Summon Construct"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Summon Elemental"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Summon Fey"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Summon Fiend"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Summon Shadowspawn"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Summon Undead"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.TCE."Sword Burst"]
@@ -1880,7 +1880,7 @@ max_cards = 1
 
 [cards.spells.TCE."Tasha's Otherworldly Guise"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Abi-Dalzim's Horrid Wilting"]
@@ -1901,7 +1901,7 @@ max_cards = 1
 
 [cards.spells.XGE."Bones of the Earth"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE.Catapult]
@@ -1922,7 +1922,7 @@ max_cards = 1
 
 [cards.spells.XGE."Chaos Bolt"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Charm Monster"]
@@ -1931,7 +1931,7 @@ max_cards = 1
 
 [cards.spells.XGE."Control Flames"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Control Winds"]
@@ -1944,7 +1944,7 @@ max_cards = 1
 
 [cards.spells.XGE."Create Homunculus"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Crown of Stars"]
@@ -1953,7 +1953,7 @@ max_cards = 1
 
 [cards.spells.XGE."Danse Macabre"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE.Dawn]
@@ -1966,12 +1966,12 @@ max_cards = 1
 
 [cards.spells.XGE."Druid Grove"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Dust Devil"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Earth Tremor"]
@@ -2004,7 +2004,7 @@ max_cards = 1
 
 [cards.spells.XGE."Find Greater Steed"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Flame Arrows"]
@@ -2025,12 +2025,12 @@ max_cards = 1
 
 [cards.spells.XGE."Healing Spirit"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Holy Weapon"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Ice Knife"]
@@ -2039,7 +2039,7 @@ max_cards = 1
 
 [cards.spells.XGE."Illusory Dragon"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE.Immolation]
@@ -2048,7 +2048,7 @@ max_cards = 1
 
 [cards.spells.XGE."Infernal Calling"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE.Infestation]
@@ -2093,27 +2093,27 @@ max_cards = 1
 
 [cards.spells.XGE."Mass Polymorph"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Maximilian's Earthen Grasp"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Melf's Minute Meteors"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Mental Prison"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Mighty Fortress"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Mind Spike"]
@@ -2122,7 +2122,7 @@ max_cards = 1
 
 [cards.spells.XGE."Mold Earth"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Negative Energy Flood"]
@@ -2131,7 +2131,7 @@ max_cards = 1
 
 [cards.spells.XGE."Power Word Pain"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Primal Savagery"]
@@ -2156,7 +2156,7 @@ max_cards = 1
 
 [cards.spells.XGE."Shadow Blade"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Shadow of Moil"]
@@ -2165,7 +2165,7 @@ max_cards = 1
 
 [cards.spells.XGE."Shape Water"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Sickening Radiance"]
@@ -2182,7 +2182,7 @@ max_cards = 1
 
 [cards.spells.XGE.Snare]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Snilloc's Snowball Swarm"]
@@ -2199,17 +2199,17 @@ max_cards = 1
 
 [cards.spells.XGE."Storm Sphere"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Summon Greater Demon"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Summon Lesser Demons"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Synaptic Static"]
@@ -2218,17 +2218,17 @@ max_cards = 1
 
 [cards.spells.XGE."Temple of the Gods"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Tenser's Transformation"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Thunder Step"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE.Thunderclap]
@@ -2241,7 +2241,7 @@ max_cards = 1
 
 [cards.spells.XGE."Tiny Servant"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Toll the Dead"]
@@ -2250,7 +2250,7 @@ max_cards = 1
 
 [cards.spells.XGE."Transmute Rock"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Vitriolic Sphere"]
@@ -2259,7 +2259,7 @@ max_cards = 1
 
 [cards.spells.XGE."Wall of Light"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Wall of Sand"]
@@ -2268,7 +2268,7 @@ max_cards = 1
 
 [cards.spells.XGE."Wall of Water"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Warding Wind"]
@@ -2277,12 +2277,12 @@ max_cards = 1
 
 [cards.spells.XGE."Watery Sphere"]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE.Whirlwind]
 font_size = 7
-max_cards = 2
+max_cards = 1
 split_after = []
 
 [cards.spells.XGE."Word of Radiance"]

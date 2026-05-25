@@ -113,7 +113,6 @@ target-version = "py313"
 [tool.ruff.format] # https://docs.astral.sh/ruff/settings/#format
 docstring-code-format = true
 
-
 [tool.ruff.lint] # https://docs.astral.sh/ruff/settings/#lint
 ignore = [
   "ANN001",  # Too noisy on yattag callback params (tag, text)
