@@ -12,7 +12,7 @@ uv run ttrpg-cards spells            # Generate spell cards (all sources by defa
 uv run ttrpg-cards spells --source PHB --class Wizard   # Filter by source + class
 uv run ttrpg-cards spells --skip-overflow               # Drop spells that overflow one card
 uv run ttrpg-cards feats --source PHB                   # Feat cards
-uv run ttrpg-cards features --class Fighter             # Class feature cards
+uv run ttrpg-cards class-features --class Fighter             # Class feature cards
 uv run ttrpg-cards racial-features --race Elf           # Racial feature cards
 uv run ttrpg-cards feats --dry-run                      # Dry run (count + estimate)
 uv run ttrpg-cards info                                 # Data source statistics
@@ -28,7 +28,7 @@ pytest --cov=ttrpg_cards             # Coverage
 ```
 src/ttrpg_cards/
   __init__.py          → exposes main() from cli.py
-  cli.py               → Click CLI: spells | feats | features | racial-features | info
+  cli.py               → Click CLI: spells | feats | class-features | racial-features | info
   models.py            → Pydantic models (Spell, Feat, ClassFeature, RacialFeature, CardSlot, etc.)
   data_loader.py       → loads & filters 5etools JSON (spells, feats, class features, racial features)
   generator.py         → dict → model → CardSlot → render → PDF
@@ -82,7 +82,7 @@ All backgrounds `#F2EBD9` (warm parchment). Text `#000000`.
 - **Font is OpenDyslexicMono** (monospace) at `/usr/share/fonts/opentype/opendyslexic/OpenDyslexicMono-Regular.otf`. Different from the old OpenDyslexic (non-mono). Glyph metrics matter for `effective_char_count()` and `chars_per_line()`.
 - **Data files under `data/5etools/` are a git submodule** — don't modify them
 - **`ty` type checker reports `reportMissingTypeArgument` / `reportUnknownMemberType` on raw 5etools data** — expected noise, ignore
-- **`--dry-run` is available** on spells, feats, features, and racial-features commands — prints count + page estimate
+- **`--dry-run` is available** on spells, feats, class-features, and racial-features commands — prints count + page estimate
 - **`.gitignore` ignores `*.tex` and `*.pdf`** — generated artifacts never committed
 - **`:refSubclassFeature` entries in feat data** — `flatten_feat_entries()` converts these to `[Name]` placeholder text
 

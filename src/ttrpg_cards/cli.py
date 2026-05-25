@@ -268,7 +268,7 @@ def feats(
         click.echo(f"Done — {len(result)} feat(s).")
 
 
-@main.command()
+@main.command("class-features")
 @click.option(
     "-s",
     "--size",
@@ -321,7 +321,7 @@ def feats(
     help="Path to TOML config file (default: ttrpg-cards.toml in cwd)",
 )
 @click.pass_context
-def features(
+def class_features(
     ctx: click.Context,
     size: str,
     source: str | None,
