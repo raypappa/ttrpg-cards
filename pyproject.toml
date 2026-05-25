@@ -35,6 +35,33 @@ dev = [
 add-bounds = "minor"
 exclude-newer = "7 days"
 
+[tool.vulture]
+ignore_names = [
+  "basicRules",
+  "scalingLevelDice",
+  "damageInflict",
+  "savingThrow",
+  "miscTags",
+  "areaTags",
+  "otherSources",
+  "entriesHigherLevel",
+  "conditionInflict",
+  "affectsCreatureType",
+  "damageResist",
+  "hasFluffImages",
+  "spellAttack",
+  "abilityCheck",
+  "label",
+  "scaling",
+  "classSource",
+  "subclassSource",
+  "raceSource",
+  "page",
+  "srd",
+  "info",
+]
+paths = ["src/"]
+
 [tool.pyright]
 exclude = [
   "**/.eggs",
@@ -44,7 +71,7 @@ exclude = [
   "**/docs",
   "**/node_modules",
   "**/typings",
-  "vulture_whitelist.py",
+
 ]
 pythonVersion = "3.13"
 reportDuplicateImport = "none"
@@ -89,31 +116,31 @@ docstring-code-format = true
 
 [tool.ruff.lint] # https://docs.astral.sh/ruff/settings/#lint
 ignore = [
-  "ANN001", # Too noisy on yattag callback params (tag, text)
-  "C901",   # Complexity inherent in 5etools data mapping
-  "COM812", # Trailing comma missing
-  "D100",   # Module docstrings — not used in this project
-  "D101",   # Class docstrings — not used in this project
-  "D102",   # Method docstrings — not used in this project
-  "D103",   # Function docstrings — not used in this project
-  "D203",   # 1 blank line required before class docstring
-  "D205",   # 1 blank line between summary and description
-  "D213",   # Multi-line docstring summary should start at the second line
-  "D215",   # Section underline is over-indented
-  "D403",   # First word of the first line should be capitalized
-  "D406",   # Section name should end with a newline
-  "D407",   # Missing dashed underline after section
-  "D408",   # Section underline should be in the line following the section's name
-  "D409",   # Section underline should match the length of its name
-  "FBT001", # Boolean positional args OK for internal APIs
-  "FBT002", # Boolean default args OK for internal APIs
-  "FIX002", # Line contains TODO
-  "N815",   # CamelCase fields matching 5etools JSON schema
+  "ANN001",  # Too noisy on yattag callback params (tag, text)
+  "C901",    # Complexity inherent in 5etools data mapping
+  "COM812",  # Trailing comma missing
+  "D100",    # Module docstrings — not used in this project
+  "D101",    # Class docstrings — not used in this project
+  "D102",    # Method docstrings — not used in this project
+  "D103",    # Function docstrings — not used in this project
+  "D203",    # 1 blank line required before class docstring
+  "D205",    # 1 blank line between summary and description
+  "D213",    # Multi-line docstring summary should start at the second line
+  "D215",    # Section underline is over-indented
+  "D403",    # First word of the first line should be capitalized
+  "D406",    # Section name should end with a newline
+  "D407",    # Missing dashed underline after section
+  "D408",    # Section underline should be in the line following the section's name
+  "D409",    # Section underline should match the length of its name
+  "FBT001",  # Boolean positional args OK for internal APIs
+  "FBT002",  # Boolean default args OK for internal APIs
+  "FIX002",  # Line contains TODO
+  "N815",    # CamelCase fields matching 5etools JSON schema
   "PLR0912", # Too many branches — inherent in 5etools data mapping
   "PLR0913", # Too many arguments — Click commands need many params
   "PLR0915", # Too many statements — inherent in complex mapping
-  "TD003",  # Missing issue link on the line following this TODO
-  "TID252", # Relative imports from parent modules are banned
+  "TD003",   # Missing issue link on the line following this TODO
+  "TID252",  # Relative imports from parent modules are banned
 ]
 select = ["ALL"]
 

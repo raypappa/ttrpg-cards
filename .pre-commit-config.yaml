@@ -25,6 +25,3 @@ repos:
     rev: v2.16
     hooks:
       - id: vulture
-        args:
-          - src/
-          - vulture_whitelist.py
