@@ -140,6 +140,11 @@ def info(ctx: click.Context) -> None:
     help="Drop spells that overflow one MTG card instead of splitting",
 )
 @click.option(
+    "--splits-only",
+    is_flag=True,
+    help="Only include cards that were split across multiple cards",
+)
+@click.option(
     "--font-size",
     type=float,
     default=None,
@@ -161,6 +166,7 @@ def spells(
     output_dir: str,
     dry_run: bool,
     skip_overflow: bool,
+    splits_only: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
@@ -176,6 +182,7 @@ def spells(
         spell_class=spell_class,
         dry_run=dry_run,
         skip_overflow=skip_overflow,
+        splits_only=splits_only,
         config=cfg,
         cli_font_size=font_size,
     )
@@ -213,6 +220,11 @@ def spells(
     help="Print what would be done without writing files",
 )
 @click.option(
+    "--splits-only",
+    is_flag=True,
+    help="Only include cards that were split across multiple cards",
+)
+@click.option(
     "--font-size",
     type=float,
     default=None,
@@ -232,6 +244,7 @@ def feats(
     source: str | None,
     output_dir: str,
     dry_run: bool,
+    splits_only: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
@@ -245,6 +258,7 @@ def feats(
         size=card_size,
         source=source,
         dry_run=dry_run,
+        splits_only=splits_only,
         config=cfg,
         cli_font_size=font_size,
     )
@@ -289,6 +303,11 @@ def feats(
     help="Print what would be done without writing files",
 )
 @click.option(
+    "--splits-only",
+    is_flag=True,
+    help="Only include cards that were split across multiple cards",
+)
+@click.option(
     "--font-size",
     type=float,
     default=None,
@@ -309,6 +328,7 @@ def features(
     class_name: str | None,
     output_dir: str,
     dry_run: bool,
+    splits_only: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
@@ -323,6 +343,7 @@ def features(
         source=source,
         class_name=class_name,
         dry_run=dry_run,
+        splits_only=splits_only,
         config=cfg,
         cli_font_size=font_size,
     )
@@ -367,6 +388,11 @@ def features(
     help="Print what would be done without writing files",
 )
 @click.option(
+    "--splits-only",
+    is_flag=True,
+    help="Only include cards that were split across multiple cards",
+)
+@click.option(
     "--font-size",
     type=float,
     default=None,
@@ -387,6 +413,7 @@ def racial_features(
     race_name: str | None,
     output_dir: str,
     dry_run: bool,
+    splits_only: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
@@ -401,6 +428,7 @@ def racial_features(
         source=source,
         race_name=race_name,
         dry_run=dry_run,
+        splits_only=splits_only,
         config=cfg,
         cli_font_size=font_size,
     )

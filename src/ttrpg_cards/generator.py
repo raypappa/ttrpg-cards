@@ -47,6 +47,12 @@ from .text import effective_char_count, strip_5etools_tags
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
 
+_CONTINUATION_RE = re.compile(r"\[\d+/\d+\]$")
+
+
+def _is_continuation_card(name: str) -> bool:
+    return bool(_CONTINUATION_RE.search(name))
+
 
 def _compile_time_pattern() -> re.Pattern:  # type: ignore[type-arg]
     return re.compile(
@@ -588,6 +594,7 @@ def generate_spells(
     spell_class: str | None = None,
     dry_run: bool = False,
     skip_overflow: bool = False,
+    splits_only: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
 ) -> list[Spell]:
@@ -651,6 +658,9 @@ def generate_spells(
         cc = resolve_card_config(config or {}, "spells", m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_spell(m, size, card_config=cc))
 
+    if splits_only:
+        all_slots = [s for s in all_slots if _is_continuation_card(s.name)]
+
     card_type = (
         CardType.SPELL_WITH_MATERIAL
         if any(s.card_type == CardType.SPELL_WITH_MATERIAL for s in all_slots)
@@ -670,6 +680,7 @@ def generate_feats(
     size: CardSize = CardSize.MTG,
     source: str | None = None,
     dry_run: bool = False,
+    splits_only: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
 ) -> list[Feat]:
@@ -698,6 +709,9 @@ def generate_feats(
         cc = resolve_card_config(config or {}, "feats", m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_feat(m, size, card_config=cc))
 
+    if splits_only:
+        all_slots = [s for s in all_slots if _is_continuation_card(s.name)]
+
     html = render_document(all_slots, size, CardType.FEAT)
     write_pdf(html, pdf_path)
     (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
@@ -712,6 +726,7 @@ def generate_class_features(
     source: str | None = None,
     class_name: str | None = None,
     dry_run: bool = False,
+    splits_only: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
 ) -> list[ClassFeature]:
@@ -740,6 +755,9 @@ def generate_class_features(
         cc = resolve_card_config(config or {}, "features", m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_feature(m, size, card_config=cc))
 
+    if splits_only:
+        all_slots = [s for s in all_slots if _is_continuation_card(s.name)]
+
     html = render_document(all_slots, size, CardType.FEATURE)
     write_pdf(html, pdf_path)
     (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
@@ -754,6 +772,7 @@ def generate_racial_features(
     source: str | None = None,
     race_name: str | None = None,
     dry_run: bool = False,
+    splits_only: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
 ) -> list[RacialFeature]:
@@ -781,6 +800,9 @@ def generate_racial_features(
     for m in models:
         cc = resolve_card_config(config or {}, "racial_features", m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_racial_feature(m, size, card_config=cc))
+
+    if splits_only:
+        all_slots = [s for s in all_slots if _is_continuation_card(s.name)]
 
     html = render_document(all_slots, size, CardType.RACIAL_FEATURE)
     write_pdf(html, pdf_path)
