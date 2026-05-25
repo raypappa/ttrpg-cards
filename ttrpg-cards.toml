@@ -10,7 +10,7 @@ split_after = ["check against your spell save"]
 
 [cards.spells.AI."Fast Friends"]
 font_size = 7
-split_after = ["with the creatue's normal"]
+split_after = ["with the creature's normal"]
 
 [cards.spells.AI."Gift of Gab"]
 font_size = 7.5
@@ -134,7 +134,7 @@ split_after = []
 
 [cards.spells.LLK."Galder's Tower"]
 font_size = 7
-split_after = ["parchments, ink and ink pens"]
+split_after = ["parchments, ink, and ink pens"]
 
 [cards.spells.PHB."Acid Splash"]
 font_size = 8.5
@@ -198,7 +198,7 @@ split_after = []
 
 [cards.spells.PHB.Augury]
 font_size = 7
-split_after = ["the loff or gain of a companion"]
+split_after = ["the loss or gain of a companion"]
 
 [cards.spells.PHB."Aura of Life"]
 font_size = 8.5
@@ -744,7 +744,7 @@ font_size = 8.5
 
 [cards.spells.PHB.Hex]
 font_size = 7
-split_after = ["curse cast on the target ends htis"]
+split_after = ["remove curse cast on the target ends this"]
 
 [cards.spells.PHB."Hold Monster"]
 font_size = 8.5
@@ -1426,7 +1426,7 @@ split_after = []
 
 [cards.spells.TCE."Summon Fey"]
 font_size = 7
-split_after = ["it obeys your verbal"]
+split_after = ["It obeys your verbal"]
 
 [cards.spells.TCE."Summon Fiend"]
 font_size = 7
@@ -1618,7 +1618,7 @@ split_after = []
 
 [cards.spells.XGE."Maximilian's Earthen Grasp"]
 font_size = 7
-split_after = ["dufferent creature or move to a"]
+split_after = ["different creature or to move to a"]
 
 [cards.spells.XGE."Melf's Minute Meteors"]
 font_size = 7
