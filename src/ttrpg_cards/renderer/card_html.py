@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from yattag import Doc
 
-from ..models import CardSlot, CardType, TextEntry, ListEntry
+from ..models import CardSlot, CardType, ListEntry, TextEntry
 from .styles import colors, dims
 
 
@@ -65,9 +65,7 @@ def _render_title(doc, tag, text, slot: CardSlot) -> None:
     # Zero the margin-bottom since stat_table/header handles spacing
 
 
-def _render_stat_table(
-    doc, tag, text, stag, slot: CardSlot, c: dict, pl: float
-) -> None:
+def _render_stat_table(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
     if slot.card_type not in (CardType.SPELL, CardType.SPELL_WITH_MATERIAL):
         return
 
@@ -95,13 +93,15 @@ def _render_stat_table(
                 with tag("div", klass="statvalue"):
                     text(slot.range)
         # Horizontal line row
-        with tag("tr"):
-            with tag(
+        with (
+            tag("tr"),
+            tag(
                 "td",
                 colspan="2",
                 style=f"border-top:1pt solid {c['border']};padding:0;height:0;",
-            ):
-                pass
+            ),
+        ):
+            pass
         # Row 2: Components | Duration
         with tag("tr"):
             with tag("td", style=f"border-right:1pt solid {c['border']};"):
@@ -127,9 +127,7 @@ def _render_material(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -
     stag("hr", style=_full_bleed_style(pl, c["border"]))
 
 
-def _render_header_section(
-    doc, tag, text, stag, slot: CardSlot, c: dict, pl: float
-) -> None:
+def _render_header_section(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
     ct = slot.card_type
     if ct == CardType.FEAT:
         _render_feat_header(doc, tag, text, stag, slot, c, pl)
@@ -143,9 +141,7 @@ def _render_section_rule(doc, stag, c: dict, pl: float) -> None:
     stag("hr", style=_full_bleed_style(pl, c["border"]) + "margin-bottom:1mm;")
 
 
-def _render_feat_header(
-    doc, tag, text, stag, slot: CardSlot, c: dict, pl: float
-) -> None:
+def _render_feat_header(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
     has_prereq = bool(slot.prerequisite)
     has_ability = bool(slot.ability)
     if not has_prereq and not has_ability:
@@ -173,15 +169,11 @@ def _render_feat_header(
         _render_section_rule(doc, stag, c, pl)
 
 
-def _render_class_line(
-    doc, tag, text, stag, slot: CardSlot, c: dict, pl: float
-) -> None:
+def _render_class_line(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
     if not slot.class_line:
         return
     _render_section_rule(doc, stag, c, pl)
-    with tag(
-        "div", style="color:var(--text);font-size:5pt;line-height:6pt;font-weight:bold;"
-    ):
+    with tag("div", style="color:var(--text);font-size:5pt;line-height:6pt;font-weight:bold;"):
         text(slot.class_line)
     _render_section_rule(doc, stag, c, pl)
 
@@ -190,9 +182,7 @@ def _render_race_line(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) 
     if not slot.race_line:
         return
     _render_section_rule(doc, stag, c, pl)
-    with tag(
-        "div", style="color:var(--text);font-size:5pt;line-height:6pt;font-weight:bold;"
-    ):
+    with tag("div", style="color:var(--text);font-size:5pt;line-height:6pt;font-weight:bold;"):
         text(slot.race_line)
     _render_section_rule(doc, stag, c, pl)
 

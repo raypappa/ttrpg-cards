@@ -117,9 +117,7 @@ def pick_font_size(
         avail_h = available_entries_height(
             size, card_type, has_material, has_prereq, has_ability, material_text
         )
-        lines = estimate_lines(
-            entries_text, font_pt, line_pt, size, n_paragraphs, n_list_items
-        )
+        lines = estimate_lines(entries_text, font_pt, line_pt, size, n_paragraphs, n_list_items)
         if lines * line_pt / 72 * 25.4 <= avail_h:
             return font_pt, line_pt
 
@@ -154,7 +152,5 @@ def entries_fit(
     avail_h = available_entries_height(
         size, card_type, has_material, has_prereq, has_ability, material_text
     )
-    lines = estimate_lines(
-        entries_text, font_pt, line_pt, size, n_paragraphs, n_list_items
-    )
+    lines = estimate_lines(entries_text, font_pt, line_pt, size, n_paragraphs, n_list_items)
     return lines * line_pt / 72 * 25.4 <= avail_h

@@ -7,7 +7,6 @@ import os
 
 from fontTools.ttLib import TTFont
 
-
 # ── LaTeX escaping / 5etools tag stripping ────────────────────────────────────
 
 
@@ -47,9 +46,7 @@ def strip_5etools_tags(text: str) -> str:
         first = parts[0]
         if first.startswith("@filter"):
             return first.split(None, 1)[-1].strip()
-        display = (
-            parts[-1].strip() if len(parts) > 1 else first.split(None, 1)[-1].strip()
-        )
+        display = parts[-1].strip() if len(parts) > 1 else first.split(None, 1)[-1].strip()
         return display
 
     prev = None

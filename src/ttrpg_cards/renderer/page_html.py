@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from yattag import Doc
 
-from ..models import CardSlot, CardSize, CardType
+from ..models import CardSize, CardSlot, CardType
 from .card_html import render_card
-from .styles import dims, grid_positions, colors, font_css, page_css, card_base_css
+from .styles import card_base_css, colors, dims, font_css, grid_positions, page_css
 
 
 def _blank_card_html(size: CardSize, pos_style: str) -> str:

@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import Optional
 
 
 def _source_name(source: str) -> str:
@@ -54,16 +53,14 @@ def _load_class_index(data_dir: str) -> dict[str, set[str]]:
     index: dict[str, set[str]] = {}
     for _src, spells_by_name in sources_data.items():
         for spell_name, spell_meta in spells_by_name.items():
-            classes = {
-                c["name"] for c in spell_meta.get("class", []) if isinstance(c, dict)
-            }
+            classes = {c["name"] for c in spell_meta.get("class", []) if isinstance(c, dict)}
             if classes:
                 index.setdefault(spell_name, set()).update(classes)
 
     return index
 
 
-def load_spells(data_dir: Optional[str] = None) -> list[dict]:
+def load_spells(data_dir: str | None = None) -> list[dict]:
     """Load all spell JSON files from the 5etools data directory.
 
     Also attaches a ``_classes`` key to each spell dict (set of class name
@@ -84,9 +81,7 @@ def load_spells(data_dir: Optional[str] = None) -> list[dict]:
 
     spells = []
     source_files = sorted(
-        f
-        for f in os.listdir(data_dir)
-        if f.startswith("spells-") and f.endswith(".json")
+        f for f in os.listdir(data_dir) if f.startswith("spells-") and f.endswith(".json")
     )
     for sf in source_files:
         path = os.path.join(data_dir, sf)
@@ -102,8 +97,8 @@ def load_spells(data_dir: Optional[str] = None) -> list[dict]:
 def filter_spells(
     spells: list[dict],
     *,
-    source: Optional[str] = None,
-    spell_class: Optional[str] = None,
+    source: str | None = None,
+    spell_class: str | None = None,
 ) -> list[dict]:
     """Filter spells by source and/or class.
 
@@ -124,9 +119,7 @@ def filter_spells(
     if spell_class is not None:
         cls_lower = spell_class.lower()
         result = [
-            s
-            for s in result
-            if any(c.lower() == cls_lower for c in s.get("_classes", set()))
+            s for s in result if any(c.lower() == cls_lower for c in s.get("_classes", set()))
         ]
 
     return result

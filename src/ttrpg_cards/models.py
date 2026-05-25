@@ -4,10 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, List, Optional, Union
+from typing import Any
 
 from pydantic import BaseModel
-
 
 # ── Entry types (structured, not flat string) ─────────────────────────────────
 
@@ -55,13 +54,13 @@ class Components(BaseModel):
 
 class RangeDistance(BaseModel):
     type: str  # feet, miles, self, sight, touch, unlimited
-    amount: Optional[Union[int, str]] = None
+    amount: int | str | None = None
 
 
 class Range(BaseModel):
     type: str  # point, cone, cube, line, radius, sphere, hemisphere, special
-    distance: Optional[RangeDistance] = None
-    self: Optional[Any] = None
+    distance: RangeDistance | None = None
+    self: Any | None = None
 
 
 class TimeUnit(BaseModel):
@@ -71,8 +70,8 @@ class TimeUnit(BaseModel):
 
 class Duration(BaseModel):
     type: str  # instant, timed, permanent, special
-    value: Optional[int] = None
-    unit: Optional[str] = None
+    value: int | None = None
+    unit: str | None = None
 
     def display(self) -> str:
         if self.type == "instant":
@@ -95,25 +94,25 @@ class Spell(BaseModel):
     basicRules: bool = False
     level: int
     school: str
-    time: List[TimeUnit]
+    time: list[TimeUnit]
     range: Range
     components: Components
-    duration: List[Duration]
-    entries: List[Any]  # list[TextEntry | ListEntry]
-    scalingLevelDice: Optional[List[ScalingLevelDice]] = None
-    damageInflict: Optional[List[str]] = None
-    savingThrow: Optional[List[str]] = None
-    miscTags: Optional[List[str]] = None
-    areaTags: Optional[List[str]] = None
-    otherSources: Optional[List[Any]] = None
-    entriesHigherLevel: Optional[List[str]] = None
-    meta: Optional[dict[str, Any]] = None
-    conditionInflict: Optional[List[str]] = None
-    affectsCreatureType: Optional[List[str]] = None
-    damageResist: Optional[List[str]] = None
+    duration: list[Duration]
+    entries: list[Any]  # list[TextEntry | ListEntry]
+    scalingLevelDice: list[ScalingLevelDice] | None = None
+    damageInflict: list[str] | None = None
+    savingThrow: list[str] | None = None
+    miscTags: list[str] | None = None
+    areaTags: list[str] | None = None
+    otherSources: list[Any] | None = None
+    entriesHigherLevel: list[str] | None = None
+    meta: dict[str, Any] | None = None
+    conditionInflict: list[str] | None = None
+    affectsCreatureType: list[str] | None = None
+    damageResist: list[str] | None = None
     hasFluffImages: bool = False
-    spellAttack: Optional[List[str]] = None
-    abilityCheck: Optional[List[str]] = None
+    spellAttack: list[str] | None = None
+    abilityCheck: list[str] | None = None
 
     def ritual(self) -> bool:
         return bool(self.meta.get("ritual") if self.meta else False)
@@ -172,8 +171,8 @@ class Feat(BaseModel):
     source: str = ""
     page: int = 0
     srd: bool = False
-    prerequisite: Optional[list[Any]] = None
-    ability: Optional[list[Any]] = None
+    prerequisite: list[Any] | None = None
+    ability: list[Any] | None = None
     entries: list[Any] = []
     hasFluffImages: bool = False
 
@@ -187,8 +186,8 @@ class ClassFeature(BaseModel):
     className: str = ""
     classSource: str = ""
     level: int = 0
-    subclassName: Optional[str] = None
-    subclassSource: Optional[str] = None
+    subclassName: str | None = None
+    subclassSource: str | None = None
     entries: list[Any] = []
     hasFluffImages: bool = False
 

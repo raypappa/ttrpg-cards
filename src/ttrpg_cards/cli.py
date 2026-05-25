@@ -4,27 +4,27 @@ from __future__ import annotations
 
 import click
 
+from .config import find_config, load_config
 from .data_loader import (
-    load_spells,
-    get_sources,
     get_classes,
-    load_feats,
     get_feat_sources,
-    load_class_features,
-    get_feature_sources,
     get_feature_classes,
-    load_racial_features,
-    get_racial_feature_sources,
+    get_feature_sources,
     get_races,
+    get_racial_feature_sources,
+    get_sources,
+    load_class_features,
+    load_feats,
+    load_racial_features,
+    load_spells,
 )
 from .generator import (
-    generate_spells,
-    generate_feats,
     generate_class_features,
+    generate_feats,
     generate_racial_features,
+    generate_spells,
 )
 from .models import CardSize
-from .config import find_config, load_config
 
 
 def _load_user_config(config_path: str | None) -> dict | None:
@@ -41,9 +41,7 @@ def get_available_sizes() -> list[CardSize]:
     return list(CardSize)
 
 
-def _get_data_dir(
-    ctx: click.Context, param: click.Parameter, value: str | None
-) -> str | None:
+def _get_data_dir(ctx: click.Context, param: click.Parameter, value: str | None) -> str | None:
     """Resolve data directory path."""
     if value:
         return value
@@ -100,15 +98,11 @@ def info(ctx: click.Context) -> None:
     if features:
         print()
         print("By source:")
-        for src, count in sorted(
-            get_feature_sources(features).items(), key=lambda x: -x[1]
-        ):
+        for src, count in sorted(get_feature_sources(features).items(), key=lambda x: -x[1]):
             print(f"  {src}: {count}")
         print()
         print("By class:")
-        for cls, count in sorted(
-            get_feature_classes(features).items(), key=lambda x: -x[1]
-        ):
+        for cls, count in sorted(get_feature_classes(features).items(), key=lambda x: -x[1]):
             print(f"  {cls}: {count}")
 
     print()
@@ -123,9 +117,7 @@ def info(ctx: click.Context) -> None:
             print(f"  {src}: {count}")
         print()
         print("By race:")
-        for race, count in sorted(
-            get_races(racial_features).items(), key=lambda x: -x[1]
-        ):
+        for race, count in sorted(get_races(racial_features).items(), key=lambda x: -x[1]):
             print(f"  {race}: {count}")
 
 

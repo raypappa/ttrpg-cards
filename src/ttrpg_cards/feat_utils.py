@@ -1,8 +1,8 @@
 """Feat formatting helpers: prerequisite display, ability score increases,
-entry flattening, and shared name mappings."""
+entry flattening, and shared name mappings.
+"""
 
 from __future__ import annotations
-
 
 # ── Name mappings ─────────────────────────────────────────────────────────────
 
@@ -70,9 +70,7 @@ def format_prerequisite(prereq: list) -> str:  # type: ignore[type-arg]
                     if isinstance(prof, dict):
                         for k, v in prof.items():
                             parts.append(f"{v.title()} proficiency")
-            elif "spellcasting" in p or "spellcastingFeature" in p:
-                parts.append("Spellcasting ability")
-            elif "spellcasting2020" in p:
+            elif "spellcasting" in p or "spellcastingFeature" in p or "spellcasting2020" in p:
                 parts.append("Spellcasting ability")
             elif "campaign" in p:
                 camps = p["campaign"]
@@ -103,12 +101,8 @@ def format_ability(ability: list) -> str:  # type: ignore[type-arg]
                     if len(from_list) == 6:
                         parts.append(f"+{amount} to any ability score")
                     elif len(from_list) == 2:
-                        first = _ABILITY_NAMES.get(
-                            from_list[0], from_list[0].capitalize()
-                        )
-                        second = _ABILITY_NAMES.get(
-                            from_list[1], from_list[1].capitalize()
-                        )
+                        first = _ABILITY_NAMES.get(from_list[0], from_list[0].capitalize())
+                        second = _ABILITY_NAMES.get(from_list[1], from_list[1].capitalize())
                         parts.append(f"+{amount} to {first} or {second}")
                     else:
                         names = ", ".join(
@@ -119,9 +113,7 @@ def format_ability(ability: list) -> str:  # type: ignore[type-arg]
             else:
                 for abil, val in a.items():
                     if val == 1:
-                        parts.append(
-                            f"+1 {_ABILITY_NAMES.get(abil, abil.capitalize())}"
-                        )
+                        parts.append(f"+1 {_ABILITY_NAMES.get(abil, abil.capitalize())}")
     return "; ".join(parts)
 
 
@@ -154,12 +146,7 @@ def flatten_feat_entries(entries: list) -> list[str]:  # type: ignore[type-arg]
                             result.extend(flatten_feat_entries(item_entries))
             elif etype == "section":
                 result.extend(flatten_feat_entries(entry.get("entries", [])))
-            elif etype == "entries":
-                name = entry.get("name", "")
-                if name:
-                    result.extend(flatten_feat_entries([name]))
-                result.extend(flatten_feat_entries(entry.get("entries", [])))
-            elif etype == "item":
+            elif etype == "entries" or etype == "item":
                 name = entry.get("name", "")
                 if name:
                     result.extend(flatten_feat_entries([name]))
@@ -168,9 +155,7 @@ def flatten_feat_entries(entries: list) -> list[str]:  # type: ignore[type-arg]
                 caption = entry.get("caption", "")
                 if caption:
                     result.append(f"See {caption}")
-            elif etype == "ability":
-                result.extend(flatten_feat_entries(entry.get("entries", [])))
-            elif etype == "inset":
+            elif etype == "ability" or etype == "inset":
                 result.extend(flatten_feat_entries(entry.get("entries", [])))
             elif etype == "refSubclassFeature":
                 ref = entry.get("subclassFeature", "")

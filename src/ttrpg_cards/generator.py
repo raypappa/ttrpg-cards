@@ -4,44 +4,43 @@ from __future__ import annotations
 
 import os
 import re
-from typing import Optional
+from typing import cast
 
+from .config import CardConfig, resolve_card_config
 from .data_loader import (
-    load_spells,
-    filter_spells,
-    load_feats,
-    filter_feats,
-    load_class_features,
     filter_class_features,
-    load_racial_features,
+    filter_feats,
     filter_racial_features,
+    filter_spells,
+    load_class_features,
+    load_feats,
+    load_racial_features,
+    load_spells,
+)
+from .feat_utils import (
+    SOURCE_NAMES,
+    flatten_feat_entries,
+    format_ability,
+    format_prerequisite,
 )
 from .models import (
     CardSize,
-    CardType,
     CardSlot,
+    CardType,
+    ClassFeature,
     Components,
+    Entry,
+    Feat,
     ListEntry,
+    RacialFeature,
     Range,
     ScalingLevelDice,
     Spell,
     TextEntry,
-    Feat,
-    ClassFeature,
-    RacialFeature,
-    Entry,
-)
-from .renderer.layout import pick_font_size, baselineskip_for
-from .text import strip_5etools_tags, effective_char_count
-from .config import CardConfig, resolve_card_config
-from .feat_utils import (
-    flatten_feat_entries,
-    format_prerequisite,
-    format_ability,
-    SOURCE_NAMES,
 )
 from .renderer import render_document, write_pdf
-
+from .renderer.layout import baselineskip_for, pick_font_size
+from .text import effective_char_count, strip_5etools_tags
 
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
@@ -55,7 +54,7 @@ def _chunk(lst: list, size: int) -> list[list]:
 def _compile_time_pattern() -> re.Pattern:  # type: ignore[type-arg]
     return re.compile(
         r"^(\d+)\s+(second|minute|hour|turn|rounds?|action|bonus action|reaction|special)$",
-        re.I,
+        re.IGNORECASE,
     )
 
 
@@ -134,9 +133,10 @@ def _split_entries(
     Returns a list of entry sublists, each fitting within one card at the
     smallest supported font size.
     """
-    from .renderer.layout import entries_fit as _entries_fit, FONT_CANDIDATES as _FC
+    from .renderer.layout import FONT_CANDIDATES as _FC
     from .renderer.layout import available_entries_height as _avail_h
     from .renderer.layout import chars_per_line as _cpl
+    from .renderer.layout import entries_fit as _entries_fit
     from .renderer.layout import estimate_lines as _est_lines
 
     fp, lp = _FC[-1]  # minimum font size
@@ -158,9 +158,7 @@ def _split_entries(
         """Estimated lines still available in the card at min font."""
         if not chunk:
             return 0.0
-        avail = _avail_h(
-            size, card_type, has_material, has_prereq, has_ability, material_text
-        )
+        avail = _avail_h(size, card_type, has_material, has_prereq, has_ability, material_text)
         used_lines = _est_lines(
             _entries_text(chunk),
             fp,
@@ -254,11 +252,7 @@ def _split_entries(
             # Find nearest word boundary going backward
             if split_at > 0 and split_at < len(entry.text):
                 pos = split_at
-                while (
-                    pos > split_at - 40
-                    and pos > 0
-                    and entry.text[pos] not in (" ", "\n")
-                ):
+                while pos > split_at - 40 and pos > 0 and entry.text[pos] not in (" ", "\n"):
                     pos -= 1
                 if pos > 0:
                     split_at = pos
@@ -275,11 +269,11 @@ def _split_entries(
                     chunks.append(current + [TextEntry(text=first)])
                 else:
                     chunks.append([TextEntry(text=first)])
-                current = [TextEntry(text=rest)]
+                current = cast("list[Entry]", [TextEntry(text=rest)])
             else:
                 if current:
                     chunks.append(current)
-                current = [entry]
+                current = cast("list[Entry]", [entry])
                 i += 1
                 continue
 
@@ -315,18 +309,13 @@ def _split_entries(
                     chunks.append(current + [ListEntry(items=first_items)])
                 else:
                     chunks.append([ListEntry(items=first_items)])
-                current = [ListEntry(items=rest_items)]
+                current = cast("list[Entry]", [ListEntry(items=rest_items)])
             else:
                 if current:
                     chunks.append(current)
-                current = [entry]
+                current = cast("list[Entry]", [entry])
                 i += 1
                 continue
-
-        else:
-            if current:
-                chunks.append(current)
-            current = [entry]
 
         i += 1
 
@@ -337,7 +326,7 @@ def _split_entries(
         # but try appending anyway
         chunks.append(current)
 
-    return chunks if chunks else [entries]
+    return chunks or [entries]
 
 
 def _make_continuation_entries(
@@ -356,9 +345,7 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
     time_models = []
     for t in time_list:
         if isinstance(t, dict):
-            time_models.append(
-                {"number": t.get("number", 1), "unit": t.get("unit", "action")}
-            )
+            time_models.append({"number": t.get("number", 1), "unit": t.get("unit", "action")})
 
     if not time_models:
         raw_time = raw.get("time_raw", "1 action")
@@ -399,11 +386,7 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
                     inner["value"] = nested.get("amount")
                 if "unit" not in inner:
                     inner["unit"] = nested.get("type")
-            if (
-                "duration" in d
-                and not isinstance(d["duration"], dict)
-                and "type" not in inner
-            ):
+            if "duration" in d and not isinstance(d["duration"], dict) and "type" not in inner:
                 inner["type"] = "timed"
                 inner["value"] = None
                 inner["unit"] = str(d["duration"])
@@ -434,9 +417,7 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
     for entry in raw_entries:
         if isinstance(entry, dict) and entry.get("type") == "list":
             items = [
-                _clean_entry_text(item)
-                for item in entry.get("items", [])
-                if isinstance(item, str)
+                _clean_entry_text(item) for item in entry.get("items", []) if isinstance(item, str)
             ]
             if items:
                 entries.append(ListEntry(items=items))
@@ -477,9 +458,9 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
 
 def _output_stem(
     output_dir: str,
-    source: Optional[str],
-    spell_class: Optional[str],
-    size: Optional[CardSize] = None,
+    source: str | None,
+    spell_class: str | None,
+    size: CardSize | None = None,
     prefix: str = "",
 ) -> str:
     """Derive output file stem (no extension) from filters."""
@@ -729,7 +710,7 @@ def _slots_for_racial_feature(
 ) -> list[CardSlot]:
     """Convert a RacialFeature model to one or more CardSlots."""
     source_name = SOURCE_NAMES.get(feature.source, feature.source)
-    race_line = feature.raceName if feature.raceName else ""
+    race_line = feature.raceName or ""
 
     flat_strs = flatten_feat_entries(feature.entries)
     entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
@@ -831,9 +812,7 @@ def generate_spells(
 
             text = _entries_text(m.entries)
             n_paragraphs = sum(1 for e in m.entries if isinstance(e, TextEntry))
-            n_list_items = sum(
-                len(e.items) for e in m.entries if isinstance(e, ListEntry)
-            )
+            n_list_items = sum(len(e.items) for e in m.entries if isinstance(e, ListEntry))
             if not _entries_fit(
                 text,
                 size=size,
@@ -868,9 +847,7 @@ def generate_spells(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        cc = resolve_card_config(
-            config or {}, "spells", m.source, m.name, cli_font_size
-        )
+        cc = resolve_card_config(config or {}, "spells", m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_spell(m, size, card_config=cc))
 
     card_type = (
@@ -954,9 +931,7 @@ def generate_class_features(
         print("No class features match the given filters.")
         return []
 
-    filtered.sort(
-        key=lambda f: (f.get("_className", ""), f.get("level", 0), f.get("name", ""))
-    )
+    filtered.sort(key=lambda f: (f.get("_className", ""), f.get("level", 0), f.get("name", "")))
     models = [ClassFeature(**f) for f in filtered]
 
     stem = _output_stem(output_dir, source, class_name, size, prefix="features")
@@ -975,9 +950,7 @@ def generate_class_features(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        cc = resolve_card_config(
-            config or {}, "features", m.source, m.name, cli_font_size
-        )
+        cc = resolve_card_config(config or {}, "features", m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_feature(m, size, card_config=cc))
 
     html = render_document(all_slots, size, CardType.FEATURE)
@@ -1026,9 +999,7 @@ def generate_racial_features(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        cc = resolve_card_config(
-            config or {}, "racial_features", m.source, m.name, cli_font_size
-        )
+        cc = resolve_card_config(config or {}, "racial_features", m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_racial_feature(m, size, card_config=cc))
 
     html = render_document(all_slots, size, CardType.RACIAL_FEATURE)
