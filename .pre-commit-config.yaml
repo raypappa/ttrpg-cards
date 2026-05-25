@@ -24,10 +24,8 @@ repos:
         types: [python]
         pass_filenames: false
 
+  - repo: https://github.com/jendrikseipp/vulture
+    rev: v2.16
+    hooks:
       - id: vulture
-        name: vulture
-        entry: uv run vulture
-        language: system
-        types: [python]
-        pass_filenames: false
 
