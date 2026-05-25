@@ -1,5 +1,4 @@
-include = ["ttrpg-cards.toml"]
-# Only ttrpg-cards.toml — pyproject.toml uses its own style (inline header comments etc.)
+include = ["*.toml"]
 exclude = ["data/5etools/**"]
 
 [formatting]
