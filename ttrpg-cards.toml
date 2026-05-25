@@ -3,37 +3,37 @@
 "Create Spelljamming Helm" = { font_size = 8.5 }
 
 [cards.spells.AI]
-"Distort Value" = { font_size = 8.5 }
-"Fast Friends" = { font_size = 8.5 }
-"Gift of Gab" = { font_size = 8.5 }
-"Incite Greed" = { font_size = 8.5 }
+"Distort Value" = { font_size = 8 }
+"Fast Friends" = { font_size = 8 }
+"Gift of Gab" = { font_size = 8 }
+"Incite Greed" = { font_size = 8 }
 "Jim's Glowing Coin" = { font_size = 8.5 }
-"Jim's Magic Missile" = { font_size = 8.5 }
-"Motivational Speech" = { font_size = 8.5 }
+"Jim's Magic Missile" = { font_size = 8 }
+"Motivational Speech" = { font_size = 8 }
 
 [cards.spells.AitFR-AVT]
-"Linked Glyphs" = { font_size = 8.5 }
+"Linked Glyphs" = { font_size = 8 }
 
 [cards.spells.BMT]
-"Antagonize" = { font_size = 8.5 }
-"Spirit of Death" = { font_size = 8.5 }
+"Antagonize" = { font_size = 8 }
+"Spirit of Death" = { font_size = 8 }
 "Spray of Cards" = { font_size = 8.5 }
 
 [cards.spells.EGW]
-"Dark Star" = { font_size = 8.5 }
-"Fortune's Favor" = { font_size = 8.5 }
+"Dark Star" = { font_size = 8 }
+"Fortune's Favor" = { font_size = 8 }
 "Gift of Alacrity" = { font_size = 8.5 }
-"Gravity Fissure" = { font_size = 8.5 }
-"Gravity Sinkhole" = { font_size = 8.5 }
-"Immovable Object" = { font_size = 8.5 }
-"Magnify Gravity" = { font_size = 8.5 }
-"Pulse Wave" = { font_size = 8.5 }
-"Ravenous Void" = { font_size = 8.5 }
+"Gravity Fissure" = { font_size = 8 }
+"Gravity Sinkhole" = { font_size = 8 }
+"Immovable Object" = { font_size = 8 }
+"Magnify Gravity" = { font_size = 8 }
+"Pulse Wave" = { font_size = 8 }
+"Ravenous Void" = { font_size = 8 }
 "Reality Break" = { font_size = 8.5 }
 "Sapping Sting" = { font_size = 8.5 }
 "Temporal Shunt" = { font_size = 8.5 }
-"Tether Essence" = { font_size = 8.5 }
-"Time Ravage" = { font_size = 8.5 }
+"Tether Essence" = { font_size = 8 }
+"Time Ravage" = { font_size = 8 }
 "Wristpocket" = { font_size = 8.5 }
 
 [cards.spells.FTD]
@@ -41,381 +41,381 @@
 "Draconic Transformation" = { font_size = 8.5 }
 "Fizban's Platinum Shield" = { font_size = 8.5 }
 "Nathair's Mischief" = { font_size = 8.5 }
-"Raulothim's Psychic Lance" = { font_size = 8.5 }
+"Raulothim's Psychic Lance" = { font_size = 8 }
 "Rime's Binding Ice" = { font_size = 8.5 }
-"Summon Draconic Spirit" = { font_size = 8.5 }
+"Summon Draconic Spirit" = { font_size = 8 }
 
 [cards.spells.GGR]
-"Encode Thoughts" = { font_size = 8.5 }
+"Encode Thoughts" = { font_size = 8 }
 
 [cards.spells.IDRotF]
-"Create Magen" = { font_size = 8.5 }
+"Create Magen" = { font_size = 8 }
 "Frost Fingers" = { font_size = 8.5 }
 
 [cards.spells.LLK]
-"Flock of Familiars" = { font_size = 8.5 }
-"Galder's Speedy Courier" = { font_size = 8.5 }
-"Galder's Tower" = { font_size = 8.5 }
+"Flock of Familiars" = { font_size = 8 }
+"Galder's Speedy Courier" = { font_size = 8 }
+"Galder's Tower" = { font_size = 8 }
 
 [cards.spells.PHB]
 "Acid Splash" = { font_size = 8.5 }
 "Aid" = { font_size = 8.5 }
-"Alarm" = { font_size = 8.5 }
+"Alarm" = { font_size = 8 }
 "Alter Self" = { font_size = 8.5 }
 "Animal Friendship" = { font_size = 8.5 }
-"Animal Messenger" = { font_size = 8.5 }
-"Animal Shapes" = { font_size = 8.5 }
-"Animate Dead" = { font_size = 8.5 }
-"Animate Objects" = { font_size = 8.5 }
+"Animal Messenger" = { font_size = 8 }
+"Animal Shapes" = { font_size = 8 }
+"Animate Dead" = { font_size = 8 }
+"Animate Objects" = { font_size = 8 }
 "Antilife Shell" = { font_size = 8.5 }
 "Antimagic Field" = { font_size = 8.5 }
-"Antipathy/Sympathy" = { font_size = 8.5 }
+"Antipathy/Sympathy" = { font_size = 8 }
 "Arcane Eye" = { font_size = 8.5 }
-"Arcane Gate" = { font_size = 8.5 }
-"Arcane Lock" = { font_size = 8.5 }
+"Arcane Gate" = { font_size = 8 }
+"Arcane Lock" = { font_size = 8 }
 "Armor of Agathys" = { font_size = 8.5 }
 "Arms of Hadar" = { font_size = 8.5 }
-"Astral Projection" = { font_size = 8.5 }
-"Augury" = { font_size = 8.5 }
+"Astral Projection" = { font_size = 8 }
+"Augury" = { font_size = 8 }
 "Aura of Life" = { font_size = 8.5 }
 "Aura of Purity" = { font_size = 8.5 }
 "Aura of Vitality" = { font_size = 8.5 }
-"Awaken" = { font_size = 8.5 }
+"Awaken" = { font_size = 8 }
 "Bane" = { font_size = 8.5 }
-"Banishing Smite" = { font_size = 8.5 }
-"Banishment" = { font_size = 8.5 }
+"Banishing Smite" = { font_size = 8 }
+"Banishment" = { font_size = 8 }
 "Barkskin" = { font_size = 8.5 }
 "Beacon of Hope" = { font_size = 8.5 }
 "Beast Sense" = { font_size = 8.5 }
-"Bestow Curse" = { font_size = 8.5 }
-"Bigby's Hand" = { font_size = 8.5 }
+"Bestow Curse" = { font_size = 8 }
+"Bigby's Hand" = { font_size = 8 }
 "Blade Barrier" = { font_size = 8.5 }
 "Blade Ward" = { font_size = 8.5 }
 "Bless" = { font_size = 8.5 }
-"Blight" = { font_size = 8.5 }
+"Blight" = { font_size = 8 }
 "Blinding Smite" = { font_size = 8.5 }
 "Blindness/Deafness" = { font_size = 8.5 }
-"Blink" = { font_size = 8.5 }
+"Blink" = { font_size = 8 }
 "Blur" = { font_size = 8.5 }
 "Branding Smite" = { font_size = 8.5 }
 "Burning Hands" = { font_size = 8.5 }
-"Call Lightning" = { font_size = 8.5 }
-"Calm Emotions" = { font_size = 8.5 }
-"Chain Lightning" = { font_size = 8.5 }
-"Charm Person" = { font_size = 8.5 }
+"Call Lightning" = { font_size = 8 }
+"Calm Emotions" = { font_size = 8 }
+"Chain Lightning" = { font_size = 8 }
+"Charm Person" = { font_size = 8 }
 "Chill Touch" = { font_size = 8.5 }
 "Chromatic Orb" = { font_size = 8.5 }
 "Circle of Death" = { font_size = 8.5 }
 "Circle of Power" = { font_size = 8.5 }
-"Clairvoyance" = { font_size = 8.5 }
-"Clone" = { font_size = 8.5 }
+"Clairvoyance" = { font_size = 8 }
+"Clone" = { font_size = 8 }
 "Cloud of Daggers" = { font_size = 8.5 }
-"Cloudkill" = { font_size = 8.5 }
-"Color Spray" = { font_size = 8.5 }
-"Command" = { font_size = 8.5 }
-"Commune" = { font_size = 8.5 }
-"Commune with Nature" = { font_size = 8.5 }
-"Compelled Duel" = { font_size = 8.5 }
+"Cloudkill" = { font_size = 8 }
+"Color Spray" = { font_size = 8 }
+"Command" = { font_size = 8 }
+"Commune" = { font_size = 8 }
+"Commune with Nature" = { font_size = 8 }
+"Compelled Duel" = { font_size = 8 }
 "Comprehend Languages" = { font_size = 8.5 }
-"Compulsion" = { font_size = 8.5 }
+"Compulsion" = { font_size = 8 }
 "Cone of Cold" = { font_size = 8.5 }
-"Confusion" = { font_size = 8.5 }
-"Conjure Animals" = { font_size = 8.5 }
+"Confusion" = { font_size = 8 }
+"Conjure Animals" = { font_size = 8 }
 "Conjure Barrage" = { font_size = 8.5 }
-"Conjure Celestial" = { font_size = 8.5 }
-"Conjure Elemental" = { font_size = 8.5 }
-"Conjure Fey" = { font_size = 8.5 }
-"Conjure Minor Elementals" = { font_size = 8.5 }
+"Conjure Celestial" = { font_size = 8 }
+"Conjure Elemental" = { font_size = 8 }
+"Conjure Fey" = { font_size = 8 }
+"Conjure Minor Elementals" = { font_size = 8 }
 "Conjure Volley" = { font_size = 8.5 }
-"Conjure Woodland Beings" = { font_size = 8.5 }
-"Contact Other Plane" = { font_size = 8.5 }
-"Contagion" = { font_size = 8.5 }
-"Contingency" = { font_size = 8.5 }
+"Conjure Woodland Beings" = { font_size = 8 }
+"Contact Other Plane" = { font_size = 8 }
+"Contagion" = { font_size = 8 }
+"Contingency" = { font_size = 8 }
 "Continual Flame" = { font_size = 8.5 }
 "Control Water" = { font_size = 8.5 }
-"Control Weather" = { font_size = 8.5 }
-"Cordon of Arrows" = { font_size = 8.5 }
+"Control Weather" = { font_size = 8 }
+"Cordon of Arrows" = { font_size = 8 }
 "Counterspell" = { font_size = 8.5 }
 "Create Food and Water" = { font_size = 8.5 }
-"Create Undead" = { font_size = 8.5 }
+"Create Undead" = { font_size = 8 }
 "Create or Destroy Water" = { font_size = 8.5 }
-"Creation" = { font_size = 8.5 }
-"Crown of Madness" = { font_size = 8.5 }
+"Creation" = { font_size = 8 }
+"Crown of Madness" = { font_size = 8 }
 "Crusader's Mantle" = { font_size = 8.5 }
 "Cure Wounds" = { font_size = 8.5 }
 "Dancing Lights" = { font_size = 8.5 }
-"Darkness" = { font_size = 8.5 }
+"Darkness" = { font_size = 8 }
 "Darkvision" = { font_size = 8.5 }
 "Daylight" = { font_size = 8.5 }
 "Death Ward" = { font_size = 8.5 }
-"Delayed Blast Fireball" = { font_size = 8.5 }
-"Demiplane" = { font_size = 8.5 }
+"Delayed Blast Fireball" = { font_size = 8 }
+"Demiplane" = { font_size = 8 }
 "Destructive Wave" = { font_size = 8.5 }
 "Detect Evil and Good" = { font_size = 8.5 }
 "Detect Magic" = { font_size = 8.5 }
 "Detect Poison and Disease" = { font_size = 8.5 }
-"Detect Thoughts" = { font_size = 8.5 }
-"Dimension Door" = { font_size = 8.5 }
-"Disguise Self" = { font_size = 8.5 }
-"Disintegrate" = { font_size = 8.5 }
+"Detect Thoughts" = { font_size = 8 }
+"Dimension Door" = { font_size = 8 }
+"Disguise Self" = { font_size = 8 }
+"Disintegrate" = { font_size = 8 }
 "Dispel Evil and Good" = { font_size = 8.5 }
 "Dispel Magic" = { font_size = 8.5 }
-"Dissonant Whispers" = { font_size = 8.5 }
-"Divination" = { font_size = 8.5 }
+"Dissonant Whispers" = { font_size = 8 }
+"Divination" = { font_size = 8 }
 "Divine Favor" = { font_size = 8.5 }
-"Divine Word" = { font_size = 8.5 }
-"Dominate Beast" = { font_size = 8.5 }
-"Dominate Monster" = { font_size = 8.5 }
-"Dominate Person" = { font_size = 8.5 }
-"Drawmij's Instant Summons" = { font_size = 8.5 }
-"Dream" = { font_size = 8.5 }
-"Druidcraft" = { font_size = 8.5 }
-"Earthquake" = { font_size = 8.5 }
+"Divine Word" = { font_size = 8 }
+"Dominate Beast" = { font_size = 8 }
+"Dominate Monster" = { font_size = 8 }
+"Dominate Person" = { font_size = 8 }
+"Drawmij's Instant Summons" = { font_size = 8 }
+"Dream" = { font_size = 8 }
+"Druidcraft" = { font_size = 8 }
+"Earthquake" = { font_size = 8 }
 "Eldritch Blast" = { font_size = 8.5 }
 "Elemental Weapon" = { font_size = 8.5 }
 "Enhance Ability" = { font_size = 8.5 }
 "Enlarge/Reduce" = { font_size = 8.5 }
-"Ensnaring Strike" = { font_size = 8.5 }
+"Ensnaring Strike" = { font_size = 8 }
 "Entangle" = { font_size = 8.5 }
 "Enthrall" = { font_size = 8.5 }
-"Etherealness" = { font_size = 8.5 }
-"Evard's Black Tentacles" = { font_size = 8.5 }
+"Etherealness" = { font_size = 8 }
+"Evard's Black Tentacles" = { font_size = 8 }
 "Expeditious Retreat" = { font_size = 8.5 }
 "Eyebite" = { font_size = 8.5 }
-"Fabricate" = { font_size = 8.5 }
+"Fabricate" = { font_size = 8 }
 "Faerie Fire" = { font_size = 8.5 }
 "False Life" = { font_size = 8.5 }
 "Fear" = { font_size = 8.5 }
 "Feather Fall" = { font_size = 8.5 }
-"Feeblemind" = { font_size = 8.5 }
+"Feeblemind" = { font_size = 8 }
 "Feign Death" = { font_size = 8.5 }
-"Find Familiar" = { font_size = 8.5 }
-"Find Steed" = { font_size = 8.5 }
+"Find Familiar" = { font_size = 8 }
+"Find Steed" = { font_size = 8 }
 "Find Traps" = { font_size = 8.5 }
-"Find the Path" = { font_size = 8.5 }
+"Find the Path" = { font_size = 8 }
 "Finger of Death" = { font_size = 8.5 }
 "Fire Bolt" = { font_size = 8.5 }
-"Fire Shield" = { font_size = 8.5 }
+"Fire Shield" = { font_size = 8 }
 "Fire Storm" = { font_size = 8.5 }
 "Fireball" = { font_size = 8.5 }
-"Flame Blade" = { font_size = 8.5 }
+"Flame Blade" = { font_size = 8 }
 "Flame Strike" = { font_size = 8.5 }
-"Flaming Sphere" = { font_size = 8.5 }
-"Flesh to Stone" = { font_size = 8.5 }
+"Flaming Sphere" = { font_size = 8 }
+"Flesh to Stone" = { font_size = 8 }
 "Fly" = { font_size = 8.5 }
 "Fog Cloud" = { font_size = 8.5 }
-"Forbiddance" = { font_size = 8.5 }
-"Forcecage" = { font_size = 8.5 }
+"Forbiddance" = { font_size = 8 }
+"Forcecage" = { font_size = 8 }
 "Foresight" = { font_size = 8.5 }
 "Freedom of Movement" = { font_size = 8.5 }
 "Friends" = { font_size = 8.5 }
-"Gaseous Form" = { font_size = 8.5 }
-"Gate" = { font_size = 8.5 }
-"Geas" = { font_size = 8.5 }
+"Gaseous Form" = { font_size = 8 }
+"Gate" = { font_size = 8 }
+"Geas" = { font_size = 8 }
 "Gentle Repose" = { font_size = 8.5 }
-"Giant Insect" = { font_size = 8.5 }
+"Giant Insect" = { font_size = 8 }
 "Glibness" = { font_size = 8.5 }
-"Globe of Invulnerability" = { font_size = 8.5 }
-"Glyph of Warding" = { font_size = 8.5 }
+"Globe of Invulnerability" = { font_size = 8 }
+"Glyph of Warding" = { font_size = 8 }
 "Goodberry" = { font_size = 8.5 }
 "Grasping Vine" = { font_size = 8.5 }
 "Grease" = { font_size = 8.5 }
 "Greater Invisibility" = { font_size = 8.5 }
 "Greater Restoration" = { font_size = 8.5 }
 "Guardian of Faith" = { font_size = 8.5 }
-"Guards and Wards" = { font_size = 8.5 }
+"Guards and Wards" = { font_size = 8 }
 "Guidance" = { font_size = 8.5 }
 "Guiding Bolt" = { font_size = 8.5 }
-"Gust of Wind" = { font_size = 8.5 }
+"Gust of Wind" = { font_size = 8 }
 "Hail of Thorns" = { font_size = 8.5 }
-"Hallow" = { font_size = 8.5 }
-"Hallucinatory Terrain" = { font_size = 8.5 }
+"Hallow" = { font_size = 8 }
+"Hallucinatory Terrain" = { font_size = 8 }
 "Harm" = { font_size = 8.5 }
 "Haste" = { font_size = 8.5 }
 "Heal" = { font_size = 8.5 }
 "Healing Word" = { font_size = 8.5 }
-"Heat Metal" = { font_size = 8.5 }
+"Heat Metal" = { font_size = 8 }
 "Hellish Rebuke" = { font_size = 8.5 }
-"Heroes' Feast" = { font_size = 8.5 }
+"Heroes' Feast" = { font_size = 8 }
 "Heroism" = { font_size = 8.5 }
-"Hex" = { font_size = 8.5 }
+"Hex" = { font_size = 8 }
 "Hold Monster" = { font_size = 8.5 }
 "Hold Person" = { font_size = 8.5 }
-"Holy Aura" = { font_size = 8.5 }
-"Hunger of Hadar" = { font_size = 8.5 }
-"Hunter's Mark" = { font_size = 8.5 }
+"Holy Aura" = { font_size = 8 }
+"Hunger of Hadar" = { font_size = 8 }
+"Hunter's Mark" = { font_size = 8 }
 "Hypnotic Pattern" = { font_size = 8.5 }
 "Ice Storm" = { font_size = 8.5 }
 "Identify" = { font_size = 8.5 }
-"Illusory Script" = { font_size = 8.5 }
-"Imprisonment" = { font_size = 8.5 }
-"Incendiary Cloud" = { font_size = 8.5 }
+"Illusory Script" = { font_size = 8 }
+"Imprisonment" = { font_size = 8 }
+"Incendiary Cloud" = { font_size = 8 }
 "Inflict Wounds" = { font_size = 8.5 }
-"Insect Plague" = { font_size = 8.5 }
+"Insect Plague" = { font_size = 8 }
 "Invisibility" = { font_size = 8.5 }
 "Jump" = { font_size = 8.5 }
-"Knock" = { font_size = 8.5 }
-"Legend Lore" = { font_size = 8.5 }
-"Leomund's Secret Chest" = { font_size = 8.5 }
-"Leomund's Tiny Hut" = { font_size = 8.5 }
+"Knock" = { font_size = 8 }
+"Legend Lore" = { font_size = 8 }
+"Leomund's Secret Chest" = { font_size = 8 }
+"Leomund's Tiny Hut" = { font_size = 8 }
 "Lesser Restoration" = { font_size = 8.5 }
-"Levitate" = { font_size = 8.5 }
+"Levitate" = { font_size = 8 }
 "Light" = { font_size = 8.5 }
-"Lightning Arrow" = { font_size = 8.5 }
+"Lightning Arrow" = { font_size = 8 }
 "Lightning Bolt" = { font_size = 8.5 }
 "Locate Animals or Plants" = { font_size = 8.5 }
-"Locate Creature" = { font_size = 8.5 }
-"Locate Object" = { font_size = 8.5 }
+"Locate Creature" = { font_size = 8 }
+"Locate Object" = { font_size = 8 }
 "Longstrider" = { font_size = 8.5 }
 "Mage Armor" = { font_size = 8.5 }
 "Mage Hand" = { font_size = 8.5 }
-"Magic Circle" = { font_size = 8.5 }
-"Magic Jar" = { font_size = 8.5 }
+"Magic Circle" = { font_size = 8 }
+"Magic Jar" = { font_size = 8 }
 "Magic Missile" = { font_size = 8.5 }
-"Magic Mouth" = { font_size = 8.5 }
+"Magic Mouth" = { font_size = 8 }
 "Magic Weapon" = { font_size = 8.5 }
-"Major Image" = { font_size = 8.5 }
+"Major Image" = { font_size = 8 }
 "Mass Cure Wounds" = { font_size = 8.5 }
 "Mass Heal" = { font_size = 8.5 }
 "Mass Healing Word" = { font_size = 8.5 }
-"Mass Suggestion" = { font_size = 8.5 }
+"Mass Suggestion" = { font_size = 8 }
 "Maze" = { font_size = 8.5 }
-"Meld into Stone" = { font_size = 8.5 }
+"Meld into Stone" = { font_size = 8 }
 "Melf's Acid Arrow" = { font_size = 8.5 }
 "Mending" = { font_size = 8.5 }
 "Message" = { font_size = 8.5 }
 "Meteor Swarm" = { font_size = 8.5 }
 "Mind Blank" = { font_size = 8.5 }
-"Minor Illusion" = { font_size = 8.5 }
-"Mirage Arcane" = { font_size = 8.5 }
-"Mirror Image" = { font_size = 8.5 }
-"Mislead" = { font_size = 8.5 }
+"Minor Illusion" = { font_size = 8 }
+"Mirage Arcane" = { font_size = 8 }
+"Mirror Image" = { font_size = 8 }
+"Mislead" = { font_size = 8 }
 "Misty Step" = { font_size = 8.5 }
-"Modify Memory" = { font_size = 8.5 }
-"Moonbeam" = { font_size = 8.5 }
-"Mordenkainen's Faithful Hound" = { font_size = 8.5 }
-"Mordenkainen's Magnificent Mansion" = { font_size = 8.5 }
-"Mordenkainen's Private Sanctum" = { font_size = 8.5 }
+"Modify Memory" = { font_size = 8 }
+"Moonbeam" = { font_size = 8 }
+"Mordenkainen's Faithful Hound" = { font_size = 8 }
+"Mordenkainen's Magnificent Mansion" = { font_size = 8 }
+"Mordenkainen's Private Sanctum" = { font_size = 8 }
 "Mordenkainen's Sword" = { font_size = 8.5 }
-"Move Earth" = { font_size = 8.5 }
+"Move Earth" = { font_size = 8 }
 "Nondetection" = { font_size = 8.5 }
 "Nystul's Magic Aura" = { font_size = 8.5 }
-"Otiluke's Freezing Sphere" = { font_size = 8.5 }
-"Otiluke's Resilient Sphere" = { font_size = 8.5 }
+"Otiluke's Freezing Sphere" = { font_size = 8 }
+"Otiluke's Resilient Sphere" = { font_size = 8 }
 "Otto's Irresistible Dance" = { font_size = 8.5 }
 "Pass without Trace" = { font_size = 8.5 }
 "Passwall" = { font_size = 8.5 }
-"Phantasmal Force" = { font_size = 8.5 }
+"Phantasmal Force" = { font_size = 8 }
 "Phantasmal Killer" = { font_size = 8.5 }
-"Phantom Steed" = { font_size = 8.5 }
-"Planar Ally" = { font_size = 8.5 }
-"Planar Binding" = { font_size = 8.5 }
-"Plane Shift" = { font_size = 8.5 }
-"Plant Growth" = { font_size = 8.5 }
+"Phantom Steed" = { font_size = 8 }
+"Planar Ally" = { font_size = 8 }
+"Planar Binding" = { font_size = 8 }
+"Plane Shift" = { font_size = 8 }
+"Plant Growth" = { font_size = 8 }
 "Poison Spray" = { font_size = 8.5 }
-"Polymorph" = { font_size = 8.5 }
+"Polymorph" = { font_size = 8 }
 "Power Word Heal" = { font_size = 8.5 }
 "Power Word Kill" = { font_size = 8.5 }
 "Power Word Stun" = { font_size = 8.5 }
 "Prayer of Healing" = { font_size = 8.5 }
-"Prestidigitation" = { font_size = 8.5 }
+"Prestidigitation" = { font_size = 8 }
 "Prismatic Spray" = { font_size = 8.5 }
-"Prismatic Wall" = { font_size = 8.5 }
+"Prismatic Wall" = { font_size = 8 }
 "Produce Flame" = { font_size = 8.5 }
-"Programmed Illusion" = { font_size = 8.5 }
-"Project Image" = { font_size = 8.5 }
+"Programmed Illusion" = { font_size = 8 }
+"Project Image" = { font_size = 8 }
 "Protection from Energy" = { font_size = 8.5 }
 "Protection from Evil and Good" = { font_size = 8.5 }
 "Protection from Poison" = { font_size = 8.5 }
 "Purify Food and Drink" = { font_size = 8.5 }
-"Raise Dead" = { font_size = 8.5 }
+"Raise Dead" = { font_size = 8 }
 "Rary's Telepathic Bond" = { font_size = 8.5 }
 "Ray of Enfeeblement" = { font_size = 8.5 }
 "Ray of Frost" = { font_size = 8.5 }
 "Ray of Sickness" = { font_size = 8.5 }
 "Regenerate" = { font_size = 8.5 }
-"Reincarnate" = { font_size = 8.5 }
+"Reincarnate" = { font_size = 8 }
 "Remove Curse" = { font_size = 8.5 }
 "Resistance" = { font_size = 8.5 }
-"Resurrection" = { font_size = 8.5 }
-"Reverse Gravity" = { font_size = 8.5 }
+"Resurrection" = { font_size = 8 }
+"Reverse Gravity" = { font_size = 8 }
 "Revivify" = { font_size = 8.5 }
-"Rope Trick" = { font_size = 8.5 }
+"Rope Trick" = { font_size = 8 }
 "Sacred Flame" = { font_size = 8.5 }
 "Sanctuary" = { font_size = 8.5 }
 "Scorching Ray" = { font_size = 8.5 }
-"Scrying" = { font_size = 8.5 }
-"Searing Smite" = { font_size = 8.5 }
+"Scrying" = { font_size = 8 }
+"Searing Smite" = { font_size = 8 }
 "See Invisibility" = { font_size = 8.5 }
-"Seeming" = { font_size = 8.5 }
+"Seeming" = { font_size = 8 }
 "Sending" = { font_size = 8.5 }
-"Sequester" = { font_size = 8.5 }
-"Shapechange" = { font_size = 8.5 }
-"Shatter" = { font_size = 8.5 }
+"Sequester" = { font_size = 8 }
+"Shapechange" = { font_size = 8 }
+"Shatter" = { font_size = 8 }
 "Shield" = { font_size = 8.5 }
 "Shield of Faith" = { font_size = 8.5 }
 "Shillelagh" = { font_size = 8.5 }
 "Shocking Grasp" = { font_size = 8.5 }
 "Silence" = { font_size = 8.5 }
-"Silent Image" = { font_size = 8.5 }
-"Simulacrum" = { font_size = 8.5 }
-"Sleep" = { font_size = 8.5 }
-"Sleet Storm" = { font_size = 8.5 }
-"Slow" = { font_size = 8.5 }
+"Silent Image" = { font_size = 8 }
+"Simulacrum" = { font_size = 8 }
+"Sleep" = { font_size = 8 }
+"Sleet Storm" = { font_size = 8 }
+"Slow" = { font_size = 8 }
 "Spare the Dying" = { font_size = 8.5 }
 "Speak with Animals" = { font_size = 8.5 }
-"Speak with Dead" = { font_size = 8.5 }
-"Speak with Plants" = { font_size = 8.5 }
+"Speak with Dead" = { font_size = 8 }
+"Speak with Plants" = { font_size = 8 }
 "Spider Climb" = { font_size = 8.5 }
 "Spike Growth" = { font_size = 8.5 }
-"Spirit Guardians" = { font_size = 8.5 }
-"Spiritual Weapon" = { font_size = 8.5 }
+"Spirit Guardians" = { font_size = 8 }
+"Spiritual Weapon" = { font_size = 8 }
 "Staggering Smite" = { font_size = 8.5 }
-"Stinking Cloud" = { font_size = 8.5 }
+"Stinking Cloud" = { font_size = 8 }
 "Stone Shape" = { font_size = 8.5 }
 "Stoneskin" = { font_size = 8.5 }
 "Storm of Vengeance" = { font_size = 8.5 }
-"Suggestion" = { font_size = 8.5 }
-"Sunbeam" = { font_size = 8.5 }
-"Sunburst" = { font_size = 8.5 }
-"Swift Quiver" = { font_size = 8.5 }
-"Symbol" = { font_size = 8.5 }
+"Suggestion" = { font_size = 8 }
+"Sunbeam" = { font_size = 8 }
+"Sunburst" = { font_size = 8 }
+"Swift Quiver" = { font_size = 8 }
+"Symbol" = { font_size = 8 }
 "Tasha's Hideous Laughter" = { font_size = 8.5 }
 "Telekinesis" = { font_size = 8.5 }
-"Telepathy" = { font_size = 8.5 }
-"Teleport" = { font_size = 8.5 }
-"Teleportation Circle" = { font_size = 8.5 }
-"Tenser's Floating Disk" = { font_size = 8.5 }
-"Thaumaturgy" = { font_size = 8.5 }
+"Telepathy" = { font_size = 8 }
+"Teleport" = { font_size = 8 }
+"Teleportation Circle" = { font_size = 8 }
+"Tenser's Floating Disk" = { font_size = 8 }
+"Thaumaturgy" = { font_size = 8 }
 "Thorn Whip" = { font_size = 8.5 }
 "Thunderous Smite" = { font_size = 8.5 }
-"Thunderwave" = { font_size = 8.5 }
+"Thunderwave" = { font_size = 8 }
 "Time Stop" = { font_size = 8.5 }
 "Tongues" = { font_size = 8.5 }
 "Transport via Plants" = { font_size = 8.5 }
-"Tree Stride" = { font_size = 8.5 }
-"True Polymorph" = { font_size = 8.5 }
-"True Resurrection" = { font_size = 8.5 }
+"Tree Stride" = { font_size = 8 }
+"True Polymorph" = { font_size = 8 }
+"True Resurrection" = { font_size = 8 }
 "True Seeing" = { font_size = 8.5 }
 "True Strike" = { font_size = 8.5 }
-"Tsunami" = { font_size = 8.5 }
-"Unseen Servant" = { font_size = 8.5 }
+"Tsunami" = { font_size = 8 }
+"Unseen Servant" = { font_size = 8 }
 "Vampiric Touch" = { font_size = 8.5 }
 "Vicious Mockery" = { font_size = 8.5 }
-"Wall of Fire" = { font_size = 8.5 }
-"Wall of Force" = { font_size = 8.5 }
-"Wall of Ice" = { font_size = 8.5 }
-"Wall of Stone" = { font_size = 8.5 }
-"Wall of Thorns" = { font_size = 8.5 }
-"Warding Bond" = { font_size = 8.5 }
+"Wall of Fire" = { font_size = 8 }
+"Wall of Force" = { font_size = 8 }
+"Wall of Ice" = { font_size = 8 }
+"Wall of Stone" = { font_size = 8 }
+"Wall of Thorns" = { font_size = 8 }
+"Warding Bond" = { font_size = 8 }
 "Water Breathing" = { font_size = 8.5 }
 "Water Walk" = { font_size = 8.5 }
-"Web" = { font_size = 8.5 }
+"Web" = { font_size = 8 }
 "Weird" = { font_size = 8.5 }
-"Wind Walk" = { font_size = 8.5 }
-"Wind Wall" = { font_size = 8.5 }
-"Wish" = { font_size = 8.5 }
-"Witch Bolt" = { font_size = 8.5 }
+"Wind Walk" = { font_size = 8 }
+"Wind Wall" = { font_size = 8 }
+"Wish" = { font_size = 8 }
+"Witch Bolt" = { font_size = 8 }
 "Word of Recall" = { font_size = 8.5 }
 "Wrathful Smite" = { font_size = 8.5 }
 "Zone of Truth" = { font_size = 8.5 }
@@ -425,128 +425,128 @@
 "Kinetic Jaunt" = { font_size = 8.5 }
 "Silvery Barbs" = { font_size = 8.5 }
 "Vortex Warp" = { font_size = 8.5 }
-"Wither and Bloom" = { font_size = 8.5 }
+"Wither and Bloom" = { font_size = 8 }
 
 [cards.spells.SatO]
 "Gate Seal" = { font_size = 8.5 }
-"Warp Sense" = { font_size = 8.5 }
+"Warp Sense" = { font_size = 8 }
 
 [cards.spells.TCE]
-"Blade of Disaster" = { font_size = 8.5 }
-"Booming Blade" = { font_size = 8.5 }
-"Dream of the Blue Veil" = { font_size = 8.5 }
-"Green-Flame Blade" = { font_size = 8.5 }
+"Blade of Disaster" = { font_size = 8 }
+"Booming Blade" = { font_size = 8 }
+"Dream of the Blue Veil" = { font_size = 8 }
+"Green-Flame Blade" = { font_size = 8 }
 "Intellect Fortress" = { font_size = 8.5 }
 "Lightning Lure" = { font_size = 8.5 }
 "Mind Sliver" = { font_size = 8.5 }
-"Spirit Shroud" = { font_size = 8.5 }
-"Summon Aberration" = { font_size = 8.5 }
-"Summon Beast" = { font_size = 8.5 }
-"Summon Celestial" = { font_size = 8.5 }
-"Summon Construct" = { font_size = 8.5 }
-"Summon Elemental" = { font_size = 8.5 }
-"Summon Fey" = { font_size = 8.5 }
-"Summon Fiend" = { font_size = 8.5 }
-"Summon Shadowspawn" = { font_size = 8.5 }
-"Summon Undead" = { font_size = 8.5 }
+"Spirit Shroud" = { font_size = 8 }
+"Summon Aberration" = { font_size = 8 }
+"Summon Beast" = { font_size = 8 }
+"Summon Celestial" = { font_size = 8 }
+"Summon Construct" = { font_size = 8 }
+"Summon Elemental" = { font_size = 8 }
+"Summon Fey" = { font_size = 8 }
+"Summon Fiend" = { font_size = 8 }
+"Summon Shadowspawn" = { font_size = 8 }
+"Summon Undead" = { font_size = 8 }
 "Sword Burst" = { font_size = 8.5 }
 "Tasha's Caustic Brew" = { font_size = 8.5 }
-"Tasha's Mind Whip" = { font_size = 8.5 }
-"Tasha's Otherworldly Guise" = { font_size = 8.5 }
+"Tasha's Mind Whip" = { font_size = 8 }
+"Tasha's Otherworldly Guise" = { font_size = 8 }
 
 [cards.spells.XGE]
 "Abi-Dalzim's Horrid Wilting" = { font_size = 8.5 }
 "Absorb Elements" = { font_size = 8.5 }
 "Aganazzar's Scorcher" = { font_size = 8.5 }
 "Beast Bond" = { font_size = 8.5 }
-"Bones of the Earth" = { font_size = 8.5 }
-"Catapult" = { font_size = 8.5 }
-"Catnap" = { font_size = 8.5 }
+"Bones of the Earth" = { font_size = 8 }
+"Catapult" = { font_size = 8 }
+"Catnap" = { font_size = 8 }
 "Cause Fear" = { font_size = 8.5 }
 "Ceremony" = { font_size = 8.5 }
-"Chaos Bolt" = { font_size = 8.5 }
+"Chaos Bolt" = { font_size = 8 }
 "Charm Monster" = { font_size = 8.5 }
-"Control Flames" = { font_size = 8.5 }
+"Control Flames" = { font_size = 8 }
 "Control Winds" = { font_size = 8.5 }
 "Create Bonfire" = { font_size = 8.5 }
-"Create Homunculus" = { font_size = 8.5 }
-"Crown of Stars" = { font_size = 8.5 }
-"Danse Macabre" = { font_size = 8.5 }
+"Create Homunculus" = { font_size = 8 }
+"Crown of Stars" = { font_size = 8 }
+"Danse Macabre" = { font_size = 8 }
 "Dawn" = { font_size = 8.5 }
 "Dragon's Breath" = { font_size = 8.5 }
-"Druid Grove" = { font_size = 8.5 }
-"Dust Devil" = { font_size = 8.5 }
+"Druid Grove" = { font_size = 8 }
+"Dust Devil" = { font_size = 8 }
 "Earth Tremor" = { font_size = 8.5 }
 "Earthbind" = { font_size = 8.5 }
-"Elemental Bane" = { font_size = 8.5 }
-"Enemies Abound" = { font_size = 8.5 }
-"Enervation" = { font_size = 8.5 }
+"Elemental Bane" = { font_size = 8 }
+"Enemies Abound" = { font_size = 8 }
+"Enervation" = { font_size = 8 }
 "Erupting Earth" = { font_size = 8.5 }
 "Far Step" = { font_size = 8.5 }
-"Find Greater Steed" = { font_size = 8.5 }
+"Find Greater Steed" = { font_size = 8 }
 "Flame Arrows" = { font_size = 8.5 }
 "Frostbite" = { font_size = 8.5 }
-"Guardian of Nature" = { font_size = 8.5 }
+"Guardian of Nature" = { font_size = 8 }
 "Gust" = { font_size = 8.5 }
-"Healing Spirit" = { font_size = 8.5 }
-"Holy Weapon" = { font_size = 8.5 }
+"Healing Spirit" = { font_size = 8 }
+"Holy Weapon" = { font_size = 8 }
 "Ice Knife" = { font_size = 8.5 }
-"Illusory Dragon" = { font_size = 8.5 }
+"Illusory Dragon" = { font_size = 8 }
 "Immolation" = { font_size = 8.5 }
-"Infernal Calling" = { font_size = 8.5 }
+"Infernal Calling" = { font_size = 8 }
 "Infestation" = { font_size = 8.5 }
-"Investiture of Flame" = { font_size = 8.5 }
-"Investiture of Ice" = { font_size = 8.5 }
-"Investiture of Stone" = { font_size = 8.5 }
-"Investiture of Wind" = { font_size = 8.5 }
+"Investiture of Flame" = { font_size = 8 }
+"Investiture of Ice" = { font_size = 8 }
+"Investiture of Stone" = { font_size = 8 }
+"Investiture of Wind" = { font_size = 8 }
 "Invulnerability" = { font_size = 8.5 }
 "Life Transference" = { font_size = 8.5 }
 "Maddening Darkness" = { font_size = 8.5 }
 "Maelstrom" = { font_size = 8.5 }
 "Magic Stone" = { font_size = 8.5 }
-"Mass Polymorph" = { font_size = 8.5 }
-"Maximilian's Earthen Grasp" = { font_size = 8.5 }
-"Melf's Minute Meteors" = { font_size = 8.5 }
-"Mental Prison" = { font_size = 8.5 }
-"Mighty Fortress" = { font_size = 8.5 }
-"Mind Spike" = { font_size = 8.5 }
-"Mold Earth" = { font_size = 8.5 }
+"Mass Polymorph" = { font_size = 8 }
+"Maximilian's Earthen Grasp" = { font_size = 8 }
+"Melf's Minute Meteors" = { font_size = 8 }
+"Mental Prison" = { font_size = 8 }
+"Mighty Fortress" = { font_size = 8 }
+"Mind Spike" = { font_size = 8 }
+"Mold Earth" = { font_size = 8 }
 "Negative Energy Flood" = { font_size = 8.5 }
-"Power Word Pain" = { font_size = 8.5 }
+"Power Word Pain" = { font_size = 8 }
 "Primal Savagery" = { font_size = 8.5 }
 "Primordial Ward" = { font_size = 8.5 }
 "Psychic Scream" = { font_size = 8.5 }
 "Pyrotechnics" = { font_size = 8.5 }
 "Scatter" = { font_size = 8.5 }
-"Shadow Blade" = { font_size = 8.5 }
+"Shadow Blade" = { font_size = 8 }
 "Shadow of Moil" = { font_size = 8.5 }
-"Shape Water" = { font_size = 8.5 }
+"Shape Water" = { font_size = 8 }
 "Sickening Radiance" = { font_size = 8.5 }
 "Skill Empowerment" = { font_size = 8.5 }
 "Skywrite" = { font_size = 8.5 }
-"Snare" = { font_size = 8.5 }
+"Snare" = { font_size = 8 }
 "Snilloc's Snowball Swarm" = { font_size = 8.5 }
-"Soul Cage" = { font_size = 8.5 }
+"Soul Cage" = { font_size = 8 }
 "Steel Wind Strike" = { font_size = 8.5 }
-"Storm Sphere" = { font_size = 8.5 }
-"Summon Greater Demon" = { font_size = 8.5 }
-"Summon Lesser Demons" = { font_size = 8.5 }
-"Synaptic Static" = { font_size = 8.5 }
-"Temple of the Gods" = { font_size = 8.5 }
-"Tenser's Transformation" = { font_size = 8.5 }
-"Thunder Step" = { font_size = 8.5 }
+"Storm Sphere" = { font_size = 8 }
+"Summon Greater Demon" = { font_size = 8 }
+"Summon Lesser Demons" = { font_size = 8 }
+"Synaptic Static" = { font_size = 8 }
+"Temple of the Gods" = { font_size = 8 }
+"Tenser's Transformation" = { font_size = 8 }
+"Thunder Step" = { font_size = 8 }
 "Thunderclap" = { font_size = 8.5 }
 "Tidal Wave" = { font_size = 8.5 }
-"Tiny Servant" = { font_size = 8.5 }
+"Tiny Servant" = { font_size = 8 }
 "Toll the Dead" = { font_size = 8.5 }
-"Transmute Rock" = { font_size = 8.5 }
+"Transmute Rock" = { font_size = 8 }
 "Vitriolic Sphere" = { font_size = 8.5 }
-"Wall of Light" = { font_size = 8.5 }
+"Wall of Light" = { font_size = 8 }
 "Wall of Sand" = { font_size = 8.5 }
-"Wall of Water" = { font_size = 8.5 }
-"Warding Wind" = { font_size = 8.5 }
-"Watery Sphere" = { font_size = 8.5 }
-"Whirlwind" = { font_size = 8.5 }
+"Wall of Water" = { font_size = 8 }
+"Warding Wind" = { font_size = 8 }
+"Watery Sphere" = { font_size = 8 }
+"Whirlwind" = { font_size = 8 }
 "Word of Radiance" = { font_size = 8.5 }
 "Wrath of Nature" = { font_size = 8.5 }
 "Zephyr Strike" = { font_size = 8.5 }
@@ -1539,7 +1539,7 @@
 "Strength of Mind" = { font_size = 8.5 }
 "Superior Teleportation" = { font_size = 8.5 }
 "Surge of Health" = { font_size = 8.5 }
-"Telepathy" = { font_size = 8.5 }
+"Telepathy" = { font_size = 8 }
 "Using a Discipline" = { font_size = 8.5 }
 
 [cards.features.VRGR]
