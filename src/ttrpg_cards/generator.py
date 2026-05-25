@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import cast
 
 from .config import CardConfig, resolve_card_config
 from .data_loader import (
@@ -41,12 +40,8 @@ from .models import (
     TimeUnit,
 )
 from .renderer import render_document, write_pdf
-from .renderer.layout import FONT_CANDIDATES as _FC
-from .renderer.layout import available_entries_height as _avail_h
 from .renderer.layout import baselineskip_for, pick_font_size
-from .renderer.layout import chars_per_line as _cpl
 from .renderer.layout import entries_fit as _entries_fit
-from .renderer.layout import estimate_lines as _est_lines
 from .text import effective_char_count, strip_5etools_tags
 
 # Cards per page for layout generation
@@ -110,18 +105,12 @@ def _entries_char_count(entries: list[Entry]) -> float:
 
 def _split_entries(
     entries: list[Entry],
-    size: CardSize,
-    card_type: CardType,
-    has_material: bool = False,
-    has_prereq: bool = False,
-    has_ability: bool = False,
-    material_text: str = "",
     forced_split_strings: list[str] | None = None,
 ) -> list[list[Entry]]:
-    """Split entries into card-sized chunks, splitting within entries as needed.
+    """Split entries at user-configured split points only.
 
-    TextEntry can be split at a word boundary; ListEntry can be split at an
-    item boundary; individual list items are atomic.
+    No auto-splitting is performed.  If ``forced_split_strings`` is ``None``
+    or an empty list, all entries are returned as a single group (one card).
 
     Parameters
     ----------
@@ -131,198 +120,24 @@ def _split_entries(
         remaining entries.  Entries are matched in the order given; each
         string is consumed by the first entry (from the start) that contains
         it.
-
-    Returns a list of entry sublists, each fitting within one card at the
-    smallest supported font size.
     """
-    fp, lp = _FC[-1]  # minimum font size
-
-    def _fits(chunk: list[Entry]) -> bool:
-        return _entries_fit(
-            _entries_text(chunk),
-            size=size,
-            card_type=card_type,
-            has_material=has_material,
-            has_prereq=has_prereq,
-            has_ability=has_ability,
-            n_paragraphs=sum(1 for e in chunk if isinstance(e, TextEntry)),
-            n_list_items=sum(len(e.items) for e in chunk if isinstance(e, ListEntry)),
-            material_text=material_text,
-        )
-
-    def _remaining_lines(chunk: list[Entry]) -> float:
-        """Estimated lines still available in the card at min font."""
-        if not chunk:
-            return 0.0
-        avail = _avail_h(size, card_type, has_material, has_prereq, has_ability, material_text)
-        used_lines = _est_lines(
-            _entries_text(chunk),
-            fp,
-            lp,
-            size,
-            n_paragraphs=sum(1 for e in chunk if isinstance(e, TextEntry)),
-            n_list_items=sum(len(e.items) for e in chunk if isinstance(e, ListEntry)),
-        )
-        used_mm = used_lines * lp / 72 * 25.4
-        return max(0.0, (avail - used_mm) / (lp / 72 * 25.4))
-
-    if _fits(entries):
+    if not forced_split_strings:
         return [entries]
 
-    # ── Forced splits via substring matching ──
-    if forced_split_strings:
-        groups: list[list[Entry]] = []
-        remaining = list(forced_split_strings)
-        start = 0
-        for i, entry in enumerate(entries):
-            if not remaining:
-                break
-            if remaining[0] in _entry_text(entry):
-                groups.append(entries[start : i + 1])
-                start = i + 1
-                remaining.pop(0)
-        if start < len(entries):
-            groups.append(entries[start:])
+    groups: list[list[Entry]] = []
+    remaining = list(forced_split_strings)
+    start = 0
+    for i, entry in enumerate(entries):
+        if not remaining:
+            break
+        if remaining[0] in _entry_text(entry):
+            groups.append(entries[start : i + 1])
+            start = i + 1
+            remaining.pop(0)
+    if start < len(entries):
+        groups.append(entries[start:])
 
-        result: list[list[Entry]] = []
-        for group in groups:
-            result.extend(
-                _split_entries(
-                    group,
-                    size=size,
-                    card_type=card_type,
-                    has_material=has_material,
-                    has_prereq=has_prereq,
-                    has_ability=has_ability,
-                    material_text=material_text,
-                )
-            )
-        return result
-
-    # ── Original auto-split logic ──
-    chunks: list[list[Entry]] = []
-    current: list[Entry] = []
-    i = 0
-    while i < len(entries):
-        entry = entries[i]
-        candidate = [*current, entry]
-
-        if _fits(candidate):
-            current = candidate
-            i += 1
-            continue
-
-        # Entry doesn't fit in the current card — split it
-        if isinstance(entry, TextEntry):
-            remaining = _remaining_lines(current)
-            cpl = _cpl(size, fp)
-            avail_chars = max(1.0, remaining * cpl)
-            # Binary search for the split point
-            lo, hi = 0, len(entry.text)
-            while lo < hi:
-                mid = (lo + hi + 1) // 2
-                test_text = entry.text[:mid]
-                test_par = sum(1 for e in current if isinstance(e, TextEntry)) + 1
-                test_li = sum(len(e.items) for e in current if isinstance(e, ListEntry))
-                test_lines = _est_lines(
-                    _entries_text(current) + " " + test_text,
-                    fp,
-                    lp,
-                    size,
-                    n_paragraphs=test_par,
-                    n_list_items=test_li,
-                )
-                test_mm = test_lines * lp / 72 * 25.4
-                if test_mm <= _avail_h(
-                    size,
-                    card_type,
-                    has_material,
-                    has_prereq,
-                    has_ability,
-                    material_text,
-                ):
-                    lo = mid
-                else:
-                    hi = mid - 1
-            split_at = lo
-            # Find nearest word boundary going backward
-            if split_at > 0 and split_at < len(entry.text):
-                pos = split_at
-                while pos > split_at - 40 and pos > 0 and entry.text[pos] not in (" ", "\n"):
-                    pos -= 1
-                if pos > 0:
-                    split_at = pos
-            if split_at <= 0:
-                split_at = max(1, int(avail_chars * 0.8))
-
-            first = entry.text[:split_at].rstrip()
-            rest = entry.text[split_at:].lstrip()
-
-            # Don't split off a tiny fragment — ugly break isn't worth it
-            min_split = 100
-            if first and len(first) >= min_split and rest and len(rest) >= min_split:
-                if current:
-                    chunks.append([*current, TextEntry(text=first)])
-                else:
-                    chunks.append([TextEntry(text=first)])
-                current = cast("list[Entry]", [TextEntry(text=rest)])
-            else:
-                if current:
-                    chunks.append(current)
-                current = cast("list[Entry]", [entry])
-                i += 1
-                continue
-
-        elif isinstance(entry, ListEntry):
-            remaining = _remaining_lines(current)
-            cpl = _cpl(size, fp)
-            avail_chars = max(1.0, remaining * cpl)
-
-            items = entry.items
-            split_idx = 0
-            char_total = 0.0
-            for item in items:
-                item_chars = effective_char_count(item)
-                if split_idx > 0 and char_total + item_chars > avail_chars:
-                    break
-                char_total += item_chars
-                split_idx += 1
-            if split_idx <= 0:
-                split_idx = 1
-
-            first_items = items[:split_idx]
-            rest_items = items[split_idx:]
-
-            # Don't split off too few items — avoid a card with barely any content
-            min_items = 3
-            if (
-                first_items
-                and len(first_items) >= min_items
-                and rest_items
-                and len(rest_items) >= min_items
-            ):
-                if current:
-                    chunks.append([*current, ListEntry(items=first_items)])
-                else:
-                    chunks.append([ListEntry(items=first_items)])
-                current = cast("list[Entry]", [ListEntry(items=rest_items)])
-            else:
-                if current:
-                    chunks.append(current)
-                current = cast("list[Entry]", [entry])
-                i += 1
-                continue
-
-        i += 1
-
-    if current and _fits(current):
-        chunks.append(current)
-    elif current:
-        # Last chunk doesn't fit at min font — shouldn't happen,
-        # but try appending anyway
-        chunks.append(current)
-
-    return chunks or [entries]
+    return groups
 
 
 def _make_continuation_entries(
@@ -533,23 +348,8 @@ def _slots_for_spell(
 
     chunks = _split_entries(
         sp.entries,
-        size=size,
-        card_type=card_type,
-        has_material=has_material,
-        material_text=m_text,
         forced_split_strings=forced_split_strings,
     )
-
-    # Enforce max_cards
-    max_cards = card_config.max_cards if card_config else None
-    if max_cards is not None and len(chunks) > max_cards:
-        if max_cards == 1:
-            return []
-        overflow: list[Entry] = []
-        for chunk in chunks[max_cards:]:
-            overflow.extend(chunk)
-        chunks = chunks[:max_cards]
-        chunks[-1].extend(overflow)
 
     named = _make_continuation_entries(chunks, sp.name)
 
@@ -615,22 +415,8 @@ def _slots_for_feat(
 
     chunks = _split_entries(
         entries,
-        size=size,
-        card_type=CardType.FEAT,
-        has_prereq=has_prereq,
-        has_ability=has_ability,
         forced_split_strings=forced_split_strings,
     )
-
-    max_cards = card_config.max_cards if card_config else None
-    if max_cards is not None and len(chunks) > max_cards:
-        if max_cards == 1:
-            return []
-        overflow: list[Entry] = []
-        for chunk in chunks[max_cards:]:
-            overflow.extend(chunk)
-        chunks = chunks[:max_cards]
-        chunks[-1].extend(overflow)
 
     named = _make_continuation_entries(chunks, feat.name)
 
@@ -685,20 +471,8 @@ def _slots_for_feature(
 
     chunks = _split_entries(
         entries,
-        size=size,
-        card_type=CardType.FEATURE,
         forced_split_strings=forced_split_strings,
     )
-
-    max_cards = card_config.max_cards if card_config else None
-    if max_cards is not None and len(chunks) > max_cards:
-        if max_cards == 1:
-            return []
-        overflow: list[Entry] = []
-        for chunk in chunks[max_cards:]:
-            overflow.extend(chunk)
-        chunks = chunks[:max_cards]
-        chunks[-1].extend(overflow)
 
     named = _make_continuation_entries(chunks, feature.name)
 
@@ -751,20 +525,8 @@ def _slots_for_racial_feature(
 
     chunks = _split_entries(
         entries,
-        size=size,
-        card_type=CardType.RACIAL_FEATURE,
         forced_split_strings=forced_split_strings,
     )
-
-    max_cards = card_config.max_cards if card_config else None
-    if max_cards is not None and len(chunks) > max_cards:
-        if max_cards == 1:
-            return []
-        overflow: list[Entry] = []
-        for chunk in chunks[max_cards:]:
-            overflow.extend(chunk)
-        chunks = chunks[:max_cards]
-        chunks[-1].extend(overflow)
 
     named = _make_continuation_entries(chunks, feature.name)
 

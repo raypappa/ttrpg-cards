@@ -16,7 +16,6 @@ class CardConfig:
 
     font_size: float | None = None
     split_after: list[str] | None = None
-    max_cards: int | None = None
 
 
 def find_config(path: str | None = None) -> str | None:
@@ -63,19 +62,16 @@ def resolve_card_config(
     if font_size is None:
         font_size = _num(defaults.get("font_size"))
 
-    # split_after and max_cards only come from TOML (no CLI flags)
-    split_after = per_card.get("split_after") or defaults.get("split_after")
-    max_cards = per_card.get("max_cards") or defaults.get("max_cards")
-
+    # split_after only comes from TOML (no CLI flag)
+    split_after = per_card.get("split_after")
+    if split_after is None:
+        split_after = defaults.get("split_after")
     if not isinstance(split_after, list):
         split_after = None
-    if not isinstance(max_cards, int):
-        max_cards = None
 
     return CardConfig(
         font_size=font_size,
         split_after=split_after,
-        max_cards=max_cards,
     )
 
 
