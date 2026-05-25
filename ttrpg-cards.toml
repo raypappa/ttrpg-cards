@@ -6,11 +6,11 @@ font_size = 8.5
 
 [cards.spells.AI."Distort Value"]
 font_size = 7
-split_after = []
+split_after = ["check against your spell save"]
 
 [cards.spells.AI."Fast Friends"]
 font_size = 7
-split_after = []
+split_after = ["with the creatue's normal"]
 
 [cards.spells.AI."Gift of Gab"]
 font_size = 7.5
@@ -23,14 +23,14 @@ font_size = 8.5
 
 [cards.spells.AI."Jim's Magic Missile"]
 font_size = 7
-split_after = []
+split_after = ["of you rolling damage twice"]
 
 [cards.spells.AI."Motivational Speech"]
 font_size = 8
 
 [cards.spells.AitFR-AVT."Linked Glyphs"]
 font_size = 7
-split_after = []
+split_after = ["ends without being triggered"]
 
 [cards.spells.BMT.Antagonize]
 font_size = 7
@@ -48,7 +48,7 @@ split_after = []
 
 [cards.spells.EGW."Fortune's Favor"]
 font_size = 7
-split_after = []
+split_after = ["the creature rolls the"]
 
 [cards.spells.EGW."Gift of Alacrity"]
 font_size = 8.5
@@ -115,7 +115,7 @@ split_after = []
 
 [cards.spells.GGR."Encode Thoughts"]
 font_size = 7
-split_after = []
+split_after = ["has the same effect.)"]
 
 [cards.spells.IDRotF."Create Magen"]
 font_size = 7
@@ -126,7 +126,7 @@ font_size = 8.5
 
 [cards.spells.LLK."Flock of Familiars"]
 font_size = 7
-split_after = []
+split_after = ["as normal."]
 
 [cards.spells.LLK."Galder's Speedy Courier"]
 font_size = 7
@@ -134,7 +134,7 @@ split_after = []
 
 [cards.spells.LLK."Galder's Tower"]
 font_size = 7
-split_after = []
+split_after = ["parchments, ink and ink pens"]
 
 [cards.spells.PHB."Acid Splash"]
 font_size = 8.5
@@ -153,7 +153,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Animal Messenger"]
 font_size = 7
-split_after = []
+split_after = ["to the creature that you described,"]
 
 [cards.spells.PHB."Animal Shapes"]
 font_size = 7
@@ -161,7 +161,7 @@ split_after = []
 
 [cards.spells.PHB."Animate Dead"]
 font_size = 7
-split_after = []
+split_after = ["command any creature"]
 
 [cards.spells.PHB."Animate Objects"]
 font_size = 7
@@ -198,7 +198,7 @@ split_after = []
 
 [cards.spells.PHB.Augury]
 font_size = 7
-split_after = []
+split_after = ["the loff or gain of a companion"]
 
 [cards.spells.PHB."Aura of Life"]
 font_size = 8.5
@@ -234,7 +234,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Bestow Curse"]
 font_size = 7
-split_after = []
+split_after = ["made with that ability score."]
 
 [cards.spells.PHB."Bigby's Hand"]
 font_size = 7
@@ -260,7 +260,7 @@ font_size = 8.5
 
 [cards.spells.PHB.Blink]
 font_size = 7
-split_after = []
+split_after = ["unless they have the"]
 
 [cards.spells.PHB.Blur]
 font_size = 8.5
@@ -273,7 +273,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Call Lightning"]
 font_size = 7
-split_after = []
+split_after = ["you can use your action to"]
 
 [cards.spells.PHB."Calm Emotions"]
 font_size = 7
@@ -314,7 +314,7 @@ split_after = []
 
 [cards.spells.PHB."Color Spray"]
 font_size = 7
-split_after = []
+split_after = ["with the next lowest hit points."]
 
 [cards.spells.PHB.Command]
 font_size = 7
@@ -394,7 +394,7 @@ split_after = []
 
 [cards.spells.PHB."Cordon of Arrows"]
 font_size = 7
-split_after = []
+split_after = ["when no ammunition remains"]
 
 [cards.spells.PHB.Counterspell]
 font_size = 8.5
@@ -460,7 +460,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Detect Thoughts"]
 font_size = 7
-split_after = []
+split_after = ["the target knows that you are probing"]
 
 [cards.spells.PHB."Dimension Door"]
 font_size = 7
@@ -468,7 +468,7 @@ split_after = []
 
 [cards.spells.PHB."Disguise Self"]
 font_size = 7
-split_after = []
+split_after = ["action to inspect your appearance"]
 
 [cards.spells.PHB.Disintegrate]
 font_size = 7
@@ -581,11 +581,11 @@ font_size = 8.5
 
 [cards.spells.PHB."Find Familiar"]
 font_size = 7
-split_after = []
+split_after = ["you can temporarily dismiss the"]
 
 [cards.spells.PHB."Find Steed"]
 font_size = 7
-split_after = []
+split_after = ["also target your steed."]
 
 [cards.spells.PHB."Find Traps"]
 font_size = 8.5
@@ -617,7 +617,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Flaming Sphere"]
 font_size = 7
-split_after = []
+split_after = ["you can direct it"]
 
 [cards.spells.PHB."Flesh to Stone"]
 font_size = 7
@@ -648,7 +648,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Gaseous Form"]
 font_size = 7
-split_after = []
+split_after = ["it was carrying or holding can't"]
 
 [cards.spells.PHB.Gate]
 font_size = 7
@@ -673,7 +673,7 @@ font_size = 7.5
 
 [cards.spells.PHB."Glyph of Warding"]
 font_size = 7
-split_after = []
+split_after = ["spell, the glyph is"]
 
 [cards.spells.PHB.Goodberry]
 font_size = 8.5
@@ -744,7 +744,7 @@ font_size = 8.5
 
 [cards.spells.PHB.Hex]
 font_size = 7
-split_after = []
+split_after = ["curse cast on the target ends htis"]
 
 [cards.spells.PHB."Hold Monster"]
 font_size = 8.5
@@ -846,7 +846,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Magic Circle"]
 font_size = 7
-split_after = []
+split_after = ["tries to use teleportation or"]
 
 [cards.spells.PHB."Magic Jar"]
 font_size = 7
@@ -857,14 +857,14 @@ font_size = 8.5
 
 [cards.spells.PHB."Magic Mouth"]
 font_size = 7
-split_after = []
+split_after = ["have the spell end after it delivers its"]
 
 [cards.spells.PHB."Magic Weapon"]
 font_size = 8.5
 
 [cards.spells.PHB."Major Image"]
 font_size = 7
-split_after = []
+split_after = ["can use your action to cause the"]
 
 [cards.spells.PHB."Mass Cure Wounds"]
 font_size = 8.5
@@ -884,7 +884,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Meld into Stone"]
 font_size = 7
-split_after = []
+split_after = ["bludgeoning damage to you."]
 
 [cards.spells.PHB."Melf's Acid Arrow"]
 font_size = 8.5
@@ -903,7 +903,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Minor Illusion"]
 font_size = 7
-split_after = []
+split_after = ["the creature can determine"]
 
 [cards.spells.PHB."Mirage Arcane"]
 font_size = 7
@@ -911,7 +911,7 @@ split_after = []
 
 [cards.spells.PHB."Mirror Image"]
 font_size = 7
-split_after = []
+split_after = ["when all three duplicates are destroyed."]
 
 [cards.spells.PHB.Mislead]
 font_size = 8
@@ -925,7 +925,7 @@ split_after = []
 
 [cards.spells.PHB.Moonbeam]
 font_size = 7
-split_after = []
+split_after = ["its original form and can't assume"]
 
 [cards.spells.PHB."Mordenkainen's Faithful Hound"]
 font_size = 7
@@ -971,7 +971,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Phantasmal Force"]
 font_size = 7
-split_after = []
+split_after = ["outcomes from interacting with the"]
 
 [cards.spells.PHB."Phantasmal Killer"]
 font_size = 8.5
@@ -1015,7 +1015,7 @@ font_size = 8.5
 
 [cards.spells.PHB.Prestidigitation]
 font_size = 7
-split_after = []
+split_after = ["and you can dismiss"]
 
 [cards.spells.PHB."Prismatic Spray"]
 font_size = 8.5
@@ -1145,7 +1145,7 @@ font_size = 8.5
 
 [cards.spells.PHB."Silent Image"]
 font_size = 7
-split_after = []
+split_after = ["check against your spell save"]
 
 [cards.spells.PHB.Simulacrum]
 font_size = 7
@@ -1153,7 +1153,7 @@ split_after = []
 
 [cards.spells.PHB.Sleep]
 font_size = 7
-split_after = []
+split_after = ["hit points must be equal to or"]
 
 [cards.spells.PHB."Sleet Storm"]
 font_size = 8
@@ -1174,7 +1174,7 @@ split_after = []
 
 [cards.spells.PHB."Speak with Plants"]
 font_size = 7
-split_after = []
+split_after = ["with it as if you shared a"]
 
 [cards.spells.PHB."Spider Climb"]
 font_size = 8.5
@@ -1187,7 +1187,7 @@ font_size = 7
 
 [cards.spells.PHB."Spiritual Weapon"]
 font_size = 7
-split_after = []
+split_after = ["whatever form you choose."]
 
 [cards.spells.PHB."Staggering Smite"]
 font_size = 8.5
@@ -1207,7 +1207,7 @@ font_size = 8.5
 
 [cards.spells.PHB.Suggestion]
 font_size = 7
-split_after = []
+split_after = ["also specify conditions that will"]
 
 [cards.spells.PHB.Sunbeam]
 font_size = 8
@@ -1241,7 +1241,7 @@ split_after = []
 
 [cards.spells.PHB."Tenser's Floating Disk"]
 font_size = 7
-split_after = []
+split_after = ["because it can't move around"]
 
 [cards.spells.PHB.Thaumaturgy]
 font_size = 7
@@ -1288,7 +1288,7 @@ split_after = []
 
 [cards.spells.PHB."Unseen Servant"]
 font_size = 7
-split_after = []
+split_after = ["move it more than 60 feet"]
 
 [cards.spells.PHB."Vampiric Touch"]
 font_size = 8.5
@@ -1410,7 +1410,7 @@ split_after = []
 
 [cards.spells.TCE."Summon Beast"]
 font_size = 7
-split_after = []
+split_after = ["but it takes its turn"]
 
 [cards.spells.TCE."Summon Celestial"]
 font_size = 7
@@ -1426,7 +1426,7 @@ split_after = []
 
 [cards.spells.TCE."Summon Fey"]
 font_size = 7
-split_after = []
+split_after = ["it obeys your verbal"]
 
 [cards.spells.TCE."Summon Fiend"]
 font_size = 7
@@ -1521,7 +1521,7 @@ split_after = []
 
 [cards.spells.XGE."Dust Devil"]
 font_size = 7
-split_after = []
+split_after = ["sucks up the material and"]
 
 [cards.spells.XGE."Earth Tremor"]
 font_size = 8.5
@@ -1562,7 +1562,7 @@ font_size = 8.5
 
 [cards.spells.XGE."Healing Spirit"]
 font_size = 7
-split_after = []
+split_after = ["the spirit disappears."]
 
 [cards.spells.XGE."Holy Weapon"]
 font_size = 7
@@ -1618,7 +1618,7 @@ split_after = []
 
 [cards.spells.XGE."Maximilian's Earthen Grasp"]
 font_size = 7
-split_after = []
+split_after = ["dufferent creature or move to a"]
 
 [cards.spells.XGE."Melf's Minute Meteors"]
 font_size = 7
@@ -1663,14 +1663,14 @@ font_size = 8.5
 
 [cards.spells.XGE."Shadow Blade"]
 font_size = 7
-split_after = []
+split_after = ["you can use a bonus"]
 
 [cards.spells.XGE."Shadow of Moil"]
 font_size = 8.5
 
 [cards.spells.XGE."Shape Water"]
 font_size = 7
-split_after = []
+split_after = ["active at a time, and"]
 
 [cards.spells.XGE."Sickening Radiance"]
 font_size = 8.5
@@ -1683,7 +1683,7 @@ font_size = 8.5
 
 [cards.spells.XGE.Snare]
 font_size = 7
-split_after = []
+split_after = ["it can use an action to make"]
 
 [cards.spells.XGE."Snilloc's Snowball Swarm"]
 font_size = 8.5
