@@ -3,18 +3,16 @@ name = "ttrpg-cards"
 version = "0.1.0"
 description = "A CLI tool for generating TTRPG cards rendered as LaTeX — spells, magic items, monsters, class features, racial features, and feats. Cards are sized for Magic: The Gathering (63×88 mm) or 3×5 vertical layouts, optimized for letter-size paper printing."
 readme = "README.md"
-authors = [
-    { name = "Craig Davis" }
-]
+authors = [{ name = "Craig Davis" }]
 requires-python = ">=3.13"
 dependencies = [
-    "click>=8.4.0",
-    "fontools>=0.8.0",
-    "fonttools>=4.63.0",
-    "pre-commit>=4.6.0,<7",
-    "pydantic>=2.0.0",
-    "weasyprint>=68.1",
-    "yattag>=1.16.1",
+  "click>=8.4.0",
+  "fontools>=0.8.0",
+  "fonttools>=4.63.0",
+  "pre-commit>=4.6.0,<7",
+  "pydantic>=2.0.0",
+  "weasyprint>=68.1",
+  "yattag>=1.16.1",
 ]
 
 [project.scripts]
@@ -26,9 +24,103 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "coverage>=7.14.0",
-    "pytest>=9.0.3",
-    "pytest-cov>=7.1.0",
-    "ruff>=0.15.13",
-    "ty>=0.0.37",
+  "coverage>=7.14.0",
+  "pytest>=9.0.3",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.15.13",
+  "ty>=0.0.37",
+  "vulture>=2.16,<2.17",
 ]
+[tool.uv]
+add-bounds = "minor"
+exclude-newer = "7 days"
+
+[tool.pyright]
+exclude = [
+  "**/.eggs",
+  "**/.git",
+  "**/.venv",
+  "**/__pycache__",
+  "**/docs",
+  "**/node_modules",
+  "**/typings",
+]
+pythonVersion = "3.11"
+reportDuplicateImport = "none"
+reportImportCycles = "none"
+
+reportIncompatibleMethodOverride = "warning"
+reportMissingTypeStubs = "none"
+reportPrivateUsage = "none"
+reportUnknownMemberType = "none"
+reportUnnecessaryIsInstance = "warning"
+reportUnusedImport = "none"
+reportUnusedVariable = "none"
+reportWildcardImportFromLibrary = "none"
+strictParameterNoneValue = false
+typeCheckingMode = "strict"
+useLibraryCodeForTypes = true
+venv = ".venv"
+
+[tool.pytest.ini_options]
+addopts = ["--cov-config=pyproject.toml", "--no-cov-on-fail"]
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::pytest_mock.PytestMockWarning",
+]
+markers = ["wip: isolate tests currently being worked on."]
+minversion = 6.2
+python_classes = ["Test*"]
+
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+testpaths = ["tests"]
+
+[tool.ruff] # https://docs.astral.sh/ruff/settings/#top-level
+force-exclude = true
+line-length = 100
+show-fixes = true
+target-version = "py311"
+
+[tool.ruff.format] # https://docs.astral.sh/ruff/settings/#format
+docstring-code-format = true
+
+
+[tool.ruff.lint] # https://docs.astral.sh/ruff/settings/#lint
+ignore = [
+  "COM812", # Trailing comma missing
+  "D203",   # 1 blank line required before class docstring
+  "D213",   # Multi-line docstring summary should start at the second line
+  "D215",   # Section underline is over-indented
+  "D403",   # First word of the first line should be capitalized
+  "D406",   # Section name should end with a newline
+  "D407",   # Missing dashed underline after section
+
+  "D408",   # Section underline should be in the line following the section's name
+  "D409",   # Section underline should match the length of its name
+  "FIX002", # Line contains TODO
+  "TD003",  # Missing issue link on the line following this TODO
+  "TID252", # Relative imports from parent modules are banned
+]
+select = ["ALL"]
+
+[tool.ruff.lint.extend-per-file-ignores] # https://docs.astral.sh/ruff/settings/#lintextend-per-file-ignores
+"*.py" = [
+  "PYI024", # Use `typing.NamedTuple` instead of `collections.namedtuple` - should only apply to pyi
+]
+"tests/*" = [
+  "FBT001", # Boolean positional arg in function definition - this is fine here
+  "FBT003", # Boolean positional value in function call - this is fine here
+  "S101",   # Use of `assert` detected - this is fine here
+  "S108",   # Probable insecure usage of temporary file or directory
+  "SLF001", # Private member accessed - fine in tests
+]
+
+[tool.ruff.lint.pycodestyle] # https://docs.astral.sh/ruff/settings/#lint_pycodestyle_max-line-length
+max-line-length = 140
+
+[tool.ruff.lint.pydocstyle] # https://docs.astral.sh/ruff/settings/#lintpydocstyle
+convention = "google"
+
+[tool.ruff.lint.pylint] # https://docs.astral.sh/ruff/settings/#lintpylint
+allow-magic-value-types = ["bytes", "int", "str"]
