@@ -94,7 +94,7 @@ def estimate_lines(
     n_list_items: int = 0,
 ) -> float:
     cpl = chars_per_line(size, font_pt)
-    text_lines = math.ceil(len(entries_text) / cpl)
+    text_lines = math.ceil(len(entries_text) / cpl * 1.25)
     # Paragraph gap: CSS margin-bottom 0.15em, last-child 0
     para_gap = (n_paragraphs - 1) * font_pt * 0.15 / line_pt
     # List item gap: CSS margin-bottom 0.1em, last-child 0
