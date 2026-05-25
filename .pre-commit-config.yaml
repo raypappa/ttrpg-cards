@@ -21,6 +21,14 @@ repos:
         language: system
         types: [python]
         pass_filenames: false
+  - repo: local
+    hooks:
+      - id: taplo
+        name: taplo
+        entry: taplo format --check
+        language: system
+        files: \.toml$
+        pass_filenames: true
   - repo: https://github.com/jendrikseipp/vulture
     rev: v2.16
     hooks:
