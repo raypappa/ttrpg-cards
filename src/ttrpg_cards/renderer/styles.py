@@ -3,7 +3,7 @@ from __future__ import annotations
 from ..models import CardSize, CardType
 
 FONT_DIR = "/usr/share/fonts/opentype/opendyslexic"
-FONT_FAMILY = "OpenDyslexicMono"
+FONT_FAMILY = "OpenDyslexic"
 
 CARD_COLORS: dict[CardType, dict[str, str]] = {
     CardType.SPELL: {
@@ -84,25 +84,39 @@ def grid_positions(size: CardSize) -> list[tuple[int, int]]:
     return [(c, r) for r in range(rows) for c in range(cols)]
 
 
-def font_css() -> str:
+_FONT_URL = (
+    "https://forge.hackers.town/antijingoist/opendyslexic"
+    "/src/commit/48218028cc8bd9f4f244cd4ce4049e6c879d4d1a/compiled"
+)
+
+_FONT_FILES: dict[str, str] = {
+    "regular": "OpenDyslexic-Regular.otf",
+    "bold": "OpenDyslexic-Bold.otf",
+    "italic": "OpenDyslexic-Italic.otf",
+    "bolditalic": "OpenDyslexic-BoldItalic.otf",
+}
+
+
+def font_css(for_html: bool = False) -> str:
+    base = _FONT_URL if for_html else f"file://{FONT_DIR}"
     return f"""
 @font-face {{
   font-family: '{FONT_FAMILY}';
-  src: url('file://{FONT_DIR}/OpenDyslexicMono-Regular.otf') format('opentype');
+  src: url('{base}/{_FONT_FILES["regular"]}') format('opentype');
 }}
 @font-face {{
   font-family: '{FONT_FAMILY}';
-  src: url('file://{FONT_DIR}/OpenDyslexicMono-Regular.otf') format('opentype');
+  src: url('{base}/{_FONT_FILES["bold"]}') format('opentype');
   font-weight: bold;
 }}
 @font-face {{
   font-family: '{FONT_FAMILY}';
-  src: url('file://{FONT_DIR}/OpenDyslexicMono-Regular.otf') format('opentype');
+  src: url('{base}/{_FONT_FILES["italic"]}') format('opentype');
   font-style: italic;
 }}
 @font-face {{
   font-family: '{FONT_FAMILY}';
-  src: url('file://{FONT_DIR}/OpenDyslexicMono-Regular.otf') format('opentype');
+  src: url('{base}/{_FONT_FILES["bolditalic"]}') format('opentype');
   font-weight: bold;
   font-style: italic;
 }}
