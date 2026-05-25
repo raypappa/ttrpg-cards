@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import os
-import sys
+import tomllib
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass
@@ -27,25 +27,14 @@ def find_config(path: str | None = None) -> str | None:
     Returns ``None`` when no config is found.
     """
     if path is not None:
-        return path if os.path.isfile(path) else None
-    candidate = os.path.join(os.getcwd(), "ttrpg-cards.toml")
-    return candidate if os.path.isfile(candidate) else None
+        return path if Path(path).is_file() else None
+    candidate = Path.cwd() / "ttrpg-cards.toml"
+    return str(candidate) if candidate.is_file() else None
 
 
 def load_config(path: str) -> dict:
     """Parse a TOML config file and return the raw nested dict."""
-    if sys.version_info >= (3, 11):
-        import tomllib
-    else:
-        try:
-            import tomli as tomllib
-        except ImportError:
-            raise ImportError(
-                "The ``tomli`` package is required for TOML config on Python < 3.11. "
-                "Install it with: uv add tomli"
-            )
-
-    with open(path, "rb") as f:
+    with Path(path).open("rb") as f:
         return tomllib.load(f)
 
 

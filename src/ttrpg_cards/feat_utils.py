@@ -68,23 +68,20 @@ def format_prerequisite(prereq: list) -> str:  # type: ignore[type-arg]
             elif "proficiency" in p:
                 for prof in p["proficiency"]:
                     if isinstance(prof, dict):
-                        for k, v in prof.items():
-                            parts.append(f"{v.title()} proficiency")
+                        parts.extend(f"{v.title()} proficiency" for v in prof.values())
             elif "spellcasting" in p or "spellcastingFeature" in p or "spellcasting2020" in p:
                 parts.append("Spellcasting ability")
             elif "campaign" in p:
                 camps = p["campaign"]
                 if isinstance(camps, list):
-                    for c in camps:
-                        parts.append(f"Campaign: {c}")
+                    parts.extend(f"Campaign: {c}" for c in camps)
             elif "feat" in p:
                 for f in p["feat"]:
                     display = f.split("|")[-1] if isinstance(f, str) else str(f)
                     parts.append(display.title())
             elif "background" in p:
-                for b in p["background"]:
-                    if isinstance(b, dict):
-                        parts.append(b.get("name", ""))
+                parts.extend(b.get("name", "") for b in p["background"] if isinstance(b, dict))
+
     return "; ".join(parts)
 
 
@@ -146,7 +143,7 @@ def flatten_feat_entries(entries: list) -> list[str]:  # type: ignore[type-arg]
                             result.extend(flatten_feat_entries(item_entries))
             elif etype == "section":
                 result.extend(flatten_feat_entries(entry.get("entries", [])))
-            elif etype == "entries" or etype == "item":
+            elif etype in {"entries", "item"}:
                 name = entry.get("name", "")
                 if name:
                     result.extend(flatten_feat_entries([name]))
@@ -155,7 +152,7 @@ def flatten_feat_entries(entries: list) -> list[str]:  # type: ignore[type-arg]
                 caption = entry.get("caption", "")
                 if caption:
                     result.append(f"See {caption}")
-            elif etype == "ability" or etype == "inset":
+            elif etype in {"ability", "inset"}:
                 result.extend(flatten_feat_entries(entry.get("entries", [])))
             elif etype == "refSubclassFeature":
                 ref = entry.get("subclassFeature", "")

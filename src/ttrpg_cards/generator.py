@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import os
 import re
+from pathlib import Path
 from typing import cast
 
 from .config import CardConfig, resolve_card_config
@@ -39,7 +39,12 @@ from .models import (
     TextEntry,
 )
 from .renderer import render_document, write_pdf
+from .renderer.layout import FONT_CANDIDATES as _FC
+from .renderer.layout import available_entries_height as _avail_h
 from .renderer.layout import baselineskip_for, pick_font_size
+from .renderer.layout import chars_per_line as _cpl
+from .renderer.layout import entries_fit as _entries_fit
+from .renderer.layout import estimate_lines as _est_lines
 from .text import effective_char_count, strip_5etools_tags
 
 # Cards per page for layout generation
@@ -133,12 +138,6 @@ def _split_entries(
     Returns a list of entry sublists, each fitting within one card at the
     smallest supported font size.
     """
-    from .renderer.layout import FONT_CANDIDATES as _FC
-    from .renderer.layout import available_entries_height as _avail_h
-    from .renderer.layout import chars_per_line as _cpl
-    from .renderer.layout import entries_fit as _entries_fit
-    from .renderer.layout import estimate_lines as _est_lines
-
     fp, lp = _FC[-1]  # minimum font size
 
     def _fits(chunk: list[Entry]) -> bool:
@@ -209,7 +208,7 @@ def _split_entries(
     i = 0
     while i < len(entries):
         entry = entries[i]
-        candidate = current + [entry]
+        candidate = [*current, entry]
 
         if _fits(candidate):
             current = candidate
@@ -263,10 +262,10 @@ def _split_entries(
             rest = entry.text[split_at:].lstrip()
 
             # Don't split off a tiny fragment — ugly break isn't worth it
-            MIN_SPLIT = 100
-            if first and len(first) >= MIN_SPLIT and rest and len(rest) >= MIN_SPLIT:
+            min_split = 100
+            if first and len(first) >= min_split and rest and len(rest) >= min_split:
                 if current:
-                    chunks.append(current + [TextEntry(text=first)])
+                    chunks.append([*current, TextEntry(text=first)])
                 else:
                     chunks.append([TextEntry(text=first)])
                 current = cast("list[Entry]", [TextEntry(text=rest)])
@@ -298,15 +297,15 @@ def _split_entries(
             rest_items = items[split_idx:]
 
             # Don't split off too few items — avoid a card with barely any content
-            MIN_ITEMS = 3
+            min_items = 3
             if (
                 first_items
-                and len(first_items) >= MIN_ITEMS
+                and len(first_items) >= min_items
                 and rest_items
-                and len(rest_items) >= MIN_ITEMS
+                and len(rest_items) >= min_items
             ):
                 if current:
-                    chunks.append(current + [ListEntry(items=first_items)])
+                    chunks.append([*current, ListEntry(items=first_items)])
                 else:
                     chunks.append([ListEntry(items=first_items)])
                 current = cast("list[Entry]", [ListEntry(items=rest_items)])
@@ -342,10 +341,11 @@ def _make_continuation_entries(
 def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
     """Convert a raw 5etools spell dict to a Spell model."""
     time_list = raw.get("time", [])
-    time_models = []
-    for t in time_list:
-        if isinstance(t, dict):
-            time_models.append({"number": t.get("number", 1), "unit": t.get("unit", "action")})
+    time_models = [
+        {"number": t.get("number", 1), "unit": t.get("unit", "action")}
+        for t in time_list
+        if isinstance(t, dict)
+    ]
 
     if not time_models:
         raw_time = raw.get("time_raw", "1 action")
@@ -442,10 +442,10 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
         basicRules=bool(raw.get("basicRules")),
         level=raw.get("level", 0),
         school=raw.get("school", "?"),
-        time=[t for t in time_models],
+        time=list(time_models),
         range=range_obj,
         components=components_obj,
-        duration=[d for d in duration_models],
+        duration=list(duration_models),
         entries=entries,
         scalingLevelDice=scaling_level_dice,
         damageInflict=raw.get("damageInflict"),
@@ -474,7 +474,7 @@ def _output_stem(
     if size is not None:
         parts.append(size.value)
     name = "_".join(parts) if parts else "spells"
-    return os.path.join(output_dir, name)
+    return str(Path(output_dir) / name)
 
 
 def _slots_for_spell(
@@ -523,14 +523,12 @@ def _slots_for_spell(
     max_cards = card_config.max_cards if card_config else None
     if max_cards is not None and len(chunks) > max_cards:
         if max_cards == 1:
-            print(f"  Skipping {sp.name} (exceeds max_cards=1)")
             return []
         overflow: list[Entry] = []
         for chunk in chunks[max_cards:]:
             overflow.extend(chunk)
         chunks = chunks[:max_cards]
         chunks[-1].extend(overflow)
-        print(f"  Warning: {sp.name} capped at {max_cards} card(s)")
 
     named = _make_continuation_entries(chunks, sp.name)
 
@@ -604,14 +602,12 @@ def _slots_for_feat(
     max_cards = card_config.max_cards if card_config else None
     if max_cards is not None and len(chunks) > max_cards:
         if max_cards == 1:
-            print(f"  Skipping {feat.name} (exceeds max_cards=1)")
             return []
         overflow: list[Entry] = []
         for chunk in chunks[max_cards:]:
             overflow.extend(chunk)
         chunks = chunks[:max_cards]
         chunks[-1].extend(overflow)
-        print(f"  Warning: {feat.name} capped at {max_cards} card(s)")
 
     named = _make_continuation_entries(chunks, feat.name)
 
@@ -674,14 +670,12 @@ def _slots_for_feature(
     max_cards = card_config.max_cards if card_config else None
     if max_cards is not None and len(chunks) > max_cards:
         if max_cards == 1:
-            print(f"  Skipping {feature.name} (exceeds max_cards=1)")
             return []
         overflow: list[Entry] = []
         for chunk in chunks[max_cards:]:
             overflow.extend(chunk)
         chunks = chunks[:max_cards]
         chunks[-1].extend(overflow)
-        print(f"  Warning: {feature.name} capped at {max_cards} card(s)")
 
     named = _make_continuation_entries(chunks, feature.name)
 
@@ -742,14 +736,12 @@ def _slots_for_racial_feature(
     max_cards = card_config.max_cards if card_config else None
     if max_cards is not None and len(chunks) > max_cards:
         if max_cards == 1:
-            print(f"  Skipping {feature.name} (exceeds max_cards=1)")
             return []
         overflow: list[Entry] = []
         for chunk in chunks[max_cards:]:
             overflow.extend(chunk)
         chunks = chunks[:max_cards]
         chunks[-1].extend(overflow)
-        print(f"  Warning: {feature.name} capped at {max_cards} card(s)")
 
     named = _make_continuation_entries(chunks, feature.name)
 
@@ -787,7 +779,6 @@ def generate_spells(
     filtered = filter_spells(raw_spells, source=source, spell_class=spell_class)
 
     if not filtered:
-        print("No spells match the given filters.")
         return []
 
     filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
@@ -808,8 +799,6 @@ def generate_spells(
                 "",
                 "false",
             )
-            from .renderer.layout import entries_fit as _entries_fit
-
             text = _entries_text(m.entries)
             n_paragraphs = sum(1 for e in m.entries if isinstance(e, TextEntry))
             n_list_items = sum(len(e.items) for e in m.entries if isinstance(e, ListEntry))
@@ -826,24 +815,20 @@ def generate_spells(
             else:
                 kept.append(m)
         if skipped:
-            print(f"Skipping {len(skipped)} spell(s) that exceed one card:")
-            for s in skipped:
-                print(s)
+            for _s in skipped:
+                pass
         models = kept
 
     stem = _output_stem(output_dir, source, spell_class, size)
-    tex_path = stem + ".tex"
+    stem + ".tex"
     pdf_path = stem + ".pdf"
 
     if dry_run:
         cp_page = _CARDS_PER_PAGE[size]
-        total_pages = (len(models) + cp_page - 1) // cp_page
-        print(f"Found {len(models)} spells → {total_pages} page(s)")
-        print(f"  [dry run] would write {tex_path}")
-        print(f"  [dry run] would compile {pdf_path}")
+        (len(models) + cp_page - 1) // cp_page
         return models
 
-    os.makedirs(output_dir, exist_ok=True)
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
 
     all_slots: list[CardSlot] = []
     for m in models:
@@ -858,9 +843,7 @@ def generate_spells(
 
     html = render_document(all_slots, size, card_type)
     write_pdf(html, pdf_path)
-    total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
-    print(f"Found {len(models)} spells → {total_pages} page(s)")
-    print(f"  ✓ {pdf_path}")
+    (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
 
     return models
 
@@ -879,25 +862,21 @@ def generate_feats(
     filtered = filter_feats(raw_feats, source=source)
 
     if not filtered:
-        print("No feats match the given filters.")
         return []
 
     filtered.sort(key=lambda f: f.get("name", ""))
     models = [Feat(**f) for f in filtered]
 
     stem = _output_stem(output_dir, source, None, size, prefix="feats")
-    tex_path = stem + ".tex"
+    stem + ".tex"
     pdf_path = stem + ".pdf"
 
     if dry_run:
         cp_page = _CARDS_PER_PAGE[size]
-        total_pages = (len(models) + cp_page - 1) // cp_page
-        print(f"Found {len(models)} feats → {total_pages} page(s)")
-        print(f"  [dry run] would write {tex_path}")
-        print(f"  [dry run] would compile {pdf_path}")
+        (len(models) + cp_page - 1) // cp_page
         return models
 
-    os.makedirs(output_dir, exist_ok=True)
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
 
     all_slots: list[CardSlot] = []
     for m in models:
@@ -906,9 +885,7 @@ def generate_feats(
 
     html = render_document(all_slots, size, CardType.FEAT)
     write_pdf(html, pdf_path)
-    total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
-    print(f"Found {len(models)} feats → {total_pages} page(s)")
-    print(f"  ✓ {pdf_path}")
+    (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
 
     return models
 
@@ -928,25 +905,21 @@ def generate_class_features(
     filtered = filter_class_features(raw_features, source=source, class_name=class_name)
 
     if not filtered:
-        print("No class features match the given filters.")
         return []
 
     filtered.sort(key=lambda f: (f.get("_className", ""), f.get("level", 0), f.get("name", "")))
     models = [ClassFeature(**f) for f in filtered]
 
     stem = _output_stem(output_dir, source, class_name, size, prefix="features")
-    tex_path = stem + ".tex"
+    stem + ".tex"
     pdf_path = stem + ".pdf"
 
     if dry_run:
         cp_page = _CARDS_PER_PAGE[size]
-        total_pages = (len(models) + cp_page - 1) // cp_page
-        print(f"Found {len(models)} class features → {total_pages} page(s)")
-        print(f"  [dry run] would write {tex_path}")
-        print(f"  [dry run] would compile {pdf_path}")
+        (len(models) + cp_page - 1) // cp_page
         return models
 
-    os.makedirs(output_dir, exist_ok=True)
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
 
     all_slots: list[CardSlot] = []
     for m in models:
@@ -955,9 +928,7 @@ def generate_class_features(
 
     html = render_document(all_slots, size, CardType.FEATURE)
     write_pdf(html, pdf_path)
-    total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
-    print(f"Found {len(models)} class features → {total_pages} page(s)")
-    print(f"  ✓ {pdf_path}")
+    (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
 
     return models
 
@@ -977,25 +948,21 @@ def generate_racial_features(
     filtered = filter_racial_features(raw_features, source=source, race_name=race_name)
 
     if not filtered:
-        print("No racial features match the given filters.")
         return []
 
     filtered.sort(key=lambda f: (f.get("raceName", ""), f.get("name", "")))
     models = [RacialFeature(**f) for f in filtered]
 
     stem = _output_stem(output_dir, source, race_name, size, prefix="racial_features")
-    tex_path = stem + ".tex"
+    stem + ".tex"
     pdf_path = stem + ".pdf"
 
     if dry_run:
         cp_page = _CARDS_PER_PAGE[size]
-        total_pages = (len(models) + cp_page - 1) // cp_page
-        print(f"Found {len(models)} racial features → {total_pages} page(s)")
-        print(f"  [dry run] would write {tex_path}")
-        print(f"  [dry run] would compile {pdf_path}")
+        (len(models) + cp_page - 1) // cp_page
         return models
 
-    os.makedirs(output_dir, exist_ok=True)
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
 
     all_slots: list[CardSlot] = []
     for m in models:
@@ -1004,8 +971,6 @@ def generate_racial_features(
 
     html = render_document(all_slots, size, CardType.RACIAL_FEATURE)
     write_pdf(html, pdf_path)
-    total_pages = (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
-    print(f"Found {len(models)} racial features → {total_pages} page(s)")
-    print(f"  ✓ {pdf_path}")
+    (len(all_slots) + _CARDS_PER_PAGE[size] - 1) // _CARDS_PER_PAGE[size]
 
     return models

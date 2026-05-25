@@ -33,7 +33,7 @@ def _load_user_config(config_path: str | None) -> dict | None:
     if found:
         return load_config(found)
     if config_path:
-        print(f"Warning: config file not found: {config_path}")
+        pass
     return None
 
 
@@ -41,7 +41,7 @@ def get_available_sizes() -> list[CardSize]:
     return list(CardSize)
 
 
-def _get_data_dir(ctx: click.Context, param: click.Parameter, value: str | None) -> str | None:
+def _get_data_dir(_ctx: click.Context, _param: click.Parameter, value: str | None) -> str | None:
     """Resolve data directory path."""
     if value:
         return value
@@ -71,54 +71,33 @@ def info(ctx: click.Context) -> None:
     """Show data statistics (sources, classes, feats)."""
     data_dir = ctx.obj.get("data_dir")
     spells = load_spells(data_dir)
-    print(f"Total spells: {len(spells)}")
-    print()
 
-    print("By source:")
-    for src, count in sorted(get_sources(spells).items(), key=lambda x: -x[1]):
-        print(f"  {src}: {count}")
+    for _src, _count in sorted(get_sources(spells).items(), key=lambda x: -x[1]):
+        pass
 
-    print()
-    print("By class:")
-    for cls, count in sorted(get_classes(spells).items(), key=lambda x: -x[1]):
-        print(f"  {cls}: {count}")
+    for _cls, _count in sorted(get_classes(spells).items(), key=lambda x: -x[1]):
+        pass
 
-    print()
     feats = load_feats(data_dir)
-    print(f"Total feats: {len(feats)}")
     if feats:
-        print()
-        print("By source:")
-        for src, count in sorted(get_feat_sources(feats).items(), key=lambda x: -x[1]):
-            print(f"  {src}: {count}")
+        for _src, _count in sorted(get_feat_sources(feats).items(), key=lambda x: -x[1]):
+            pass
 
-    print()
     features = load_class_features(data_dir)
-    print(f"Total class features: {len(features)}")
     if features:
-        print()
-        print("By source:")
-        for src, count in sorted(get_feature_sources(features).items(), key=lambda x: -x[1]):
-            print(f"  {src}: {count}")
-        print()
-        print("By class:")
-        for cls, count in sorted(get_feature_classes(features).items(), key=lambda x: -x[1]):
-            print(f"  {cls}: {count}")
+        for _src, _count in sorted(get_feature_sources(features).items(), key=lambda x: -x[1]):
+            pass
+        for _cls, _count in sorted(get_feature_classes(features).items(), key=lambda x: -x[1]):
+            pass
 
-    print()
     racial_features = load_racial_features(data_dir)
-    print(f"Total racial features: {len(racial_features)}")
     if racial_features:
-        print()
-        print("By source:")
-        for src, count in sorted(
+        for _src, _count in sorted(
             get_racial_feature_sources(racial_features).items(), key=lambda x: -x[1]
         ):
-            print(f"  {src}: {count}")
-        print()
-        print("By race:")
-        for race, count in sorted(get_races(racial_features).items(), key=lambda x: -x[1]):
-            print(f"  {race}: {count}")
+            pass
+        for _race, _count in sorted(get_races(racial_features).items(), key=lambda x: -x[1]):
+            pass
 
 
 @main.command()

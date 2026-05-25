@@ -12,7 +12,7 @@ def _bleed_margins(pl: float) -> tuple[float, float]:
 
 
 def _full_bleed_style(pl: float, border_color: str) -> str:
-    neg, extra = _bleed_margins(pl)
+    neg, _extra = _bleed_margins(pl)
     return (
         f"margin-left:{neg}mm;margin-right:{neg}mm;"
         f"margin-top:0;margin-bottom:0;"
@@ -59,17 +59,17 @@ def render_card(slot: CardSlot, pos_style: str = "") -> str:
     return doc.getvalue()
 
 
-def _render_title(doc, tag, text, slot: CardSlot) -> None:
+def _render_title(_doc, tag, text, slot: CardSlot) -> None:
     with tag("div", klass="title-text", style="margin-bottom:0;"):
         text(slot.name)
     # Zero the margin-bottom since stat_table/header handles spacing
 
 
-def _render_stat_table(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
+def _render_stat_table(_doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
     if slot.card_type not in (CardType.SPELL, CardType.SPELL_WITH_MATERIAL):
         return
 
-    neg, extra = _bleed_margins(pl)
+    neg, _extra = _bleed_margins(pl)
     table_style = (
         f"width:calc(100% - {2 * neg}mm);"
         f"margin-left:{neg}mm;margin-right:{neg}mm;"
@@ -118,7 +118,7 @@ def _render_stat_table(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float)
     stag("hr", style="height:0;border:none;margin:0;padding:0;")
 
 
-def _render_material(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
+def _render_material(_doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
     if not slot.material:
         return
 
@@ -137,7 +137,7 @@ def _render_header_section(doc, tag, text, stag, slot: CardSlot, c: dict, pl: fl
         _render_race_line(doc, tag, text, stag, slot, c, pl)
 
 
-def _render_section_rule(doc, stag, c: dict, pl: float) -> None:
+def _render_section_rule(_doc, stag, c: dict, pl: float) -> None:
     stag("hr", style=_full_bleed_style(pl, c["border"]) + "margin-bottom:1mm;")
 
 
@@ -187,7 +187,7 @@ def _render_race_line(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) 
     _render_section_rule(doc, stag, c, pl)
 
 
-def _render_entries(doc, tag, text, slot: CardSlot) -> None:
+def _render_entries(_doc, tag, text, slot: CardSlot) -> None:
     with tag("div", klass="entries", style="padding-top:0.2mm;"):
         for entry in slot.entries:
             if isinstance(entry, TextEntry):
@@ -200,7 +200,7 @@ def _render_entries(doc, tag, text, slot: CardSlot) -> None:
                             text(item)
 
 
-def _render_footer(doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
+def _render_footer(_doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
     with tag("div", klass="footer"):
         stag("hr", style=_full_bleed_style(pl, c["border"]))
         with tag("div", klass="footer-text"):

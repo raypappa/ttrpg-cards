@@ -28,6 +28,7 @@ _FOOTER_MM = 4.0
 _ENTRIES_PAD_MM = 0.2
 _FEAT_HEADER_LINE_MM = 3.0
 _FEAT_SECTION_RULE_MM = 1.5
+_FONT_TOLERANCE = 0.01
 
 
 def _material_height_mm(text: str) -> float:
@@ -132,7 +133,7 @@ def baselineskip_for(font_pt: float) -> float:
     match exists (e.g. user-specified sizes).
     """
     for fp, lp in FONT_CANDIDATES:
-        if abs(fp - font_pt) < 0.01:
+        if abs(fp - font_pt) < _FONT_TOLERANCE:
             return lp
     return font_pt + 1.0
 

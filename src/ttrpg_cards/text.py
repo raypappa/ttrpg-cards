@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import functools
-import os
+import re
+from pathlib import Path
 
 from fontTools.ttLib import TTFont
 
@@ -36,8 +37,6 @@ def strip_5etools_tags(text: str) -> str:
     extracting the last pipe-delimited segment as the display value.
     Runs on raw text BEFORE LaTeX escaping.
     """
-    import re
-
     pattern = re.compile(r"\{@[^{}]*\}")
 
     def _extract(m: re.Match) -> str:  # type: ignore[type-arg]
@@ -46,8 +45,7 @@ def strip_5etools_tags(text: str) -> str:
         first = parts[0]
         if first.startswith("@filter"):
             return first.split(None, 1)[-1].strip()
-        display = parts[-1].strip() if len(parts) > 1 else first.split(None, 1)[-1].strip()
-        return display
+        return parts[-1].strip() if len(parts) > 1 else first.split(None, 1)[-1].strip()
 
     prev = None
     while prev != text:
@@ -59,8 +57,8 @@ def strip_5etools_tags(text: str) -> str:
 
 # ── Font metrics for width-based entry splitting ─────────────────────────────
 
-_FONT_DIR = os.path.expanduser("/usr/share/fonts/opentype/opendyslexic")
-_FONT_PATH = os.path.join(_FONT_DIR, "OpenDyslexic-Regular.otf")
+_FONT_DIR = Path("/usr/share/fonts/opentype/opendyslexic")
+_FONT_PATH = _FONT_DIR / "OpenDyslexic-Regular.otf"
 
 
 @functools.lru_cache(maxsize=1)

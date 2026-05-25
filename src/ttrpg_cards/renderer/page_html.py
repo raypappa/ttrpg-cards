@@ -23,7 +23,7 @@ def _blank_card_html(size: CardSize, pos_style: str) -> str:
 def render_document(
     slots: list[CardSlot],
     size: CardSize,
-    card_type: CardType = CardType.SPELL,
+    _card_type: CardType = CardType.SPELL,
 ) -> str:
     """Return a complete HTML document string with @page rules and card grid."""
     d = dims(size)

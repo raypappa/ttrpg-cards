@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 
 
@@ -43,15 +42,15 @@ def _load_class_index(data_dir: str) -> dict[str, set[str]]:
     Returns:
         Dict mapping spell name to a set of class names that can cast it.
     """
-    sources_path = os.path.join(data_dir, "sources.json")
-    if not os.path.exists(sources_path):
+    sources_path = Path(data_dir) / "sources.json"
+    if not sources_path.exists():
         return {}
 
-    with open(sources_path, encoding="utf-8") as fh:
+    with sources_path.open(encoding="utf-8") as fh:
         sources_data = json.load(fh)
 
     index: dict[str, set[str]] = {}
-    for _src, spells_by_name in sources_data.items():
+    for spells_by_name in sources_data.values():
         for spell_name, spell_meta in spells_by_name.items():
             classes = {c["name"] for c in spell_meta.get("class", []) if isinstance(c, dict)}
             if classes:
@@ -75,17 +74,16 @@ def load_spells(data_dir: str | None = None) -> list[dict]:
     """
     if data_dir is None:
         base = Path(__file__).parent.parent.parent
-        data_dir = os.path.join(base, "data", "5etools", "data", "spells")
+        data_dir = str(base / "data" / "5etools" / "data" / "spells")
 
     class_index = _load_class_index(data_dir)
 
     spells = []
     source_files = sorted(
-        f for f in os.listdir(data_dir) if f.startswith("spells-") and f.endswith(".json")
+        f for f in Path(data_dir).iterdir() if f.name.startswith("spells-") and f.suffix == ".json"
     )
     for sf in source_files:
-        path = os.path.join(data_dir, sf)
-        with open(path, encoding="utf-8") as fh:
+        with sf.open(encoding="utf-8") as fh:
             data = json.load(fh)
         for spell in data.get("spell", []):
             spell["_source_file"] = sf
@@ -195,13 +193,13 @@ def load_feats(data_dir: str | None = None) -> list[dict]:
     """
     if data_dir is None:
         base = Path(__file__).parent.parent.parent
-        data_dir = os.path.join(base, "data", "5etools", "data")
+        data_dir = str(base / "data" / "5etools" / "data")
 
-    path = os.path.join(data_dir, "feats.json")
-    if not os.path.exists(path):
+    path = Path(data_dir) / "feats.json"
+    if not path.exists():
         return []
 
-    with open(path, encoding="utf-8") as fh:
+    with path.open(encoding="utf-8") as fh:
         data = json.load(fh)
 
     return data.get("feat", [])
@@ -255,20 +253,19 @@ def load_class_features(data_dir: str | None = None) -> list[dict]:
     """
     if data_dir is None:
         base = Path(__file__).parent.parent.parent
-        data_dir = os.path.join(base, "data", "5etools", "data")
+        data_dir = str(base / "data" / "5etools" / "data")
 
-    class_dir = os.path.join(data_dir, "class")
-    if not os.path.isdir(class_dir):
+    class_dir = Path(data_dir) / "class"
+    if not class_dir.is_dir():
         return []
 
     features: list[dict] = []
-    for fname in sorted(os.listdir(class_dir)):
-        if not fname.startswith("class-") or not fname.endswith(".json"):
+    for fname in sorted(class_dir.iterdir()):
+        if not fname.name.startswith("class-") or not fname.name.endswith(".json"):
             continue
-        if fname.startswith("fluff-") or fname in ("index.json", "foundry.json"):
+        if fname.name.startswith("fluff-") or fname.name in ("index.json", "foundry.json"):
             continue
-        path = os.path.join(class_dir, fname)
-        with open(path, encoding="utf-8") as fh:
+        with fname.open(encoding="utf-8") as fh:
             data = json.load(fh)
 
         for feat in data.get("classFeature", []):
@@ -404,13 +401,13 @@ def load_racial_features(data_dir: str | None = None) -> list[dict]:
     """
     if data_dir is None:
         base = Path(__file__).parent.parent.parent
-        data_dir = os.path.join(base, "data", "5etools", "data")
+        data_dir = str(base / "data" / "5etools" / "data")
 
-    path = os.path.join(data_dir, "races.json")
-    if not os.path.exists(path):
+    path = Path(data_dir) / "races.json"
+    if not path.exists():
         return []
 
-    with open(path, encoding="utf-8") as fh:
+    with path.open(encoding="utf-8") as fh:
         data = json.load(fh)
 
     features: list[dict] = []

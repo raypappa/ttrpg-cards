@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel
@@ -195,12 +195,12 @@ class ClassFeature(BaseModel):
 # ── Card config models ───────────────────────────────────────────────────────
 
 
-class CardSize(str, Enum):
+class CardSize(StrEnum):
     MTG = "mtg"
     THREE_BY_FIVE = "3x5"
 
 
-class CardType(str, Enum):
+class CardType(StrEnum):
     SPELL = "spell"
     SPELL_WITH_MATERIAL = "spell_with_material"
     FEAT = "feat"
