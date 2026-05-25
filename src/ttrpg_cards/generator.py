@@ -115,27 +115,59 @@ def _split_entries(
     Parameters
     ----------
     forced_split_strings
-        Substring matches against all entry text.  The matched entry becomes
-        the **last** entry on its card, and a new card starts with the
-        remaining entries.  Entries are matched in the order given; each
-        string is consumed by the first entry (from the start) that contains
-        it.
+        Substring matches against all entry text.  For a ``TextEntry`` the
+        text is split at the substring position — everything up through the
+        match goes on the current card, and the remainder starts the next
+        card.  For a ``ListEntry`` the matched entry becomes the *last* entry
+        on its card.  Entries are matched in the order given; each string is
+        consumed by the first entry (from the start) that contains it.
     """
     if not forced_split_strings:
         return [entries]
 
+    # Work on a copy so we can insert split-off text in place
+    work: list[Entry] = list(entries)
     groups: list[list[Entry]] = []
     remaining = list(forced_split_strings)
     start = 0
-    for i, entry in enumerate(entries):
-        if not remaining:
-            break
-        if remaining[0] in _entry_text(entry):
-            groups.append(entries[start : i + 1])
+    i = 0
+    while i < len(work) and remaining:
+        s = remaining[0]
+        txt = _entry_text(work[i])
+        if s not in txt:
+            i += 1
+            continue
+
+        preceding = work[start:i]
+        this = work[i]
+
+        if isinstance(this, TextEntry):
+            pos = txt.index(s) + len(s)
+            if pos < len(this.text):
+                # Split within the entry — text up to match closes the group
+                before = this.text[:pos].rstrip()
+                after = this.text[pos:].lstrip()
+                chunk = list(preceding)
+                if before:
+                    chunk.append(TextEntry(text=before))
+                groups.append(chunk)
+                # The remainder stays in place as the start of the next group
+                work[i] = TextEntry(text=after)
+                start = i
+            else:
+                # Match at end of entry — boundary split (keep entry whole)
+                groups.append([*preceding, this])
+                start = i + 1
+        else:
+            # ListEntry — boundary split (keep entry whole)
+            groups.append([*preceding, this])
             start = i + 1
-            remaining.pop(0)
-    if start < len(entries):
-        groups.append(entries[start:])
+
+        remaining.pop(0)
+        i += 1
+
+    if start < len(work):
+        groups.append(work[start:])
 
     return groups
 
