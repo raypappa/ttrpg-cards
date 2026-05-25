@@ -54,6 +54,7 @@ def render_card(slot: CardSlot, pos_style: str = "") -> str:
             _render_material(doc, tag, text, stag, slot, c, pl)
             _render_header_section(doc, tag, text, stag, slot, c, pl)
             _render_entries(doc, tag, text, slot)
+            _render_entries_higher_level(doc, tag, text, stag, slot, c, pl)
             _render_footer(doc, tag, text, stag, slot, c, pl)
 
     return doc.getvalue()
@@ -192,6 +193,23 @@ def _render_entries(_doc, tag, text, slot: CardSlot) -> None:
         for entry in slot.entries:
             if isinstance(entry, TextEntry):
                 with tag("p"):
+                    text(entry.text)
+            elif isinstance(entry, ListEntry):
+                with tag("ul"):
+                    for item in entry.items:
+                        with tag("li"):
+                            text(item)
+
+
+def _render_entries_higher_level(_doc, tag, text, stag, slot: CardSlot, c: dict, pl: float) -> None:
+    if not slot.entries_higher_level:
+        return
+    stag("hr", style=_full_bleed_style(pl, c["border"]))
+    with tag("div", klass="material"):
+        for entry in slot.entries_higher_level:
+            if isinstance(entry, TextEntry):
+                with tag("p", style="font-style:italic;"):
+                    text("At Higher Levels. ")
                     text(entry.text)
             elif isinstance(entry, ListEntry):
                 with tag("ul"):

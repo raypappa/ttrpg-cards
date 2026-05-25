@@ -424,6 +424,17 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
         elif isinstance(entry, str):
             entries.append(TextEntry(text=_clean_entry_text(entry)))
 
+    raw_entries_higher = raw.get("entriesHigherLevel", [])
+    entries_higher: list[TextEntry | ListEntry] = []
+    for entry in raw_entries_higher:
+        if isinstance(entry, dict):
+            inner_entries = entry.get("entries", [])
+            entries_higher.extend(
+                TextEntry(text=_clean_entry_text(inner))
+                for inner in inner_entries
+                if isinstance(inner, str)
+            )
+
     components_obj = Components(**components_model)
     range_obj = Range(**range_model)
 
@@ -447,6 +458,7 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
         components=components_obj,
         duration=list(duration_models),
         entries=entries,
+        entriesHigherLevel=entries_higher,
         scalingLevelDice=scaling_level_dice,
         damageInflict=raw.get("damageInflict"),
         savingThrow=raw.get("savingThrow"),
@@ -490,8 +502,17 @@ def _slots_for_spell(
     source_name = SOURCE_NAMES.get(sp.source, sp.source)
     level_str = "Cantrip" if sp.level == 0 else f"Level {sp.level}"
 
-    n_paragraphs = sum(1 for e in sp.entries if isinstance(e, TextEntry))
-    n_list_items = sum(len(e.items) for e in sp.entries if isinstance(e, ListEntry))
+    entries_higher = sp.entriesHigherLevel or []
+    n_paragraphs = sum(1 for e in sp.entries if isinstance(e, TextEntry)) + sum(
+        1 for e in entries_higher if isinstance(e, TextEntry)
+    )
+    n_list_items = sum(len(e.items) for e in sp.entries if isinstance(e, ListEntry)) + sum(
+        len(e.items) for e in entries_higher if isinstance(e, ListEntry)
+    )
+
+    all_entries_text = "  ".join(
+        filter(None, [_entries_text(sp.entries), _entries_text(entries_higher)])
+    )
 
     # Font size: override (CLI > per-card > defaults) or dynamic
     if card_config and card_config.font_size is not None:
@@ -499,7 +520,7 @@ def _slots_for_spell(
         baseline_pt = baselineskip_for(font_pt)
     else:
         font_pt, baseline_pt = pick_font_size(
-            _entries_text(sp.entries),
+            all_entries_text,
             size=size,
             card_type=card_type,
             has_material=has_material,
@@ -534,6 +555,7 @@ def _slots_for_spell(
 
     slots: list[CardSlot] = []
     for i, (escaped_name, chunk) in enumerate(named):
+        is_last = i == len(named) - 1
         slots.append(
             CardSlot(
                 name=escaped_name,
@@ -543,7 +565,8 @@ def _slots_for_spell(
                 duration=sp.duration[0].display() if sp.duration else "Special",
                 material=m_text if i == 0 else "",
                 entries=chunk,
-                footer=sp.school_display(),
+                entries_higher_level=entries_higher if is_last else [],
+                footer=f"{sp.school_display()} ({sp.source})",
                 level=level_str,
                 source=source_name,
                 size=size,
@@ -819,8 +842,7 @@ def generate_spells(
                 pass
         models = kept
 
-    stem = _output_stem(output_dir, source, spell_class, size)
-    stem + ".tex"
+    stem = _output_stem(output_dir, source, spell_class, size, prefix="spells")
     pdf_path = stem + ".pdf"
 
     if dry_run:
@@ -868,7 +890,6 @@ def generate_feats(
     models = [Feat(**f) for f in filtered]
 
     stem = _output_stem(output_dir, source, None, size, prefix="feats")
-    stem + ".tex"
     pdf_path = stem + ".pdf"
 
     if dry_run:
@@ -910,8 +931,7 @@ def generate_class_features(
     filtered.sort(key=lambda f: (f.get("_className", ""), f.get("level", 0), f.get("name", "")))
     models = [ClassFeature(**f) for f in filtered]
 
-    stem = _output_stem(output_dir, source, class_name, size, prefix="features")
-    stem + ".tex"
+    stem = _output_stem(output_dir, source, class_name, size, prefix="class_features")
     pdf_path = stem + ".pdf"
 
     if dry_run:
@@ -954,7 +974,6 @@ def generate_racial_features(
     models = [RacialFeature(**f) for f in filtered]
 
     stem = _output_stem(output_dir, source, race_name, size, prefix="racial_features")
-    stem + ".tex"
     pdf_path = stem + ".pdf"
 
     if dry_run:

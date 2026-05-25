@@ -105,7 +105,7 @@ class Spell(BaseModel):
     miscTags: list[str] | None = None
     areaTags: list[str] | None = None
     otherSources: list[Any] | None = None
-    entriesHigherLevel: list[str] | None = None
+    entriesHigherLevel: list[Any] | None = None
     meta: dict[str, Any] | None = None
     conditionInflict: list[str] | None = None
     affectsCreatureType: list[str] | None = None
@@ -223,6 +223,7 @@ class CardSlot:
     duration: str = ""
     material: str = ""
     entries: list[Entry] = field(default_factory=list)
+    entries_higher_level: list[Entry] = field(default_factory=list)
     footer: str = ""
     level: str = ""
     source: str = ""

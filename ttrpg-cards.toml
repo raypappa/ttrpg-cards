@@ -1,0 +1,191 @@
+[cards.spells.PHB]
+"Acid Splash" = { font_size = 8.5 }
+"Aid" = { font_size = 8.5 }
+"Alter Self" = { font_size = 8.5 }
+"Animal Friendship" = { font_size = 8.5 }
+"Armor of Agathys" = { font_size = 8.5 }
+"Arms of Hadar" = { font_size = 8.5 }
+"Aura of Life" = { font_size = 8.5 }
+"Aura of Purity" = { font_size = 8.5 }
+"Aura of Vitality" = { font_size = 8.5 }
+"Bane" = { font_size = 8.5 }
+"Barkskin" = { font_size = 8.5 }
+"Beacon of Hope" = { font_size = 8.5 }
+"Beast Sense" = { font_size = 8.5 }
+"Blade Ward" = { font_size = 8.5 }
+"Bless" = { font_size = 8.5 }
+"Blindness/Deafness" = { font_size = 8.5 }
+"Blur" = { font_size = 8.5 }
+"Branding Smite" = { font_size = 8.5 }
+"Burning Hands" = { font_size = 8.5 }
+"Charm Person" = { font_size = 8.5 }
+"Chromatic Orb" = { font_size = 8.5 }
+"Circle of Death" = { font_size = 8.5 }
+"Cloud of Daggers" = { font_size = 8.5 }
+"Comprehend Languages" = { font_size = 8.5 }
+"Cone of Cold" = { font_size = 8.5 }
+"Conjure Barrage" = { font_size = 8.5 }
+"Continual Flame" = { font_size = 8.5 }
+"Control Water" = { font_size = 8.5 }
+"Counterspell" = { font_size = 8.5 }
+"Create or Destroy Water" = { font_size = 8.5 }
+"Create Food and Water" = { font_size = 8.5 }
+"Crusader's Mantle" = { font_size = 8.5 }
+"Cure Wounds" = { font_size = 8.5 }
+"Darkvision" = { font_size = 8.5 }
+"Death Ward" = { font_size = 8.5 }
+"Destructive Wave" = { font_size = 8.5 }
+"Detect Evil and Good" = { font_size = 8.5 }
+"Detect Magic" = { font_size = 8.5 }
+"Detect Poison and Disease" = { font_size = 8.5 }
+"Dispel Magic" = { font_size = 8.5 }
+"Divine Favor" = { font_size = 8.5 }
+"Eldritch Blast" = { font_size = 8.5 }
+"Enhance Ability" = { font_size = 8.5 }
+"Expeditious Retreat" = { font_size = 8.5 }
+"Eyebite" = { font_size = 8.5 }
+"False Life" = { font_size = 8.5 }
+"Feather Fall" = { font_size = 8.5 }
+"Finger of Death" = { font_size = 8.5 }
+"Fire Bolt" = { font_size = 8.5 }
+"Fly" = { font_size = 8.5 }
+"Fog Cloud" = { font_size = 8.5 }
+"Foresight" = { font_size = 8.5 }
+"Gentle Repose" = { font_size = 8.5 }
+"Glibness" = { font_size = 8.5 }
+"Goodberry" = { font_size = 8.5 }
+"Greater Invisibility" = { font_size = 8.5 }
+"Grease" = { font_size = 8.5 }
+"Guidance" = { font_size = 8.5 }
+"Guiding Bolt" = { font_size = 8.5 }
+"Hail of Thorns" = { font_size = 8.5 }
+"Heal" = { font_size = 8.5 }
+"Healing Word" = { font_size = 8.5 }
+"Hellish Rebuke" = { font_size = 8.5 }
+"Heroism" = { font_size = 8.5 }
+"Hold Monster" = { font_size = 8.5 }
+"Hold Person" = { font_size = 8.5 }
+"Hunter's Mark" = { font_size = 8.5 }
+"Ice Storm" = { font_size = 8.5 }
+"Inflict Wounds" = { font_size = 8.5 }
+"Invisibility" = { font_size = 8.5 }
+"Jump" = { font_size = 8.5 }
+"Lesser Restoration" = { font_size = 8.5 }
+"Lightning Bolt" = { font_size = 8.5 }
+"Locate Animals or Plants" = { font_size = 8.5 }
+"Longstrider" = { font_size = 8.5 }
+"Mage Armor" = { font_size = 8.5 }
+"Magic Missile" = { font_size = 8.5 }
+"Magic Weapon" = { font_size = 8.5 }
+"Mass Cure Wounds" = { font_size = 8.5 }
+"Mass Heal" = { font_size = 8.5 }
+"Mass Healing Word" = { font_size = 8.5 }
+"Mending" = { font_size = 8.5 }
+"Mind Blank" = { font_size = 8.5 }
+"Misty Step" = { font_size = 8.5 }
+"Nondetection" = { font_size = 8.5 }
+"Pass without Trace" = { font_size = 8.5 }
+"Phantasmal Killer" = { font_size = 8.5 }
+"Poison Spray" = { font_size = 8.5 }
+"Power Word Heal" = { font_size = 8.5 }
+"Power Word Kill" = { font_size = 8.5 }
+"Power Word Stun" = { font_size = 8.5 }
+"Prayer of Healing" = { font_size = 8.5 }
+"Prismatic Spray" = { font_size = 8.5 }
+"Protection from Energy" = { font_size = 8.5 }
+"Protection from Poison" = { font_size = 8.5 }
+"Purify Food and Drink" = { font_size = 8.5 }
+"Ray of Enfeeblement" = { font_size = 8.5 }
+"Ray of Frost" = { font_size = 8.5 }
+"Ray of Sickness" = { font_size = 8.5 }
+"Remove Curse" = { font_size = 8.5 }
+"Resistance" = { font_size = 8.5 }
+"Revivify" = { font_size = 8.5 }
+"Sacred Flame" = { font_size = 8.5 }
+"Scorching Ray" = { font_size = 8.5 }
+"See Invisibility" = { font_size = 8.5 }
+"Shield" = { font_size = 8.5 }
+"Shield of Faith" = { font_size = 8.5 }
+"Shillelagh" = { font_size = 8.5 }
+"Shocking Grasp" = { font_size = 8.5 }
+"Silence" = { font_size = 8.5 }
+"Speak with Animals" = { font_size = 8.5 }
+"Spare the Dying" = { font_size = 8.5 }
+"Spider Climb" = { font_size = 8.5 }
+"Stoneskin" = { font_size = 8.5 }
+"Telekinesis" = { font_size = 8.5 }
+"Thunderous Smite" = { font_size = 8.5 }
+"Tongues" = { font_size = 8.5 }
+"Transport via Plants" = { font_size = 8.5 }
+"True Seeing" = { font_size = 8.5 }
+"True Strike" = { font_size = 8.5 }
+"Vampiric Touch" = { font_size = 8.5 }
+"Vicious Mockery" = { font_size = 8.5 }
+"Water Breathing" = { font_size = 8.5 }
+"Wrathful Smite" = { font_size = 8.5 }
+
+[cards.spells.XGE]
+"Absorb Elements" = { font_size = 8.5 }
+"Aganazzar's Scorcher" = { font_size = 8.5 }
+"Cause Fear" = { font_size = 8.5 }
+"Ceremony" = { font_size = 8.5 }
+"Charm Monster" = { font_size = 8.5 }
+"Control Winds" = { font_size = 8.5 }
+"Earth Tremor" = { font_size = 8.5 }
+"Earthbind" = { font_size = 8.5 }
+"Far Step" = { font_size = 8.5 }
+"Flame Arrows" = { font_size = 8.5 }
+"Frostbite" = { font_size = 8.5 }
+"Ice Knife" = { font_size = 8.5 }
+"Invulnerability" = { font_size = 8.5 }
+"Life Transference" = { font_size = 8.5 }
+"Maelstrom" = { font_size = 8.5 }
+"Primal Savagery" = { font_size = 8.5 }
+"Primordial Ward" = { font_size = 8.5 }
+"Pyrotechnics" = { font_size = 8.5 }
+"Scatter" = { font_size = 8.5 }
+"Skill Empowerment" = { font_size = 8.5 }
+"Skywrite" = { font_size = 8.5 }
+"Soul Cage" = { font_size = 8.5 }
+"Steel Wind Strike" = { font_size = 8.5 }
+"Thunderclap" = { font_size = 8.5 }
+"Toll the Dead" = { font_size = 8.5 }
+"Vitriolic Sphere" = { font_size = 8.5 }
+"Wall of Sand" = { font_size = 8.5 }
+"Word of Radiance" = { font_size = 8.5 }
+"Wrath of Nature" = { font_size = 8.5 }
+"Zephyr Strike" = { font_size = 8.5 }
+
+[cards.spells.TCE]
+"Intellect Fortress" = { font_size = 8.5 }
+"Lightning Lure" = { font_size = 8.5 }
+"Mind Sliver" = { font_size = 8.5 }
+"Sword Burst" = { font_size = 8.5 }
+"Tasha's Caustic Brew" = { font_size = 8.5 }
+"Tasha's Mind Whip" = { font_size = 8.5 }
+
+[cards.spells.EGW]
+"Gift of Alacrity" = { font_size = 8.5 }
+"Sapping Sting" = { font_size = 8.5 }
+"Temporal Shunt" = { font_size = 8.5 }
+
+[cards.spells.SCC]
+"Borrowed Knowledge" = { font_size = 8.5 }
+"Kinetic Jaunt" = { font_size = 8.5 }
+"Vortex Warp" = { font_size = 8.5 }
+
+[cards.spells.AAG]
+"Air Bubble" = { font_size = 8.5 }
+"Create Spelljamming Helm" = { font_size = 8.5 }
+
+[cards.spells.BMT]
+"Spray of Cards" = { font_size = 8.5 }
+
+[cards.spells.FTD]
+"Nathair's Mischief" = { font_size = 8.5 }
+
+[cards.spells.IDRotF]
+"Frost Fingers" = { font_size = 8.5 }
+
+[cards.spells.SatO]
+"Gate Seal" = { font_size = 8.5 }
