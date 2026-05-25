@@ -1,0 +1,11 @@
+include = ["ttrpg-cards.toml"]
+# Only ttrpg-cards.toml — pyproject.toml uses its own style (inline header comments etc.)
+exclude = ["data/5etools/**"]
+
+[formatting]
+indent_entries = false
+allowed_blank_lines = 1
+inline_table_expand = true
+trailing_newline = true
+reorder_keys = false
+reorder_arrays = false
