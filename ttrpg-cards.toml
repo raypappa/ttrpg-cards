@@ -1,8 +1,10 @@
 [cards.spells.AAG."Air Bubble"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.AAG."Create Spelljamming Helm"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.AI."Distort Value"]
 font_size = 6.5
@@ -12,30 +14,36 @@ font_size = 6.5
 
 [cards.spells.AI."Gift of Gab"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.AI."Incite Greed"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.AI."Jim's Glowing Coin"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.AI."Jim's Magic Missile"]
 font_size = 6.5
 
 [cards.spells.AI."Motivational Speech"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.AitFR-AVT."Linked Glyphs"]
 font_size = 6.5
 
 [cards.spells.BMT.Antagonize]
 font_size = 7
+max_cards = 1
 
 [cards.spells.BMT."Spirit of Death"]
 font_size = 6.5
 
 [cards.spells.BMT."Spray of Cards"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.EGW."Dark Star"]
 font_size = 6.5
@@ -45,60 +53,77 @@ font_size = 6.5
 
 [cards.spells.EGW."Gift of Alacrity"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.EGW."Gravity Fissure"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.EGW."Gravity Sinkhole"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.EGW."Immovable Object"]
 font_size = 6.5
 
 [cards.spells.EGW."Magnify Gravity"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.EGW."Pulse Wave"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.EGW."Ravenous Void"]
 font_size = 6.5
 
 [cards.spells.EGW."Reality Break"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.EGW."Sapping Sting"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.EGW."Temporal Shunt"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.EGW."Tether Essence"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.EGW."Time Ravage"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.EGW.Wristpocket]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.FTD."Ashardalon's Stride"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.FTD."Draconic Transformation"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.FTD."Fizban's Platinum Shield"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.FTD."Nathair's Mischief"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.FTD."Raulothim's Psychic Lance"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.FTD."Rime's Binding Ice"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.FTD."Summon Draconic Spirit"]
 font_size = 6.5
@@ -111,6 +136,7 @@ font_size = 6.5
 
 [cards.spells.IDRotF."Frost Fingers"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.LLK."Flock of Familiars"]
 font_size = 6.5
@@ -123,18 +149,23 @@ font_size = 6.5
 
 [cards.spells.PHB."Acid Splash"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Aid]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Alarm]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Alter Self"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Animal Friendship"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Animal Messenger"]
 font_size = 6.5
@@ -150,27 +181,34 @@ font_size = 6.5
 
 [cards.spells.PHB."Antilife Shell"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Antimagic Field"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Antipathy/Sympathy"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Arcane Eye"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Arcane Gate"]
 font_size = 6.5
 
 [cards.spells.PHB."Arcane Lock"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Armor of Agathys"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Arms of Hadar"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Astral Projection"]
 font_size = 6.5
@@ -180,33 +218,41 @@ font_size = 6.5
 
 [cards.spells.PHB."Aura of Life"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Aura of Purity"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Aura of Vitality"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Awaken]
 font_size = 6.5
 
 [cards.spells.PHB.Bane]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Banishing Smite"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Banishment]
 font_size = 6.5
 
 [cards.spells.PHB.Barkskin]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Beacon of Hope"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Beast Sense"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Bestow Curse"]
 font_size = 6.5
@@ -216,33 +262,42 @@ font_size = 6.5
 
 [cards.spells.PHB."Blade Barrier"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Blade Ward"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Bless]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Blight]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB."Blinding Smite"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Blindness/Deafness"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Blink]
 font_size = 6.5
 
 [cards.spells.PHB.Blur]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Branding Smite"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Burning Hands"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Call Lightning"]
 font_size = 6.5
@@ -252,21 +307,27 @@ font_size = 6.5
 
 [cards.spells.PHB."Chain Lightning"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.PHB."Charm Person"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Chill Touch"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Chromatic Orb"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Circle of Death"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Circle of Power"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Clairvoyance]
 font_size = 6.5
@@ -276,6 +337,7 @@ font_size = 6.5
 
 [cards.spells.PHB."Cloud of Daggers"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Cloudkill]
 font_size = 6.5
@@ -285,6 +347,7 @@ font_size = 6.5
 
 [cards.spells.PHB.Command]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB.Commune]
 font_size = 6.5
@@ -294,27 +357,34 @@ font_size = 6.5
 
 [cards.spells.PHB."Compelled Duel"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.PHB."Comprehend Languages"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Compulsion]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.PHB."Cone of Cold"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Confusion]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB."Conjure Animals"]
 font_size = 6.5
 
 [cards.spells.PHB."Conjure Barrage"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Conjure Celestial"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.PHB."Conjure Elemental"]
 font_size = 6.5
@@ -327,6 +397,7 @@ font_size = 6.5
 
 [cards.spells.PHB."Conjure Volley"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Conjure Woodland Beings"]
 font_size = 6.5
@@ -336,15 +407,18 @@ font_size = 6.5
 
 [cards.spells.PHB.Contagion]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Contingency]
 font_size = 6.5
 
 [cards.spells.PHB."Continual Flame"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Control Water"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Control Weather"]
 font_size = 6.5
@@ -354,42 +428,52 @@ font_size = 6.5
 
 [cards.spells.PHB.Counterspell]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Create Food and Water"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Create Undead"]
 font_size = 6.5
 
 [cards.spells.PHB."Create or Destroy Water"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Creation]
 font_size = 6.5
 
 [cards.spells.PHB."Crown of Madness"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.PHB."Crusader's Mantle"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Cure Wounds"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Dancing Lights"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Darkness]
 font_size = 6.5
 
 [cards.spells.PHB.Darkvision]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Daylight]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Death Ward"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Delayed Blast Fireball"]
 font_size = 6.5
@@ -399,15 +483,19 @@ font_size = 6.5
 
 [cards.spells.PHB."Destructive Wave"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Detect Evil and Good"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Detect Magic"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Detect Poison and Disease"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Detect Thoughts"]
 font_size = 6.5
@@ -423,18 +511,22 @@ font_size = 6.5
 
 [cards.spells.PHB."Dispel Evil and Good"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Dispel Magic"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Dissonant Whispers"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Divination]
 font_size = 6.5
 
 [cards.spells.PHB."Divine Favor"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Divine Word"]
 font_size = 6.5
@@ -456,30 +548,38 @@ font_size = 6.5
 
 [cards.spells.PHB.Druidcraft]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.PHB.Earthquake]
 font_size = 6.5
 
 [cards.spells.PHB."Eldritch Blast"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Elemental Weapon"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Enhance Ability"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Enlarge/Reduce"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Ensnaring Strike"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB.Entangle]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Enthrall]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Etherealness]
 font_size = 6.5
@@ -489,30 +589,37 @@ font_size = 6.5
 
 [cards.spells.PHB."Expeditious Retreat"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Eyebite]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Fabricate]
 font_size = 6.5
 
 [cards.spells.PHB."Faerie Fire"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."False Life"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Fear]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Feather Fall"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Feeblemind]
 font_size = 6.5
 
 [cards.spells.PHB."Feign Death"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Find Familiar"]
 font_size = 6.5
@@ -522,30 +629,38 @@ font_size = 6.5
 
 [cards.spells.PHB."Find Traps"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Find the Path"]
 font_size = 6.5
 
 [cards.spells.PHB."Finger of Death"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Fire Bolt"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Fire Shield"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Fire Storm"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Fireball]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Flame Blade"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.PHB."Flame Strike"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Flaming Sphere"]
 font_size = 6.5
@@ -555,9 +670,11 @@ font_size = 6.5
 
 [cards.spells.PHB.Fly]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Fog Cloud"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Forbiddance]
 font_size = 6.5
@@ -567,12 +684,15 @@ font_size = 6.5
 
 [cards.spells.PHB.Foresight]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Freedom of Movement"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Friends]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Gaseous Form"]
 font_size = 6.5
@@ -585,51 +705,63 @@ font_size = 6.5
 
 [cards.spells.PHB."Gentle Repose"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Giant Insect"]
 font_size = 6.5
 
 [cards.spells.PHB.Glibness]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Globe of Invulnerability"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.PHB."Glyph of Warding"]
 font_size = 6.5
 
 [cards.spells.PHB.Goodberry]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Grasping Vine"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Grease]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Greater Invisibility"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Greater Restoration"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Guardian of Faith"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Guards and Wards"]
 font_size = 6.5
 
 [cards.spells.PHB.Guidance]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Guiding Bolt"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Gust of Wind"]
 font_size = 6.5
 
 [cards.spells.PHB."Hail of Thorns"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Hallow]
 font_size = 6.5
@@ -639,54 +771,69 @@ font_size = 6.5
 
 [cards.spells.PHB.Harm]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Haste]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Heal]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Healing Word"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Heat Metal"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB."Hellish Rebuke"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Heroes' Feast"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Heroism]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Hex]
 font_size = 6.5
 
 [cards.spells.PHB."Hold Monster"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Hold Person"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Holy Aura"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Hunger of Hadar"]
 font_size = 6.5
 
 [cards.spells.PHB."Hunter's Mark"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Hypnotic Pattern"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Ice Storm"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Identify]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Illusory Script"]
 font_size = 6.5
@@ -696,21 +843,27 @@ font_size = 6.5
 
 [cards.spells.PHB."Incendiary Cloud"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Inflict Wounds"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Insect Plague"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB.Invisibility]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Jump]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Knock]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Legend Lore"]
 font_size = 6.5
@@ -723,36 +876,45 @@ font_size = 6.5
 
 [cards.spells.PHB."Lesser Restoration"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Levitate]
 font_size = 6.5
 
 [cards.spells.PHB.Light]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Lightning Arrow"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB."Lightning Bolt"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Locate Animals or Plants"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Locate Creature"]
 font_size = 6.5
 
 [cards.spells.PHB."Locate Object"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Longstrider]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Mage Armor"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Mage Hand"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Magic Circle"]
 font_size = 6.5
@@ -762,48 +924,59 @@ font_size = 6.5
 
 [cards.spells.PHB."Magic Missile"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Magic Mouth"]
 font_size = 6.5
 
 [cards.spells.PHB."Magic Weapon"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Major Image"]
 font_size = 6.5
 
 [cards.spells.PHB."Mass Cure Wounds"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Mass Heal"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Mass Healing Word"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Mass Suggestion"]
 font_size = 6.5
 
 [cards.spells.PHB.Maze]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Meld into Stone"]
 font_size = 6.5
 
 [cards.spells.PHB."Melf's Acid Arrow"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Mending]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Message]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Meteor Swarm"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Mind Blank"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Minor Illusion"]
 font_size = 6.5
@@ -816,9 +989,11 @@ font_size = 6.5
 
 [cards.spells.PHB.Mislead]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Misty Step"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Modify Memory"]
 font_size = 6.5
@@ -837,15 +1012,18 @@ font_size = 6.5
 
 [cards.spells.PHB."Mordenkainen's Sword"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Move Earth"]
 font_size = 6.5
 
 [cards.spells.PHB.Nondetection]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Nystul's Magic Aura"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Otiluke's Freezing Sphere"]
 font_size = 6.5
@@ -855,21 +1033,26 @@ font_size = 6.5
 
 [cards.spells.PHB."Otto's Irresistible Dance"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Pass without Trace"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Passwall]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Phantasmal Force"]
 font_size = 6.5
 
 [cards.spells.PHB."Phantasmal Killer"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Phantom Steed"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Planar Ally"]
 font_size = 6.5
@@ -882,36 +1065,44 @@ font_size = 6.5
 
 [cards.spells.PHB."Plant Growth"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Poison Spray"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Polymorph]
 font_size = 6.5
 
 [cards.spells.PHB."Power Word Heal"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Power Word Kill"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Power Word Stun"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Prayer of Healing"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Prestidigitation]
 font_size = 6.5
 
 [cards.spells.PHB."Prismatic Spray"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Prismatic Wall"]
 font_size = 6.5
 
 [cards.spells.PHB."Produce Flame"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Programmed Illusion"]
 font_size = 6.5
@@ -921,42 +1112,53 @@ font_size = 6.5
 
 [cards.spells.PHB."Protection from Energy"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Protection from Evil and Good"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Protection from Poison"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Purify Food and Drink"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Raise Dead"]
 font_size = 6.5
 
 [cards.spells.PHB."Rary's Telepathic Bond"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Ray of Enfeeblement"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Ray of Frost"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Ray of Sickness"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Regenerate]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Reincarnate]
 font_size = 6.5
 
 [cards.spells.PHB."Remove Curse"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Resistance]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Resurrection]
 font_size = 6.5
@@ -966,33 +1168,40 @@ font_size = 6.5
 
 [cards.spells.PHB.Revivify]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Rope Trick"]
 font_size = 6.5
 
 [cards.spells.PHB."Sacred Flame"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Sanctuary]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Scorching Ray"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Scrying]
 font_size = 6.5
 
 [cards.spells.PHB."Searing Smite"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB."See Invisibility"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Seeming]
 font_size = 6.5
 
 [cards.spells.PHB.Sending]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Sequester]
 font_size = 6.5
@@ -1002,21 +1211,27 @@ font_size = 6.5
 
 [cards.spells.PHB.Shatter]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Shield]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Shield of Faith"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Shillelagh]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Shocking Grasp"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Silence]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Silent Image"]
 font_size = 6.5
@@ -1029,15 +1244,18 @@ font_size = 6.5
 
 [cards.spells.PHB."Sleet Storm"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Slow]
 font_size = 6.5
 
 [cards.spells.PHB."Spare the Dying"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Speak with Animals"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Speak with Dead"]
 font_size = 6.5
@@ -1047,54 +1265,67 @@ font_size = 6.5
 
 [cards.spells.PHB."Spider Climb"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Spike Growth"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Spirit Guardians"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB."Spiritual Weapon"]
 font_size = 6.5
 
 [cards.spells.PHB."Staggering Smite"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Stinking Cloud"]
 font_size = 6.5
 
 [cards.spells.PHB."Stone Shape"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Stoneskin]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Storm of Vengeance"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Suggestion]
 font_size = 6.5
 
 [cards.spells.PHB.Sunbeam]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Sunburst]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Swift Quiver"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Symbol]
 font_size = 6.5
 
 [cards.spells.PHB."Tasha's Hideous Laughter"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Telekinesis]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Telepathy]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB.Teleport]
 font_size = 6.5
@@ -1110,24 +1341,31 @@ font_size = 6.5
 
 [cards.spells.PHB."Thorn Whip"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Thunderous Smite"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Thunderwave]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Time Stop"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Tongues]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Transport via Plants"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Tree Stride"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."True Polymorph"]
 font_size = 6.5
@@ -1137,9 +1375,11 @@ font_size = 6.5
 
 [cards.spells.PHB."True Seeing"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."True Strike"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Tsunami]
 font_size = 6.5
@@ -1149,9 +1389,11 @@ font_size = 6.5
 
 [cards.spells.PHB."Vampiric Touch"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Vicious Mockery"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Wall of Fire"]
 font_size = 6.5
@@ -1170,18 +1412,22 @@ font_size = 6.5
 
 [cards.spells.PHB."Warding Bond"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.PHB."Water Breathing"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Water Walk"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB.Web]
 font_size = 6.5
 
 [cards.spells.PHB.Weird]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Wind Walk"]
 font_size = 6.5
@@ -1194,42 +1440,54 @@ font_size = 6.5
 
 [cards.spells.PHB."Witch Bolt"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.PHB."Word of Recall"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Wrathful Smite"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.PHB."Zone of Truth"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.SCC."Borrowed Knowledge"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.SCC."Kinetic Jaunt"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.SCC."Silvery Barbs"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.SCC."Vortex Warp"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.SCC."Wither and Bloom"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.SatO."Gate Seal"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.SatO."Warp Sense"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.TCE."Blade of Disaster"]
 font_size = 6.5
 
 [cards.spells.TCE."Booming Blade"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.TCE."Dream of the Blue Veil"]
 font_size = 6.5
@@ -1239,15 +1497,19 @@ font_size = 6.5
 
 [cards.spells.TCE."Intellect Fortress"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.TCE."Lightning Lure"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.TCE."Mind Sliver"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.TCE."Spirit Shroud"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.TCE."Summon Aberration"]
 font_size = 6.5
@@ -1278,72 +1540,89 @@ font_size = 6.5
 
 [cards.spells.TCE."Sword Burst"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.TCE."Tasha's Caustic Brew"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.TCE."Tasha's Mind Whip"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.TCE."Tasha's Otherworldly Guise"]
 font_size = 6.5
 
 [cards.spells.XGE."Abi-Dalzim's Horrid Wilting"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Absorb Elements"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Aganazzar's Scorcher"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Beast Bond"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Bones of the Earth"]
 font_size = 6.5
 
 [cards.spells.XGE.Catapult]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.XGE.Catnap]
 font_size = 8
+max_cards = 1
 
 [cards.spells.XGE."Cause Fear"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE.Ceremony]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Chaos Bolt"]
 font_size = 6.5
 
 [cards.spells.XGE."Charm Monster"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Control Flames"]
 font_size = 6.5
 
 [cards.spells.XGE."Control Winds"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Create Bonfire"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Create Homunculus"]
 font_size = 6.5
 
 [cards.spells.XGE."Crown of Stars"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.XGE."Danse Macabre"]
 font_size = 6.5
 
 [cards.spells.XGE.Dawn]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Dragon's Breath"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Druid Grove"]
 font_size = 6.5
@@ -1353,39 +1632,50 @@ font_size = 6.5
 
 [cards.spells.XGE."Earth Tremor"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE.Earthbind]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Elemental Bane"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.XGE."Enemies Abound"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.XGE.Enervation]
 font_size = 7
+max_cards = 1
 
 [cards.spells.XGE."Erupting Earth"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Far Step"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Find Greater Steed"]
 font_size = 6.5
 
 [cards.spells.XGE."Flame Arrows"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE.Frostbite]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Guardian of Nature"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.XGE.Gust]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Healing Spirit"]
 font_size = 6.5
@@ -1395,45 +1685,57 @@ font_size = 6.5
 
 [cards.spells.XGE."Ice Knife"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Illusory Dragon"]
 font_size = 6.5
 
 [cards.spells.XGE.Immolation]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Infernal Calling"]
 font_size = 6.5
 
 [cards.spells.XGE.Infestation]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Investiture of Flame"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.XGE."Investiture of Ice"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.XGE."Investiture of Stone"]
 font_size = 7
+max_cards = 1
 
 [cards.spells.XGE."Investiture of Wind"]
 font_size = 7.5
+max_cards = 1
 
 [cards.spells.XGE.Invulnerability]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Life Transference"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Maddening Darkness"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE.Maelstrom]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Magic Stone"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Mass Polymorph"]
 font_size = 6.5
@@ -1452,60 +1754,74 @@ font_size = 6.5
 
 [cards.spells.XGE."Mind Spike"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.XGE."Mold Earth"]
 font_size = 6.5
 
 [cards.spells.XGE."Negative Energy Flood"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Power Word Pain"]
 font_size = 6.5
 
 [cards.spells.XGE."Primal Savagery"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Primordial Ward"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Psychic Scream"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE.Pyrotechnics]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE.Scatter]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Shadow Blade"]
 font_size = 6.5
 
 [cards.spells.XGE."Shadow of Moil"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Shape Water"]
 font_size = 6.5
 
 [cards.spells.XGE."Sickening Radiance"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Skill Empowerment"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE.Skywrite]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE.Snare]
 font_size = 6.5
 
 [cards.spells.XGE."Snilloc's Snowball Swarm"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Soul Cage"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.XGE."Steel Wind Strike"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Storm Sphere"]
 font_size = 6.5
@@ -1518,6 +1834,7 @@ font_size = 6.5
 
 [cards.spells.XGE."Synaptic Static"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.XGE."Temple of the Gods"]
 font_size = 6.5
@@ -1530,33 +1847,39 @@ font_size = 6.5
 
 [cards.spells.XGE.Thunderclap]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Tidal Wave"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Tiny Servant"]
 font_size = 6.5
 
 [cards.spells.XGE."Toll the Dead"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Transmute Rock"]
 font_size = 6.5
 
 [cards.spells.XGE."Vitriolic Sphere"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Wall of Light"]
 font_size = 6.5
 
 [cards.spells.XGE."Wall of Sand"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Wall of Water"]
 font_size = 6.5
 
 [cards.spells.XGE."Warding Wind"]
 font_size = 8
+max_cards = 1
 
 [cards.spells.XGE."Watery Sphere"]
 font_size = 6.5
@@ -1566,12 +1889,15 @@ font_size = 6.5
 
 [cards.spells.XGE."Word of Radiance"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Wrath of Nature"]
 font_size = 8.5
+max_cards = 1
 
 [cards.spells.XGE."Zephyr Strike"]
 font_size = 8.5
+max_cards = 1
 
 [cards.feats.BGG."Ember of the Fire Giant"]
 font_size = 8.5
