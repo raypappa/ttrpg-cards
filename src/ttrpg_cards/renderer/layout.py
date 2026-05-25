@@ -126,6 +126,19 @@ def pick_font_size(
     return FONT_CANDIDATES[-1]
 
 
+def baselineskip_for(font_pt: float) -> float:
+    """Return the matching baselineskip for a given font size.
+
+    Looks up the closest ``(font_pt, baselineskip_pt)`` pair from
+    ``FONT_CANDIDATES``.  Falls back to ``font_pt + 1.0`` when no exact
+    match exists (e.g. user-specified sizes).
+    """
+    for fp, lp in FONT_CANDIDATES:
+        if abs(fp - font_pt) < 0.01:
+            return lp
+    return font_pt + 1.0
+
+
 def entries_fit(
     entries_text: str,
     size: CardSize,

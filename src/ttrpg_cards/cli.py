@@ -24,6 +24,17 @@ from .generator import (
     generate_racial_features,
 )
 from .models import CardSize
+from .config import find_config, load_config
+
+
+def _load_user_config(config_path: str | None) -> dict | None:
+    """Find and load TOML config, returning None if none found."""
+    found = find_config(config_path)
+    if found:
+        return load_config(found)
+    if config_path:
+        print(f"Warning: config file not found: {config_path}")
+    return None
 
 
 def get_available_sizes() -> list[CardSize]:
@@ -157,6 +168,19 @@ def info(ctx: click.Context) -> None:
     is_flag=True,
     help="Drop spells that overflow one MTG card instead of splitting",
 )
+@click.option(
+    "--font-size",
+    type=float,
+    default=None,
+    help="Global font size override (pt); skips dynamic sizing",
+)
+@click.option(
+    "--config",
+    "config_path",
+    type=click.Path(exists=False),
+    default=None,
+    help="Path to TOML config file (default: ttrpg-cards.toml in cwd)",
+)
 @click.pass_context
 def spells(
     ctx: click.Context,
@@ -166,9 +190,12 @@ def spells(
     output_dir: str,
     dry_run: bool,
     skip_overflow: bool,
+    font_size: float | None,
+    config_path: str | None,
 ) -> None:
     """Generate spell cards as a single PDF."""
     card_size = CardSize(size)
+    cfg = _load_user_config(config_path)
 
     result = generate_spells(
         data_dir=ctx.obj.get("data_dir"),
@@ -178,6 +205,8 @@ def spells(
         spell_class=spell_class,
         dry_run=dry_run,
         skip_overflow=skip_overflow,
+        config=cfg,
+        cli_font_size=font_size,
     )
 
     if result:
@@ -212,6 +241,19 @@ def spells(
     is_flag=True,
     help="Print what would be done without writing files",
 )
+@click.option(
+    "--font-size",
+    type=float,
+    default=None,
+    help="Global font size override (pt); skips dynamic sizing",
+)
+@click.option(
+    "--config",
+    "config_path",
+    type=click.Path(exists=False),
+    default=None,
+    help="Path to TOML config file (default: ttrpg-cards.toml in cwd)",
+)
 @click.pass_context
 def feats(
     ctx: click.Context,
@@ -219,9 +261,12 @@ def feats(
     source: str | None,
     output_dir: str,
     dry_run: bool,
+    font_size: float | None,
+    config_path: str | None,
 ) -> None:
     """Generate feat cards as a single PDF."""
     card_size = CardSize(size)
+    cfg = _load_user_config(config_path)
 
     result = generate_feats(
         data_dir=ctx.obj.get("data_dir"),
@@ -229,6 +274,8 @@ def feats(
         size=card_size,
         source=source,
         dry_run=dry_run,
+        config=cfg,
+        cli_font_size=font_size,
     )
 
     if result:
@@ -270,6 +317,19 @@ def feats(
     is_flag=True,
     help="Print what would be done without writing files",
 )
+@click.option(
+    "--font-size",
+    type=float,
+    default=None,
+    help="Global font size override (pt); skips dynamic sizing",
+)
+@click.option(
+    "--config",
+    "config_path",
+    type=click.Path(exists=False),
+    default=None,
+    help="Path to TOML config file (default: ttrpg-cards.toml in cwd)",
+)
 @click.pass_context
 def features(
     ctx: click.Context,
@@ -278,9 +338,12 @@ def features(
     class_name: str | None,
     output_dir: str,
     dry_run: bool,
+    font_size: float | None,
+    config_path: str | None,
 ) -> None:
     """Generate class feature cards as a single PDF."""
     card_size = CardSize(size)
+    cfg = _load_user_config(config_path)
 
     result = generate_class_features(
         data_dir=ctx.obj.get("data_dir"),
@@ -289,6 +352,8 @@ def features(
         source=source,
         class_name=class_name,
         dry_run=dry_run,
+        config=cfg,
+        cli_font_size=font_size,
     )
 
     if result:
@@ -330,6 +395,19 @@ def features(
     is_flag=True,
     help="Print what would be done without writing files",
 )
+@click.option(
+    "--font-size",
+    type=float,
+    default=None,
+    help="Global font size override (pt); skips dynamic sizing",
+)
+@click.option(
+    "--config",
+    "config_path",
+    type=click.Path(exists=False),
+    default=None,
+    help="Path to TOML config file (default: ttrpg-cards.toml in cwd)",
+)
 @click.pass_context
 def racial_features(
     ctx: click.Context,
@@ -338,9 +416,12 @@ def racial_features(
     race_name: str | None,
     output_dir: str,
     dry_run: bool,
+    font_size: float | None,
+    config_path: str | None,
 ) -> None:
     """Generate racial feature cards as a single PDF."""
     card_size = CardSize(size)
+    cfg = _load_user_config(config_path)
 
     result = generate_racial_features(
         data_dir=ctx.obj.get("data_dir"),
@@ -349,6 +430,8 @@ def racial_features(
         source=source,
         race_name=race_name,
         dry_run=dry_run,
+        config=cfg,
+        cli_font_size=font_size,
     )
 
     if result:

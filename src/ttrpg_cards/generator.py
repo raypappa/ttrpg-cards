@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import re
-from typing import List, Optional
+from typing import Optional
 
 from .data_loader import (
     load_spells,
@@ -31,8 +31,9 @@ from .models import (
     RacialFeature,
     Entry,
 )
-from .renderer.layout import pick_font_size
+from .renderer.layout import pick_font_size, baselineskip_for
 from .text import strip_5etools_tags, effective_char_count
+from .config import CardConfig, resolve_card_config
 from .feat_utils import (
     flatten_feat_entries,
     format_prerequisite,
@@ -92,6 +93,15 @@ def _entries_text(entries: list[Entry]) -> str:
     return "  ".join(parts)
 
 
+def _entry_text(entry: Entry) -> str:
+    """Get all text content from an entry for string matching."""
+    if isinstance(entry, TextEntry):
+        return entry.text
+    if isinstance(entry, ListEntry):
+        return " ".join(entry.items)
+    return ""
+
+
 def _entries_char_count(entries: list[Entry]) -> float:
     """Measure effective rendered width of a list of entries."""
     return effective_char_count(_entries_text(entries))
@@ -105,11 +115,21 @@ def _split_entries(
     has_prereq: bool = False,
     has_ability: bool = False,
     material_text: str = "",
+    forced_split_strings: list[str] | None = None,
 ) -> list[list[Entry]]:
     """Split entries into card-sized chunks, splitting within entries as needed.
 
     TextEntry can be split at a word boundary; ListEntry can be split at an
     item boundary; individual list items are atomic.
+
+    Parameters
+    ----------
+    forced_split_strings
+        Substring matches against all entry text.  The matched entry becomes
+        the **last** entry on its card, and a new card starts with the
+        remaining entries.  Entries are matched in the order given; each
+        string is consumed by the first entry (from the start) that contains
+        it.
 
     Returns a list of entry sublists, each fitting within one card at the
     smallest supported font size.
@@ -155,6 +175,37 @@ def _split_entries(
     if _fits(entries):
         return [entries]
 
+    # ── Forced splits via substring matching ──
+    if forced_split_strings:
+        groups: list[list[Entry]] = []
+        remaining = list(forced_split_strings)
+        start = 0
+        for i, entry in enumerate(entries):
+            if not remaining:
+                break
+            if remaining[0] in _entry_text(entry):
+                groups.append(entries[start : i + 1])
+                start = i + 1
+                remaining.pop(0)
+        if start < len(entries):
+            groups.append(entries[start:])
+
+        result: list[list[Entry]] = []
+        for group in groups:
+            result.extend(
+                _split_entries(
+                    group,
+                    size=size,
+                    card_type=card_type,
+                    has_material=has_material,
+                    has_prereq=has_prereq,
+                    has_ability=has_ability,
+                    material_text=material_text,
+                )
+            )
+        return result
+
+    # ── Original auto-split logic ──
     chunks: list[list[Entry]] = []
     current: list[Entry] = []
     i = 0
@@ -445,7 +496,11 @@ def _output_stem(
     return os.path.join(output_dir, name)
 
 
-def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
+def _slots_for_spell(
+    sp: Spell,
+    size: CardSize,
+    card_config: CardConfig | None = None,
+) -> list[CardSlot]:
     """Convert a Spell model to one or more CardSlots, splitting on overflow."""
     m_val = sp.components.m
     m_text = m_val if isinstance(m_val, str) and m_val not in ("", "false") else ""
@@ -456,15 +511,23 @@ def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
 
     n_paragraphs = sum(1 for e in sp.entries if isinstance(e, TextEntry))
     n_list_items = sum(len(e.items) for e in sp.entries if isinstance(e, ListEntry))
-    font_pt, baseline_pt = pick_font_size(
-        _entries_text(sp.entries),
-        size=size,
-        card_type=card_type,
-        has_material=has_material,
-        n_paragraphs=n_paragraphs,
-        n_list_items=n_list_items,
-        material_text=m_text,
-    )
+
+    # Font size: override (CLI > per-card > defaults) or dynamic
+    if card_config and card_config.font_size is not None:
+        font_pt = card_config.font_size
+        baseline_pt = baselineskip_for(font_pt)
+    else:
+        font_pt, baseline_pt = pick_font_size(
+            _entries_text(sp.entries),
+            size=size,
+            card_type=card_type,
+            has_material=has_material,
+            n_paragraphs=n_paragraphs,
+            n_list_items=n_list_items,
+            material_text=m_text,
+        )
+
+    forced_split_strings = card_config.split_after if card_config else None
 
     chunks = _split_entries(
         sp.entries,
@@ -472,7 +535,22 @@ def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
         card_type=card_type,
         has_material=has_material,
         material_text=m_text,
+        forced_split_strings=forced_split_strings,
     )
+
+    # Enforce max_cards
+    max_cards = card_config.max_cards if card_config else None
+    if max_cards is not None and len(chunks) > max_cards:
+        if max_cards == 1:
+            print(f"  Skipping {sp.name} (exceeds max_cards=1)")
+            return []
+        overflow: list[Entry] = []
+        for chunk in chunks[max_cards:]:
+            overflow.extend(chunk)
+        chunks = chunks[:max_cards]
+        chunks[-1].extend(overflow)
+        print(f"  Warning: {sp.name} capped at {max_cards} card(s)")
+
     named = _make_continuation_entries(chunks, sp.name)
 
     slots: list[CardSlot] = []
@@ -498,7 +576,11 @@ def _slots_for_spell(sp: Spell, size: CardSize) -> list[CardSlot]:
     return slots
 
 
-def _slots_for_feat(feat: Feat, size: CardSize) -> list[CardSlot]:
+def _slots_for_feat(
+    feat: Feat,
+    size: CardSize,
+    card_config: CardConfig | None = None,
+) -> list[CardSlot]:
     """Convert a Feat model to one or more CardSlots, splitting on overflow."""
     source_name = SOURCE_NAMES.get(feat.source, feat.source)
     prereq = format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
@@ -512,15 +594,22 @@ def _slots_for_feat(feat: Feat, size: CardSize) -> list[CardSlot]:
 
     n_paragraphs = sum(1 for e in entries if isinstance(e, TextEntry))
     n_list_items = sum(len(e.items) for e in entries if isinstance(e, ListEntry))
-    font_pt, baseline_pt = pick_font_size(
-        _entries_text(entries),
-        size=size,
-        card_type=CardType.FEAT,
-        has_prereq=has_prereq,
-        has_ability=has_ability,
-        n_paragraphs=n_paragraphs,
-        n_list_items=n_list_items,
-    )
+
+    if card_config and card_config.font_size is not None:
+        font_pt = card_config.font_size
+        baseline_pt = baselineskip_for(font_pt)
+    else:
+        font_pt, baseline_pt = pick_font_size(
+            _entries_text(entries),
+            size=size,
+            card_type=CardType.FEAT,
+            has_prereq=has_prereq,
+            has_ability=has_ability,
+            n_paragraphs=n_paragraphs,
+            n_list_items=n_list_items,
+        )
+
+    forced_split_strings = card_config.split_after if card_config else None
 
     chunks = _split_entries(
         entries,
@@ -528,7 +617,21 @@ def _slots_for_feat(feat: Feat, size: CardSize) -> list[CardSlot]:
         card_type=CardType.FEAT,
         has_prereq=has_prereq,
         has_ability=has_ability,
+        forced_split_strings=forced_split_strings,
     )
+
+    max_cards = card_config.max_cards if card_config else None
+    if max_cards is not None and len(chunks) > max_cards:
+        if max_cards == 1:
+            print(f"  Skipping {feat.name} (exceeds max_cards=1)")
+            return []
+        overflow: list[Entry] = []
+        for chunk in chunks[max_cards:]:
+            overflow.extend(chunk)
+        chunks = chunks[:max_cards]
+        chunks[-1].extend(overflow)
+        print(f"  Warning: {feat.name} capped at {max_cards} card(s)")
+
     named = _make_continuation_entries(chunks, feat.name)
 
     slots: list[CardSlot] = []
@@ -550,7 +653,11 @@ def _slots_for_feat(feat: Feat, size: CardSize) -> list[CardSlot]:
     return slots
 
 
-def _slots_for_feature(feature: ClassFeature, size: CardSize) -> list[CardSlot]:
+def _slots_for_feature(
+    feature: ClassFeature,
+    size: CardSize,
+    card_config: CardConfig | None = None,
+) -> list[CardSlot]:
     """Convert a ClassFeature model to one or more CardSlots."""
     source_name = SOURCE_NAMES.get(feature.source, feature.source)
     subclass = f" ({feature.subclassName})" if feature.subclassName else ""
@@ -561,15 +668,40 @@ def _slots_for_feature(feature: ClassFeature, size: CardSize) -> list[CardSlot]:
 
     n_paragraphs = sum(1 for e in entries if isinstance(e, TextEntry))
     n_list_items = sum(len(e.items) for e in entries if isinstance(e, ListEntry))
-    font_pt, baseline_pt = pick_font_size(
-        _entries_text(entries),
+
+    if card_config and card_config.font_size is not None:
+        font_pt = card_config.font_size
+        baseline_pt = baselineskip_for(font_pt)
+    else:
+        font_pt, baseline_pt = pick_font_size(
+            _entries_text(entries),
+            size=size,
+            card_type=CardType.FEATURE,
+            n_paragraphs=n_paragraphs,
+            n_list_items=n_list_items,
+        )
+
+    forced_split_strings = card_config.split_after if card_config else None
+
+    chunks = _split_entries(
+        entries,
         size=size,
         card_type=CardType.FEATURE,
-        n_paragraphs=n_paragraphs,
-        n_list_items=n_list_items,
+        forced_split_strings=forced_split_strings,
     )
 
-    chunks = _split_entries(entries, size=size, card_type=CardType.FEATURE)
+    max_cards = card_config.max_cards if card_config else None
+    if max_cards is not None and len(chunks) > max_cards:
+        if max_cards == 1:
+            print(f"  Skipping {feature.name} (exceeds max_cards=1)")
+            return []
+        overflow: list[Entry] = []
+        for chunk in chunks[max_cards:]:
+            overflow.extend(chunk)
+        chunks = chunks[:max_cards]
+        chunks[-1].extend(overflow)
+        print(f"  Warning: {feature.name} capped at {max_cards} card(s)")
+
     named = _make_continuation_entries(chunks, feature.name)
 
     slots: list[CardSlot] = []
@@ -590,7 +722,11 @@ def _slots_for_feature(feature: ClassFeature, size: CardSize) -> list[CardSlot]:
     return slots
 
 
-def _slots_for_racial_feature(feature: RacialFeature, size: CardSize) -> list[CardSlot]:
+def _slots_for_racial_feature(
+    feature: RacialFeature,
+    size: CardSize,
+    card_config: CardConfig | None = None,
+) -> list[CardSlot]:
     """Convert a RacialFeature model to one or more CardSlots."""
     source_name = SOURCE_NAMES.get(feature.source, feature.source)
     race_line = feature.raceName if feature.raceName else ""
@@ -600,15 +736,40 @@ def _slots_for_racial_feature(feature: RacialFeature, size: CardSize) -> list[Ca
 
     n_paragraphs = sum(1 for e in entries if isinstance(e, TextEntry))
     n_list_items = sum(len(e.items) for e in entries if isinstance(e, ListEntry))
-    font_pt, baseline_pt = pick_font_size(
-        _entries_text(entries),
+
+    if card_config and card_config.font_size is not None:
+        font_pt = card_config.font_size
+        baseline_pt = baselineskip_for(font_pt)
+    else:
+        font_pt, baseline_pt = pick_font_size(
+            _entries_text(entries),
+            size=size,
+            card_type=CardType.RACIAL_FEATURE,
+            n_paragraphs=n_paragraphs,
+            n_list_items=n_list_items,
+        )
+
+    forced_split_strings = card_config.split_after if card_config else None
+
+    chunks = _split_entries(
+        entries,
         size=size,
         card_type=CardType.RACIAL_FEATURE,
-        n_paragraphs=n_paragraphs,
-        n_list_items=n_list_items,
+        forced_split_strings=forced_split_strings,
     )
 
-    chunks = _split_entries(entries, size=size, card_type=CardType.RACIAL_FEATURE)
+    max_cards = card_config.max_cards if card_config else None
+    if max_cards is not None and len(chunks) > max_cards:
+        if max_cards == 1:
+            print(f"  Skipping {feature.name} (exceeds max_cards=1)")
+            return []
+        overflow: list[Entry] = []
+        for chunk in chunks[max_cards:]:
+            overflow.extend(chunk)
+        chunks = chunks[:max_cards]
+        chunks[-1].extend(overflow)
+        print(f"  Warning: {feature.name} capped at {max_cards} card(s)")
+
     named = _make_continuation_entries(chunks, feature.name)
 
     slots: list[CardSlot] = []
@@ -637,7 +798,9 @@ def generate_spells(
     spell_class: str | None = None,
     dry_run: bool = False,
     skip_overflow: bool = False,
-) -> List[Spell]:
+    config: dict | None = None,
+    cli_font_size: float | None = None,
+) -> list[Spell]:
     """Load, filter, and render spells to a multi-page PDF."""
     raw_spells = load_spells(data_dir)
     filtered = filter_spells(raw_spells, source=source, spell_class=spell_class)
@@ -647,7 +810,7 @@ def generate_spells(
         return []
 
     filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
-    models: List[Spell] = [_spell_to_model(s) for s in filtered]
+    models: list[Spell] = [_spell_to_model(s) for s in filtered]
 
     def _card_type(sp: Spell) -> CardType:
         m = sp.components.m
@@ -705,7 +868,10 @@ def generate_spells(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        all_slots.extend(_slots_for_spell(m, size))
+        cc = resolve_card_config(
+            config or {}, "spells", m.source, m.name, cli_font_size
+        )
+        all_slots.extend(_slots_for_spell(m, size, card_config=cc))
 
     card_type = (
         CardType.SPELL_WITH_MATERIAL
@@ -728,6 +894,8 @@ def generate_feats(
     size: CardSize = CardSize.MTG,
     source: str | None = None,
     dry_run: bool = False,
+    config: dict | None = None,
+    cli_font_size: float | None = None,
 ) -> list[Feat]:
     """Load, filter, and render feats to a multi-page PDF."""
     raw_feats = load_feats(data_dir)
@@ -756,7 +924,8 @@ def generate_feats(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        all_slots.extend(_slots_for_feat(m, size))
+        cc = resolve_card_config(config or {}, "feats", m.source, m.name, cli_font_size)
+        all_slots.extend(_slots_for_feat(m, size, card_config=cc))
 
     html = render_document(all_slots, size, CardType.FEAT)
     write_pdf(html, pdf_path)
@@ -774,6 +943,8 @@ def generate_class_features(
     source: str | None = None,
     class_name: str | None = None,
     dry_run: bool = False,
+    config: dict | None = None,
+    cli_font_size: float | None = None,
 ) -> list[ClassFeature]:
     """Load, filter, and render class features to a multi-page PDF."""
     raw_features = load_class_features(data_dir)
@@ -804,7 +975,10 @@ def generate_class_features(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        all_slots.extend(_slots_for_feature(m, size))
+        cc = resolve_card_config(
+            config or {}, "features", m.source, m.name, cli_font_size
+        )
+        all_slots.extend(_slots_for_feature(m, size, card_config=cc))
 
     html = render_document(all_slots, size, CardType.FEATURE)
     write_pdf(html, pdf_path)
@@ -822,6 +996,8 @@ def generate_racial_features(
     source: str | None = None,
     race_name: str | None = None,
     dry_run: bool = False,
+    config: dict | None = None,
+    cli_font_size: float | None = None,
 ) -> list[RacialFeature]:
     """Load, filter, and render racial features to a multi-page PDF."""
     raw_features = load_racial_features(data_dir)
@@ -850,7 +1026,10 @@ def generate_racial_features(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        all_slots.extend(_slots_for_racial_feature(m, size))
+        cc = resolve_card_config(
+            config or {}, "racial_features", m.source, m.name, cli_font_size
+        )
+        all_slots.extend(_slots_for_racial_feature(m, size, card_config=cc))
 
     html = render_document(all_slots, size, CardType.RACIAL_FEATURE)
     write_pdf(html, pdf_path)
