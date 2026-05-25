@@ -27,3 +27,4 @@ repos:
       - id: vulture
         args:
           - src/
+          - vulture_whitelist.py

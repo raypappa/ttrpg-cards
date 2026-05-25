@@ -6,33 +6,6 @@ import json
 from pathlib import Path
 
 
-def _source_name(source: str) -> str:
-    """Convert source abbreviation to display-friendly directory name."""
-    names = {
-        "PHB": "Players Handbook",
-        "ToA": "Tome of Adventures",
-        "RMR": "Ravenloft",
-        "PotA": "Planets of Thunder",
-        "TftYP-DiT": "TftYP - DiT",
-        "XGtE": "Xanathar's Guide",
-        "TCE": "Tasha's Cauldron",
-        "EGtW": "Eclectic Guide",
-        "SACoR": "Strixhaven",
-        "LoX": "Lost Laboratory",
-        "IDRotF": "Icewind Dale",
-        "SJA": "Spelljammer",
-        "PlAS": "Planescape",
-    }
-    return names.get(source, source)
-
-
-def _build_path(source: str, level: int) -> str:
-    """Build a directory path for spell cards: source_name/spells/level."""
-    src_name = _source_name(source)
-    safe_src = src_name.replace(" ", "_")
-    return f"{safe_src}/spells/{level}"
-
-
 def _load_class_index(data_dir: str) -> dict[str, set[str]]:
     """Build a mapping of spell name → set of class names from sources.json.
 
@@ -146,35 +119,6 @@ def get_classes(spells: list[dict]) -> dict[str, int]:
     for s in spells:
         for cls in s.get("_classes", set()):
             counts[cls] = counts.get(cls, 0) + 1
-    return counts
-
-
-def get_levels(spells: list[dict]) -> dict[int, int]:
-    """Get count of spells per level.
-
-    Returns:
-        Dict mapping level to spell count.
-    """
-    counts: dict[int, int] = {}
-    for s in spells:
-        lvl = s.get("level", 0)
-        counts[lvl] = counts.get(lvl, 0) + 1
-    return counts
-
-
-def get_casting_times(spells: list[dict]) -> dict[str, int]:
-    """Get count of spells per casting time.
-
-    Returns:
-        Dict mapping casting time unit to spell count.
-    """
-    counts: dict[str, int] = {}
-    for s in spells:
-        spell_time = s.get("time", [])
-        for t in spell_time:
-            if isinstance(t, dict):
-                unit = t.get("unit", "unknown")
-                counts[unit] = counts.get(unit, 0) + 1
     return counts
 
 

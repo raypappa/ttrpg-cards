@@ -29,6 +29,7 @@ from .models import (
     CardType,
     ClassFeature,
     Components,
+    Duration,
     Entry,
     Feat,
     ListEntry,
@@ -37,6 +38,7 @@ from .models import (
     ScalingLevelDice,
     Spell,
     TextEntry,
+    TimeUnit,
 )
 from .renderer import render_document, write_pdf
 from .renderer.layout import FONT_CANDIDATES as _FC
@@ -49,11 +51,6 @@ from .text import effective_char_count, strip_5etools_tags
 
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
-
-
-def _chunk(lst: list, size: int) -> list[list]:
-    """Split a list into chunks of the given size."""
-    return [lst[i : i + size] for i in range(0, len(lst), size)]
 
 
 def _compile_time_pattern() -> re.Pattern:  # type: ignore[type-arg]
@@ -342,7 +339,7 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
     """Convert a raw 5etools spell dict to a Spell model."""
     time_list = raw.get("time", [])
     time_models = [
-        {"number": t.get("number", 1), "unit": t.get("unit", "action")}
+        TimeUnit(number=t.get("number", 1), unit=t.get("unit", "action"))
         for t in time_list
         if isinstance(t, dict)
     ]
@@ -350,7 +347,7 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
     if not time_models:
         raw_time = raw.get("time_raw", "1 action")
         num, unit = _parse_time(raw_time)
-        time_models.append({"number": num, "unit": unit})
+        time_models.append(TimeUnit(number=num, unit=unit))
 
     range_data = raw.get("range", {})
     range_model: dict = {"type": "point"}  # type: ignore[type-arg]
@@ -368,34 +365,37 @@ def _spell_to_model(raw: dict) -> Spell:  # type: ignore[type-arg]
             range_model["distance"] = {"type": "self", "amount": dist}
 
     duration_list = raw.get("duration", [])
-    duration_models = []
+    duration_models: list[Duration] = []
     for d in duration_list:
         if isinstance(d, dict):
-            inner: dict = {}  # type: ignore[type-arg]
-            if "type" in d:
-                inner["type"] = d["type"]
-            if "value" in d:
-                inner["value"] = d["value"]
-            if "unit" in d:
-                inner["unit"] = d["unit"]
+            dtype = d.get("type", "timed")
+            dvalue = d.get("value")
+            dunit = d.get("unit")
             if "duration" in d and isinstance(d["duration"], dict):
                 nested = d["duration"]
-                if "type" not in inner:
-                    inner["type"] = "timed"
-                if "value" not in inner:
-                    inner["value"] = nested.get("amount")
-                if "unit" not in inner:
-                    inner["unit"] = nested.get("type")
-            if "duration" in d and not isinstance(d["duration"], dict) and "type" not in inner:
-                inner["type"] = "timed"
-                inner["value"] = None
-                inner["unit"] = str(d["duration"])
-            duration_models.append(inner)
+                dtype = dtype or "timed"
+                dvalue = dvalue if dvalue is not None else nested.get("amount")
+                dunit = dunit if dunit is not None else nested.get("type")
+            if "duration" in d and not isinstance(d["duration"], dict) and not dtype:
+                dtype = "timed"
+                dvalue = None
+                dunit = str(d["duration"])
+            try:
+                dvalue_int = int(dvalue) if dvalue is not None else None  # type: ignore[arg-type]
+            except (TypeError, ValueError):
+                dvalue_int = None
+            duration_models.append(
+                Duration(
+                    type=str(dtype) if dtype else "timed",
+                    value=dvalue_int,
+                    unit=str(dunit) if dunit else None,
+                )
+            )
         elif isinstance(d, str):
-            duration_models.append({"type": "special", "value": None, "unit": None})
+            duration_models.append(Duration(type="special", value=None, unit=None))
 
     if not duration_models:
-        duration_models.append({"type": "instant", "value": None, "unit": None})
+        duration_models.append(Duration(type="instant", value=None, unit=None))
 
     comp_data = raw.get("components", {})
     components_model: dict = {"v": False, "s": False, "m": False}  # type: ignore[type-arg]

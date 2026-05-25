@@ -114,9 +114,6 @@ class Spell(BaseModel):
     spellAttack: list[str] | None = None
     abilityCheck: list[str] | None = None
 
-    def ritual(self) -> bool:
-        return bool(self.meta.get("ritual") if self.meta else False)
-
     def display_time(self) -> str:
         if not self.time:
             return ""
@@ -142,14 +139,6 @@ class Spell(BaseModel):
         if isinstance(amount, int):
             return f"{amount} {dist.type}"
         return str(amount)
-
-    def is_cantrip(self) -> bool:
-        return self.level == 0
-
-    def level_display(self) -> str:
-        if self.is_cantrip():
-            return "Cantrip"
-        return str(self.level)
 
     def school_display(self) -> str:
         schools = {
@@ -221,14 +210,6 @@ class RacialFeature(BaseModel):
     raceSource: str = ""
     entries: list[Any] = []
     hasFluffImages: bool = False
-
-
-class CardPath(BaseModel):
-    spell: Spell
-    size: CardSize
-    tex_path: str
-    pdf_path: str
-    grouping: str  # e.g. "spells/action/0/"
 
 
 @dataclass

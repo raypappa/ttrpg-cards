@@ -11,25 +11,6 @@ from fontTools.ttLib import TTFont
 # ── LaTeX escaping / 5etools tag stripping ────────────────────────────────────
 
 
-def escape_latex(text: str) -> str:
-    """Escape LaTeX special characters."""
-    replacements = {
-        "&": r"\&",
-        "%": r"\%",
-        "$": r"\$",
-        "#": r"\#",
-        "_": r"\_",
-        "{": r"\{",
-        "}": r"\}",
-        "~": r"\textasciitilde{}",
-        "^": r"\textasciicircum{}",
-        "\\": r"\textbackslash{}",
-    }
-    for bad, good in replacements.items():
-        text = text.replace(bad, good)
-    return text
-
-
 def strip_5etools_tags(text: str) -> str:
     """Remove 5etools {@tag content} markup from raw text, keeping display text.
 
