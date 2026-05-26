@@ -655,7 +655,9 @@ def generate_spells(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        cc = resolve_card_config(config or {}, "spells", m.source, m.name, cli_font_size)
+        cc = resolve_card_config(
+            config or {}, "spells", size.value, m.source, m.name, cli_font_size
+        )
         all_slots.extend(_slots_for_spell(m, size, card_config=cc))
 
     if splits_only:
@@ -706,7 +708,7 @@ def generate_feats(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        cc = resolve_card_config(config or {}, "feats", m.source, m.name, cli_font_size)
+        cc = resolve_card_config(config or {}, "feats", size.value, m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_feat(m, size, card_config=cc))
 
     if splits_only:
@@ -752,7 +754,9 @@ def generate_class_features(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        cc = resolve_card_config(config or {}, "features", m.source, m.name, cli_font_size)
+        cc = resolve_card_config(
+            config or {}, "features", size.value, m.source, m.name, cli_font_size
+        )
         all_slots.extend(_slots_for_feature(m, size, card_config=cc))
 
     if splits_only:
@@ -798,7 +802,9 @@ def generate_racial_features(
 
     all_slots: list[CardSlot] = []
     for m in models:
-        cc = resolve_card_config(config or {}, "racial_features", m.source, m.name, cli_font_size)
+        cc = resolve_card_config(
+            config or {}, "racial_features", size.value, m.source, m.name, cli_font_size
+        )
         all_slots.extend(_slots_for_racial_feature(m, size, card_config=cc))
 
     if splits_only:

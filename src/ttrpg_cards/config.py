@@ -40,6 +40,7 @@ def load_config(path: str) -> dict:
 def resolve_card_config(
     raw_config: dict,
     card_type: str,
+    size: str,
     source: str,
     name: str,
     cli_font_size: float | None = None,
@@ -49,11 +50,11 @@ def resolve_card_config(
     Priority (highest to lowest):
 
     1. ``cli_font_size`` (``--font-size`` on the command line)
-    2. ``[cards.{card_type}.{source}.{name}]`` in the TOML file
+    2. ``[cards.{card_type}.{size}.{source}.{name}]`` in the TOML file
     3. ``[defaults]`` in the TOML file
     """
     defaults = raw_config.get("defaults") or {}
-    per_card = _walk(raw_config, ("cards", card_type, source, name)) or {}
+    per_card = _walk(raw_config, ("cards", card_type, size, source, name)) or {}
 
     # CLI overrides everything
     font_size: float | None = cli_font_size
