@@ -140,6 +140,11 @@ def info(ctx: click.Context) -> None:
     help="Only include cards that were split across multiple cards",
 )
 @click.option(
+    "--no-splits",
+    is_flag=True,
+    help="Exclude cards that would split across multiple cards",
+)
+@click.option(
     "--font-size",
     type=float,
     default=None,
@@ -161,12 +166,16 @@ def spells(
     output_dir: str,
     dry_run: bool,
     splits_only: bool,
+    no_splits: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
     """Generate spell cards as a single PDF."""
     if splits_only and size != "3x5":
         _err = "--splits-only is only valid when --size is 3x5"
+        raise click.UsageError(_err)
+    if no_splits and size != "mtg":
+        _err = "--no-splits is only valid when --size is mtg"
         raise click.UsageError(_err)
     card_size = CardSize(size)
     cfg = _load_user_config(config_path)
@@ -179,6 +188,7 @@ def spells(
         spell_class=spell_class,
         dry_run=dry_run,
         splits_only=splits_only,
+        no_splits=no_splits,
         config=cfg,
         cli_font_size=font_size,
     )
@@ -221,6 +231,11 @@ def spells(
     help="Only include cards that were split across multiple cards",
 )
 @click.option(
+    "--no-splits",
+    is_flag=True,
+    help="Exclude cards that would split across multiple cards",
+)
+@click.option(
     "--font-size",
     type=float,
     default=None,
@@ -241,12 +256,16 @@ def feats(
     output_dir: str,
     dry_run: bool,
     splits_only: bool,
+    no_splits: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
     """Generate feat cards as a single PDF."""
     if splits_only and size != "3x5":
         _err = "--splits-only is only valid when --size is 3x5"
+        raise click.UsageError(_err)
+    if no_splits and size != "mtg":
+        _err = "--no-splits is only valid when --size is mtg"
         raise click.UsageError(_err)
     card_size = CardSize(size)
     cfg = _load_user_config(config_path)
@@ -258,6 +277,7 @@ def feats(
         source=source,
         dry_run=dry_run,
         splits_only=splits_only,
+        no_splits=no_splits,
         config=cfg,
         cli_font_size=font_size,
     )
@@ -307,6 +327,11 @@ def feats(
     help="Only include cards that were split across multiple cards",
 )
 @click.option(
+    "--no-splits",
+    is_flag=True,
+    help="Exclude cards that would split across multiple cards",
+)
+@click.option(
     "--font-size",
     type=float,
     default=None,
@@ -328,12 +353,16 @@ def class_features(
     output_dir: str,
     dry_run: bool,
     splits_only: bool,
+    no_splits: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
     """Generate class feature cards as a single PDF."""
     if splits_only and size != "3x5":
         _err = "--splits-only is only valid when --size is 3x5"
+        raise click.UsageError(_err)
+    if no_splits and size != "mtg":
+        _err = "--no-splits is only valid when --size is mtg"
         raise click.UsageError(_err)
     card_size = CardSize(size)
     cfg = _load_user_config(config_path)
@@ -346,6 +375,7 @@ def class_features(
         class_name=class_name,
         dry_run=dry_run,
         splits_only=splits_only,
+        no_splits=no_splits,
         config=cfg,
         cli_font_size=font_size,
     )
@@ -395,6 +425,11 @@ def class_features(
     help="Only include cards that were split across multiple cards",
 )
 @click.option(
+    "--no-splits",
+    is_flag=True,
+    help="Exclude cards that would split across multiple cards",
+)
+@click.option(
     "--font-size",
     type=float,
     default=None,
@@ -416,12 +451,16 @@ def racial_features(
     output_dir: str,
     dry_run: bool,
     splits_only: bool,
+    no_splits: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
     """Generate racial feature cards as a single PDF."""
     if splits_only and size != "3x5":
         _err = "--splits-only is only valid when --size is 3x5"
+        raise click.UsageError(_err)
+    if no_splits and size != "mtg":
+        _err = "--no-splits is only valid when --size is mtg"
         raise click.UsageError(_err)
     card_size = CardSize(size)
     cfg = _load_user_config(config_path)
@@ -434,6 +473,7 @@ def racial_features(
         race_name=race_name,
         dry_run=dry_run,
         splits_only=splits_only,
+        no_splits=no_splits,
         config=cfg,
         cli_font_size=font_size,
     )

@@ -591,6 +591,7 @@ def generate_spells(
     spell_class: str | None = None,
     dry_run: bool = False,
     splits_only: bool = False,
+    no_splits: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
 ) -> list[Spell]:
@@ -612,6 +613,17 @@ def generate_spells(
             )
             forced_split_strings = cc.split_after
             if _would_split(m.entries, forced_split_strings):
+                kept_models.append(m)
+        models = kept_models
+
+    if no_splits:
+        kept_models = []
+        for m in models:
+            cc = resolve_card_config(
+                config or {}, "spells", CardSize.MTG.value, m.source, m.name, cli_font_size
+            )
+            forced_split_strings = cc.split_after
+            if not _would_split(m.entries, forced_split_strings):
                 kept_models.append(m)
         models = kept_models
 
@@ -652,6 +664,7 @@ def generate_feats(
     source: str | None = None,
     dry_run: bool = False,
     splits_only: bool = False,
+    no_splits: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
 ) -> list[Feat]:
@@ -675,6 +688,19 @@ def generate_feats(
             entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
             forced_split_strings = cc.split_after
             if _would_split(entries, forced_split_strings):
+                kept_models.append(m)
+        models = kept_models
+
+    if no_splits:
+        kept_models = []
+        for m in models:
+            cc = resolve_card_config(
+                config or {}, "feats", CardSize.MTG.value, m.source, m.name, cli_font_size
+            )
+            flat_strs = flatten_feat_entries(m.entries)
+            entries = [TextEntry(text=s) for s in flat_strs if s.strip()]
+            forced_split_strings = cc.split_after
+            if not _would_split(entries, forced_split_strings):
                 kept_models.append(m)
         models = kept_models
 
@@ -708,6 +734,7 @@ def generate_class_features(
     class_name: str | None = None,
     dry_run: bool = False,
     splits_only: bool = False,
+    no_splits: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
 ) -> list[ClassFeature]:
@@ -731,6 +758,19 @@ def generate_class_features(
             entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
             forced_split_strings = cc.split_after
             if _would_split(entries, forced_split_strings):
+                kept_models.append(m)
+        models = kept_models
+
+    if no_splits:
+        kept_models = []
+        for m in models:
+            cc = resolve_card_config(
+                config or {}, "features", CardSize.MTG.value, m.source, m.name, cli_font_size
+            )
+            flat_strs = flatten_feat_entries(m.entries)
+            entries = [TextEntry(text=s) for s in flat_strs if s.strip()]
+            forced_split_strings = cc.split_after
+            if not _would_split(entries, forced_split_strings):
                 kept_models.append(m)
         models = kept_models
 
@@ -766,6 +806,7 @@ def generate_racial_features(
     race_name: str | None = None,
     dry_run: bool = False,
     splits_only: bool = False,
+    no_splits: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
 ) -> list[RacialFeature]:
@@ -789,6 +830,19 @@ def generate_racial_features(
             entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
             forced_split_strings = cc.split_after
             if _would_split(entries, forced_split_strings):
+                kept_models.append(m)
+        models = kept_models
+
+    if no_splits:
+        kept_models = []
+        for m in models:
+            cc = resolve_card_config(
+                config or {}, "racial_features", CardSize.MTG.value, m.source, m.name, cli_font_size
+            )
+            flat_strs = flatten_feat_entries(m.entries)
+            entries = [TextEntry(text=s) for s in flat_strs if s.strip()]
+            forced_split_strings = cc.split_after
+            if not _would_split(entries, forced_split_strings):
                 kept_models.append(m)
         models = kept_models
 
