@@ -1,12 +1,8 @@
-"""LaTeX escaping, 5etools tag stripping, and font-metric helpers."""
+"""LaTeX escaping and 5etools tag stripping."""
 
 from __future__ import annotations
 
-import functools
 import re
-from pathlib import Path
-
-from fontTools.ttLib import TTFont
 
 # ── LaTeX escaping / 5etools tag stripping ────────────────────────────────────
 
@@ -34,63 +30,3 @@ def strip_5etools_tags(text: str) -> str:
         text = pattern.sub(_extract, text)
 
     return text
-
-
-# ── Font metrics for width-based entry splitting ─────────────────────────────
-
-_FONT_DIR = Path("/usr/share/fonts/opentype/opendyslexic")
-_FONT_PATH = _FONT_DIR / "OpenDyslexic-Regular.otf"
-
-
-@functools.lru_cache(maxsize=1)
-def _get_glyph_advances() -> dict[str, float]:
-    """Load glyph advance widths in ems from the OpenDyslexic font."""
-    font = TTFont(_FONT_PATH)
-    cmap = font.getBestCmap()
-    upem = font["head"].unitsPerEm  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
-    hmtx = font["hmtx"]  # type: ignore[index]
-    advances: dict[str, float] = {}
-    for char_code, glyph_name in cmap.items():  # type: ignore[union-attr]  # ty: ignore[unresolved-attribute]
-        advances[chr(char_code)] = hmtx[glyph_name][0] / upem
-    if " " not in advances:
-        advances[" "] = 0.3
-    return advances
-
-
-@functools.lru_cache(maxsize=1)
-def _font_avg_advance() -> float:
-    """Average glyph advance weighted by actual spell-text character frequency."""
-    # Across 344,829 characters from all PHB spells, the mean width is 0.5373em
-    return 0.5373
-
-
-def _un_escape_latex(text: str) -> str:
-    """Reverse escape_latex to get plain text for width measurement."""
-    for esc, char in [
-        (r"\textasciitilde{}", "~"),
-        (r"\textasciicircum{}", "^"),
-        (r"\textbackslash{}", "\\"),
-        (r"\&", "&"),
-        (r"\%", "%"),
-        (r"\$", "$"),
-        (r"\#", "#"),
-        (r"\_", "_"),
-        (r"\{", "{"),
-        (r"\}", "}"),
-    ]:
-        text = text.replace(esc, char)
-    return text
-
-
-def effective_char_count(text: str) -> float:
-    """Return character count adjusted for glyph widths.
-
-    Measures total rendered glyph width relative to the font's average,
-    so wide characters (W, M) contribute more than narrow ones (i, l).
-    """
-    plain = _un_escape_latex(text)
-    if not plain:
-        return 0.0
-    glyphs = _get_glyph_advances()
-    total = sum(glyphs.get(ch, 0.5) for ch in plain)
-    return total / _font_avg_advance()

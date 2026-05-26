@@ -135,11 +135,6 @@ def info(ctx: click.Context) -> None:
     help="Print what would be done without writing files",
 )
 @click.option(
-    "--skip-overflow",
-    is_flag=True,
-    help="Drop spells that overflow one MTG card instead of splitting",
-)
-@click.option(
     "--splits-only",
     is_flag=True,
     help="Only include cards that were split across multiple cards",
@@ -165,12 +160,14 @@ def spells(
     spell_class: str | None,
     output_dir: str,
     dry_run: bool,
-    skip_overflow: bool,
     splits_only: bool,
     font_size: float | None,
     config_path: str | None,
 ) -> None:
     """Generate spell cards as a single PDF."""
+    if splits_only and size != "3x5":
+        _err = "--splits-only is only valid when --size is 3x5"
+        raise click.UsageError(_err)
     card_size = CardSize(size)
     cfg = _load_user_config(config_path)
 
@@ -181,7 +178,6 @@ def spells(
         source=source,
         spell_class=spell_class,
         dry_run=dry_run,
-        skip_overflow=skip_overflow,
         splits_only=splits_only,
         config=cfg,
         cli_font_size=font_size,
@@ -249,6 +245,9 @@ def feats(
     config_path: str | None,
 ) -> None:
     """Generate feat cards as a single PDF."""
+    if splits_only and size != "3x5":
+        _err = "--splits-only is only valid when --size is 3x5"
+        raise click.UsageError(_err)
     card_size = CardSize(size)
     cfg = _load_user_config(config_path)
 
@@ -333,6 +332,9 @@ def class_features(
     config_path: str | None,
 ) -> None:
     """Generate class feature cards as a single PDF."""
+    if splits_only and size != "3x5":
+        _err = "--splits-only is only valid when --size is 3x5"
+        raise click.UsageError(_err)
     card_size = CardSize(size)
     cfg = _load_user_config(config_path)
 
@@ -418,6 +420,9 @@ def racial_features(
     config_path: str | None,
 ) -> None:
     """Generate racial feature cards as a single PDF."""
+    if splits_only and size != "3x5":
+        _err = "--splits-only is only valid when --size is 3x5"
+        raise click.UsageError(_err)
     card_size = CardSize(size)
     cfg = _load_user_config(config_path)
 

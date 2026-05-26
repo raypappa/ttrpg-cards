@@ -136,22 +136,3 @@ def baselineskip_for(font_pt: float) -> float:
         if abs(fp - font_pt) < _FONT_TOLERANCE:
             return lp
     return font_pt + 1.0
-
-
-def entries_fit(
-    entries_text: str,
-    size: CardSize,
-    card_type: CardType,
-    has_material: bool = False,
-    has_prereq: bool = False,
-    has_ability: bool = False,
-    n_paragraphs: int = 1,
-    n_list_items: int = 0,
-    material_text: str = "",
-) -> bool:
-    font_pt, line_pt = FONT_CANDIDATES[-1]
-    avail_h = available_entries_height(
-        size, card_type, has_material, has_prereq, has_ability, material_text
-    )
-    lines = estimate_lines(entries_text, font_pt, line_pt, size, n_paragraphs, n_list_items)
-    return lines * line_pt / 72 * 25.4 <= avail_h

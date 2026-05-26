@@ -41,17 +41,10 @@ from .models import (
 )
 from .renderer import render_document, write_pdf
 from .renderer.layout import baselineskip_for, pick_font_size
-from .renderer.layout import entries_fit as _entries_fit
-from .text import effective_char_count, strip_5etools_tags
+from .text import strip_5etools_tags
 
 # Cards per page for layout generation
 _CARDS_PER_PAGE = {CardSize.MTG: 8, CardSize.THREE_BY_FIVE: 4}
-
-_CONTINUATION_RE = re.compile(r"\[\d+/\d+\]$")
-
-
-def _is_continuation_card(name: str) -> bool:
-    return bool(_CONTINUATION_RE.search(name))
 
 
 def _compile_time_pattern() -> re.Pattern:  # type: ignore[type-arg]
@@ -102,11 +95,6 @@ def _entry_text(entry: Entry) -> str:
     if isinstance(entry, ListEntry):
         return " ".join(entry.items)
     return ""
-
-
-def _entries_char_count(entries: list[Entry]) -> float:
-    """Measure effective rendered width of a list of entries."""
-    return effective_char_count(_entries_text(entries))
 
 
 def _split_entries(
@@ -176,6 +164,15 @@ def _split_entries(
         groups.append(work[start:])
 
     return groups
+
+
+def _would_split(
+    entries: list[Entry],
+    forced_split_strings: list[str] | None,
+) -> bool:
+    """Check if entries would be split into multiple cards."""
+    chunks = _split_entries(entries, forced_split_strings=forced_split_strings)
+    return len(chunks) > 1
 
 
 def _make_continuation_entries(
@@ -593,7 +590,6 @@ def generate_spells(
     source: str | None = None,
     spell_class: str | None = None,
     dry_run: bool = False,
-    skip_overflow: bool = False,
     splits_only: bool = False,
     config: dict | None = None,
     cli_font_size: float | None = None,
@@ -608,40 +604,16 @@ def generate_spells(
     filtered.sort(key=lambda s: (s.get("level", 0), s.get("name", "")))
     models: list[Spell] = [_spell_to_model(s) for s in filtered]
 
-    def _card_type(sp: Spell) -> CardType:
-        m = sp.components.m
-        if isinstance(m, str) and m not in ("", "false"):
-            return CardType.SPELL_WITH_MATERIAL
-        return CardType.SPELL
-
-    if skip_overflow and size == CardSize.MTG:
-        kept: list[Spell] = []
-        skipped: list[str] = []
+    if splits_only:
+        kept_models: list[Spell] = []
         for m in models:
-            ct = _card_type(m)
-            has_mat = isinstance(m.components.m, str) and m.components.m not in (
-                "",
-                "false",
+            cc = resolve_card_config(
+                config or {}, "spells", CardSize.MTG.value, m.source, m.name, cli_font_size
             )
-            text = _entries_text(m.entries)
-            n_paragraphs = sum(1 for e in m.entries if isinstance(e, TextEntry))
-            n_list_items = sum(len(e.items) for e in m.entries if isinstance(e, ListEntry))
-            if not _entries_fit(
-                text,
-                size=size,
-                card_type=ct,
-                has_material=has_mat,
-                n_paragraphs=n_paragraphs,
-                n_list_items=n_list_items,
-            ):
-                count = _entries_char_count(m.entries)
-                skipped.append(f"  {m.name} ({count:.1f} eff chars)")
-            else:
-                kept.append(m)
-        if skipped:
-            for _s in skipped:
-                pass
-        models = kept
+            forced_split_strings = cc.split_after
+            if _would_split(m.entries, forced_split_strings):
+                kept_models.append(m)
+        models = kept_models
 
     stem = _output_stem(output_dir, source, spell_class, size, prefix="spells")
     pdf_path = stem + ".pdf"
@@ -659,9 +631,6 @@ def generate_spells(
             config or {}, "spells", size.value, m.source, m.name, cli_font_size
         )
         all_slots.extend(_slots_for_spell(m, size, card_config=cc))
-
-    if splits_only:
-        all_slots = [s for s in all_slots if _is_continuation_card(s.name)]
 
     card_type = (
         CardType.SPELL_WITH_MATERIAL
@@ -696,6 +665,19 @@ def generate_feats(
     filtered.sort(key=lambda f: f.get("name", ""))
     models = [Feat(**f) for f in filtered]
 
+    if splits_only:
+        kept_models: list[Feat] = []
+        for m in models:
+            cc = resolve_card_config(
+                config or {}, "feats", CardSize.MTG.value, m.source, m.name, cli_font_size
+            )
+            flat_strs = flatten_feat_entries(m.entries)
+            entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
+            forced_split_strings = cc.split_after
+            if _would_split(entries, forced_split_strings):
+                kept_models.append(m)
+        models = kept_models
+
     stem = _output_stem(output_dir, source, None, size, prefix="feats")
     pdf_path = stem + ".pdf"
 
@@ -710,9 +692,6 @@ def generate_feats(
     for m in models:
         cc = resolve_card_config(config or {}, "feats", size.value, m.source, m.name, cli_font_size)
         all_slots.extend(_slots_for_feat(m, size, card_config=cc))
-
-    if splits_only:
-        all_slots = [s for s in all_slots if _is_continuation_card(s.name)]
 
     html = render_document(all_slots, size, CardType.FEAT)
     write_pdf(html, pdf_path)
@@ -742,6 +721,19 @@ def generate_class_features(
     filtered.sort(key=lambda f: (f.get("_className", ""), f.get("level", 0), f.get("name", "")))
     models = [ClassFeature(**f) for f in filtered]
 
+    if splits_only:
+        kept_models: list[ClassFeature] = []
+        for m in models:
+            cc = resolve_card_config(
+                config or {}, "features", CardSize.MTG.value, m.source, m.name, cli_font_size
+            )
+            flat_strs = flatten_feat_entries(m.entries)
+            entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
+            forced_split_strings = cc.split_after
+            if _would_split(entries, forced_split_strings):
+                kept_models.append(m)
+        models = kept_models
+
     stem = _output_stem(output_dir, source, class_name, size, prefix="class_features")
     pdf_path = stem + ".pdf"
 
@@ -758,9 +750,6 @@ def generate_class_features(
             config or {}, "features", size.value, m.source, m.name, cli_font_size
         )
         all_slots.extend(_slots_for_feature(m, size, card_config=cc))
-
-    if splits_only:
-        all_slots = [s for s in all_slots if _is_continuation_card(s.name)]
 
     html = render_document(all_slots, size, CardType.FEATURE)
     write_pdf(html, pdf_path)
@@ -790,6 +779,19 @@ def generate_racial_features(
     filtered.sort(key=lambda f: (f.get("raceName", ""), f.get("name", "")))
     models = [RacialFeature(**f) for f in filtered]
 
+    if splits_only:
+        kept_models: list[RacialFeature] = []
+        for m in models:
+            cc = resolve_card_config(
+                config or {}, "racial_features", CardSize.MTG.value, m.source, m.name, cli_font_size
+            )
+            flat_strs = flatten_feat_entries(m.entries)
+            entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
+            forced_split_strings = cc.split_after
+            if _would_split(entries, forced_split_strings):
+                kept_models.append(m)
+        models = kept_models
+
     stem = _output_stem(output_dir, source, race_name, size, prefix="racial_features")
     pdf_path = stem + ".pdf"
 
@@ -806,9 +808,6 @@ def generate_racial_features(
             config or {}, "racial_features", size.value, m.source, m.name, cli_font_size
         )
         all_slots.extend(_slots_for_racial_feature(m, size, card_config=cc))
-
-    if splits_only:
-        all_slots = [s for s in all_slots if _is_continuation_card(s.name)]
 
     html = render_document(all_slots, size, CardType.RACIAL_FEATURE)
     write_pdf(html, pdf_path)
