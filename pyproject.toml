@@ -59,6 +59,7 @@ ignore_names = [
   "page",
   "srd",
   "info",
+  "class_features",      # Click command decorated with @main.command("class-features")
 ]
 paths = ["src/"]
 
@@ -151,6 +152,9 @@ select = ["ALL"]
   "S101",   # Use of `assert` detected - this is fine here
   "S108",   # Probable insecure usage of temporary file or directory
   "SLF001", # Private member accessed - fine in tests
+]
+"scripts/*" = [
+  "T201", # Print statements are fine in utility scripts
 ]
 
 [tool.ruff.lint.pycodestyle] # https://docs.astral.sh/ruff/settings/#lint_pycodestyle_max-line-length

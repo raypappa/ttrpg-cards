@@ -30,7 +30,7 @@ font_size = 8.5
 
 [cards.spells.3x5.AitFR-AVT."Linked Glyphs"]
 font_size = 7
-split_after = ["such as those who say a certain password."]
+split_after = ["Once a glyph is triggered, this spell ends."]
 
 [cards.spells.3x5.BMT.Antagonize]
 font_size = 8.5
@@ -581,7 +581,7 @@ font_size = 8.5
 
 [cards.spells.3x5.PHB."Find Familiar"]
 font_size = 7
-split_after = ["spell when you cast it."]
+split_after = ["with regard to your own senses."]
 
 [cards.spells.3x5.PHB."Find Steed"]
 font_size = 7.5
@@ -6336,7 +6336,7 @@ font_size = 8
 
 [cards.spells.mtg.AitFR-AVT."Linked Glyphs"]
 font_size = 7
-split_after = ["ends without being triggered"]
+split_after = ["against your spell save DC."]
 
 [cards.spells.mtg.BMT.Antagonize]
 font_size = 7

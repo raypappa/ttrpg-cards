@@ -1,0 +1,259 @@
+Found 86 overflowed cards
+
+  [cards.spells.mtg.PHB."Find Familiar"]
+  split_after = ["Your familiar acts independently of you, but it always obeys your commands. In combat, it rolls its own initiative and acts on its own turn. A familiar can't attack, but it can take other actions as normal."]
+
+  [cards.spells.mtg.PHB."Detect Thoughts"]
+  split_after = ["Questions verbally directed at the target creature naturally shape the course of its thoughts, so this spell is particularly effective as part of an interrogation."]
+
+  [cards.spells.mtg.EGW."Immovable Object"]
+  split_after = [null]
+
+  [cards.spells.mtg.PHB.Web]
+  split_after = ["Each creature that starts its turn in the webs or that enters them during its turn must make a Dexterity saving throw. On a failed save, the creature is restrained as long as it remains in the webs or until it breaks free."]
+
+  [cards.spells.mtg.PHB."Animate Dead"]
+  split_after = [null]
+
+  [cards.spells.mtg.PHB.Blink]
+  split_after = ["On a roll of 11 or higher, you vanish from your current plane of existence and appear in the Ethereal Plane (the spell fails and the casting is wasted if you were already on that plane). At the start of your next turn, and when the spell ends if you are on the Ethereal Plane, you return to an unoccupied space of your choice that you can see within 10 feet of the space you vanished from. If no unoccupied space is available within that range, you appear in the nearest unoccupied space (chosen at random if more than one space is equally near). You can dismiss this spell as an action."]
+
+  [cards.spells.mtg.PHB."Conjure Animals"]
+  split_after = ["Choose one of the following options for what appears:"]
+
+  [cards.spells.mtg.LLK."Galder's Tower"]
+  split_after = ["The tower can be round or square in shape. Each level of the tower is 10 feet tall and has an area of up to 100 square feet. Access between levels consists of a simple ladder and hatch. Each level takes one of the following forms, chosen by you when you cast the spell:"]
+
+  [cards.spells.mtg.PHB."Glyph of Warding"]
+  split_after = ["The glyph is nearly invisible and requires a successful Intelligence (Investigation) check against your spell save DC to be found."]
+
+  [cards.spells.mtg.AitFR-AVT."Linked Glyphs"]
+  split_after = ["Both glyphs are nearly invisible, and finding either requires a successful Intelligence (Investigation) check against your spell save DC."]
+
+  [cards.spells.mtg.PHB."Magic Circle"]
+  split_after = ["Choose one or more of the following types of creatures: celestials, elementals, fey, fiends, or undead. The circle affects a creature of the chosen type in the following ways:"]
+
+  [cards.spells.mtg.PHB."Major Image"]
+  split_after = ["image to move to any other spot within range. As the image changes location, you can alter its appearance so that its movements appear natural for the image. For example, if you create an image of a creature and move it, you can alter the image so that it appears to be walking. Similarly, you can cause the illusion to make different sounds at different times, even making it carry on a conversation, for example."]
+
+  [cards.spells.mtg.XGE."Summon Lesser Demons"]
+  split_after = ["The DM chooses the demons, such as manes or dretches, and you choose the unoccupied spaces you can see within range where they appear. A summoned demon disappears when it drops to 0 hit points or when the spell ends."]
+
+  [cards.spells.mtg.XGE."Thunder Step"]
+  split_after = ["Immediately after you disappear, a thunderous boom sounds, and each creature within 10 feet of the space you left must make a Constitution saving throw, taking 3d10 thunder damage on a failed save, or half as much damage on a successful one. The thunder can be heard from up to 300 feet away."]
+
+  [cards.spells.mtg.XGE."Tiny Servant"]
+  split_after = ["The target animates and sprouts little arms and legs, becoming a creature under your control until the spell ends or the creature drops to 0 hit points. See the stat block for its statistics."]
+
+  [cards.spells.mtg.PHB.Banishment]
+  split_after = ["If the target is native to the plane of existence you're on, you banish the target to a harmless demiplane. While there, the target is incapacitated. The target remains there until the spell ends, at which point the target reappears in the space it left or in the nearest unoccupied space if that space is occupied."]
+
+  [cards.spells.mtg.PHB."Conjure Minor Elementals"]
+  split_after = ["You choose one the following options for what appears:"]
+
+  [cards.spells.mtg.PHB."Conjure Woodland Beings"]
+  split_after = ["Choose one of the following options for what appears:"]
+
+  [cards.spells.mtg.PHB."Dominate Beast"]
+  split_after = ["It must succeed on a Wisdom saving throw or be charmed by you for the duration. If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw."]
+
+  [cards.spells.mtg.PHB.Fabricate]
+  split_after = ["Choose raw materials that you can see within range. You can fabricate a Large or smaller object (contained within a 10-foot cube, or eight connected 5-foot cubes), given a sufficient quantity of raw material. If you are working with metal, stone, or another mineral substance, however, the fabricated object can be no larger than Medium (contained within a single 5-foot cube). The quality of objects made by the spell is commensurate with the quality of the raw materials."]
+
+  [cards.spells.mtg.XGE."Find Greater Steed"]
+  split_after = ["Appearing in an unoccupied space within range, the spirit takes on a form you choose: a griffon, a pegasus, a peryton, a dire wolf, a rhinoceros, or a saber-toothed tiger. The creature has the statistics provided in the Monster Manual for the chosen form, though it is a celestial, a fey, or a fiend (your choice) instead of its normal creature type. Additionally, if it has an Intelligence score of 5 or lower, its Intelligence becomes 6, and it gains the ability to understand one language of your choice that you speak."]
+
+  [cards.spells.mtg.LLK."Galder's Speedy Courier"]
+  split_after = [null]
+
+  [cards.spells.mtg.PHB."Mordenkainen's Private Sanctum"]
+  split_after = ["The area is a cube that can be as small as 5 feet to as large as 100 feet on each side. The spell lasts for the duration or until you use an action to dismiss it."]
+
+  [cards.spells.mtg.PHB.Polymorph]
+  split_after = ["The transformation lasts for the duration, or until the target drops to 0 hit points or dies. The new form can be any beast whose challenge rating is equal to or less than the target's (or the target's level, if it doesn't have a challenge rating). The target's game statistics, including mental ability scores, are replaced by the statistics of the chosen beast. It retains its alignment and personality."]
+
+  [cards.spells.mtg.XGE."Storm Sphere"]
+  split_after = ["The sphere remains for the spell's duration. Each creature in the sphere when it appears or that ends its turn there must succeed on a Strength saving throw or take 2d6 bludgeoning damage. The sphere's space is 3."]
+
+  [cards.spells.mtg.TCE."Summon Construct"]
+  split_after = ["It manifests in an unoccupied space that you can see within range. This corporeal form uses the TCE stat block. When you cast the spell, choose a material: Clay, Metal, or Stone. The creature resembles a golem or a modron (your choice) made of the chosen material, which determines certain traits in its stat block. The creature disappears when it drops to 0 hit points or when the spell ends."]
+
+  [cards.spells.mtg.XGE."Summon Greater Demon"]
+  split_after = ["You choose the demon's type, which must be one of challenge rating 5 or lower, such as a shadow demon or a barlgura. The demon appears in an unoccupied space you can see within range, and the demon disappears when it drops to 0 hit points or when the spell ends."]
+
+  [cards.spells.mtg.PHB."Wall of Fire"]
+  split_after = ["When the wall appears, each creature within its area must make a Dexterity saving throw. On a failed save, a creature takes 5d8 fire damage, or half as much damage on a successful save."]
+
+  [cards.spells.mtg.XGE."Watery Sphere"]
+  split_after = ["Any creature in the sphere's space must make a Strength saving throw. On a successful save, a creature is ejected from that space to the nearest unoccupied space of the creature's choice outside the sphere. A Huge or larger creature succeeds on the saving throw automatically, and a Large or smaller creature can choose to fail it. On a failed save, a creature is restrained by the sphere and is engulfed by the water. At the end of each of its turns, a restrained target can repeat the saving throw, ending the effect on itself on a success."]
+
+  [cards.spells.mtg.PHB."Animate Objects"]
+  split_after = ["Choose up to ten nonmagical objects within range that are not being worn or carried. Medium targets count as two objects, Large targets count as four objects, Huge targets count as eight objects. You can't animate any object larger than Huge. Each target animates and becomes a creature under your control until the spell ends or until reduced to 0 hit points."]
+
+  [cards.spells.mtg.PHB."Conjure Elemental"]
+  split_after = ["Choose an area of air, earth, fire, or water that fills a 10-foot cube within range. An elemental of challenge rating 5 or lower appropriate to the area you chose appears in an unoccupied space within 10 feet of it. For example, a fire elemental emerges from a bonfire, and an earth elemental rises up from the ground. The elemental disappears when it drops to 0 hit points or when the spell ends."]
+
+  [cards.spells.mtg.XGE."Danse Macabre"]
+  split_after = ["Each corpse immediately stands up and becomes undead. You decide whether it is a zombie or a skeleton (the statistics for zombies and skeletons are in the Monster Manual), and it gains a bonus to its attack and damage rolls equal to your spellcasting ability modifier."]
+
+  [cards.spells.mtg.PHB."Dominate Person"]
+  split_after = ["It must succeed on a Wisdom saving throw or be charmed by you for the duration. If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw."]
+
+  [cards.spells.mtg.PHB.Dream]
+  split_after = ["Choose a creature known to you as the target of this spell. The target must be on the same plane of existence as you. Creatures that don't sleep, such as elves, can't be contacted by this spell. You, or a willing creature you touch, enters a trance state, acting as a messenger. While in the trance, the messenger is aware of his or her surroundings, but can't take actions or move."]
+
+  [cards.spells.mtg.PHB.Geas]
+  split_after = [null]
+
+  [cards.spells.mtg.PHB.Hallow]
+  split_after = ["First, celestials, elementals, fey, fiends, and undead can't enter the area, nor can such creatures charm, frighten, or possess creatures within it. Any creature charmed, frightened, or possessed by such a creature is no longer charmed, frightened, or possessed upon entering the area. You can exclude one or more of those types of creatures from this effect."]
+
+  [cards.spells.mtg.XGE."Infernal Calling"]
+  split_after = ["You choose the devil's type, which must be one of challenge rating 6 or lower, such as a barbed devil or a bearded devil. The devil appears in an unoccupied space that you can see within range. The devil disappears when it drops to 0 hit points or when the spell ends."]
+
+  [cards.spells.mtg.PHB."Modify Memory"]
+  split_after = [null]
+
+  [cards.spells.mtg.PHB."Planar Binding"]
+  split_after = [null]
+
+  [cards.spells.mtg.PHB.Seeming]
+  split_after = ["The spell disguises physical appearance as well as clothing, armor, weapons, and equipment. You can make each creature seem 1 foot shorter or taller and appear thin, fat, or in between. You can't change a target's body type, so you must choose a form that has the same basic arrangement of limbs. Otherwise, the extent of the illusion is up to you. The spell lasts for the duration, unless you use your action to dismiss it sooner."]
+
+  [cards.spells.mtg.PHB."Teleportation Circle"]
+  split_after = ["A shimmering portal opens within the circle you drew and remains open until the end of your next turn. Any creature that enters the portal instantly appears within 5 feet of the destination circle or in the nearest unoccupied space if that space is occupied."]
+
+  [cards.spells.mtg.XGE."Wall of Light"]
+  split_after = ["The wall appears in any orientation you choose: horizontally, vertically, or diagonally. It can be free floating, or it can rest on a solid surface. The wall can be up to 60 feet long, 10 feet high, and 5 feet thick. The wall blocks line of sight, but creatures and objects can pass through it. It emits bright light out to 120 feet and dim light for an additional 120 feet."]
+
+  [cards.spells.mtg.PHB."Wall of Stone"]
+  split_after = ["If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (your choice). If a creature would be surrounded on all sides by the wall (or the wall and another solid surface), that creature can make a Dexterity saving throw. On a success, it can use its reaction to move up to its speed so that it is no longer enclosed by the wall."]
+
+  [cards.spells.mtg.XGE."Bones of the Earth"]
+  split_after = [null]
+
+  [cards.spells.mtg.PHB."Conjure Fey"]
+  split_after = ["It appears in an unoccupied space that you can see within range. The fey creature disappears when it drops to 0 hit points or when the spell ends."]
+
+  [cards.spells.mtg.XGE."Create Homunculus"]
+  split_after = ["You then drip your blood on the spell's other components and touch them, transforming them into a special construct called a homunculus."]
+
+  [cards.spells.mtg.PHB."Create Undead"]
+  split_after = ["Choose up to three corpses of Medium or Small humanoids within range. Each corpse becomes a ghoul under your control. (The DM has game statistics for these creatures.)"]
+
+  [cards.spells.mtg.PHB.Disintegrate]
+  split_after = ["A creature targeted by this spell must make a Dexterity saving throw. On a failed save, the target takes 10d6 + 40 force damage. The target is disintegrated if this damage leaves it with 0 hit points."]
+
+  [cards.spells.mtg.XGE."Druid Grove"]
+  split_after = ["The spell creates the following effects within the area. When you cast this spell, you can specify creatures as friends who are immune to the effects. You can also specify a password that, when spoken aloud, makes the speaker immune to these effects."]
+
+  [cards.spells.mtg.PHB.Forbiddance]
+  split_after = ["For the duration, creatures can't teleport into the area or use portals, such as those created by the gate spell, to enter the area. The spell proofs the area against planar travel, and therefore prevents creatures from accessing the area by way of the Astral Plane, Ethereal Plane, Feywild, Shadowfell, or the plane shift spell."]
+
+  [cards.spells.mtg.PHB."Magic Jar"]
+  split_after = ["While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space. You can't move or use reactions. The only action you can take is to project your soul up to 100 feet out of the container, either returning to your living body (and ending the spell) or attempting to possess a humanoid's body."]
+
+  [cards.spells.mtg.PHB."Mass Suggestion"]
+  split_after = ["Creatures that can't be charmed are immune to this effect. The suggestion must be worded in such a manner as to make the course of action sound reasonable. Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act automatically negates the effect of the spell."]
+
+  [cards.spells.mtg.PHB."Move Earth"]
+  split_after = ["At the end of every 10 minutes you spend concentrating on the spell, you can choose a new area of terrain to affect."]
+
+  [cards.spells.mtg.PHB."Otiluke's Freezing Sphere"]
+  split_after = ["Each creature within the area must make a Constitution saving throw. On a failed save, a creature takes 10d6 cold damage. On a successful save, it takes half as much damage."]
+
+  [cards.spells.mtg.PHB."Planar Ally"]
+  split_after = ["The being must be known to you: a god, a primordial, a demon prince, or some other being of cosmic power. That entity sends a celestial, an elemental, or a fiend loyal to it to aid you, making the creature appear in an unoccupied space within range. If you know a specific creature's name, you can speak that name when you cast this spell to request that creature, though you might get a different creature anyway (DM's choice)."]
+
+  [cards.spells.mtg.PHB."Programmed Illusion"]
+  split_after = ["When the condition you specify occurs, the illusion springs into existence and performs in the manner you described. Once the illusion finishes performing, it disappears and remains dormant for 10 minutes. After this time, the illusion can be activated again."]
+
+  [cards.spells.mtg.PHB."Wall of Ice"]
+  split_after = ["You can form it into a hemispherical dome or a sphere with a radius of up to 10 feet, or you can shape a flat surface made up of ten 10-foot-square panels. Each panel must be contiguous with another panel. In any form, the wall is 1 foot thick and lasts for the duration."]
+
+  [cards.spells.mtg.PHB."Wall of Thorns"]
+  split_after = ["The wall appears within range on a solid surface and lasts for the duration. You choose to make the wall up to 60 feet long, 10 feet high, and 5 feet thick or a circle that has a 20-foot diameter and is up to 20 feet high and 5 feet thick. The wall blocks line of sight."]
+
+  [cards.spells.mtg.PHB."Delayed Blast Fireball"]
+  split_after = ["When the spell ends, either because your concentration is broken or because you decide to end it, the bead blossoms with a low roar into an explosion of flame that spreads around corners. Each creature in a 20-foot-radius sphere centered on that point must make a Dexterity saving throw. A creature takes fire damage equal to the total accumulated damage on a failed save, or half as much damage on a successful one."]
+
+  [cards.spells.mtg.TCE."Dream of the Blue Veil"]
+  split_after = ["If the spell reaches its full duration, the visions conclude with each of you encountering and pulling back a mysterious blue curtain. The spell then ends with you mentally and physically transported to the world that was in the visions."]
+
+  [cards.spells.mtg.PHB.Etherealness]
+  split_after = [null]
+
+  [cards.spells.mtg.PHB.Forcecage]
+  split_after = ["When you cast the spell, any creature that is completely inside the cage's area is trapped. Creatures only partially within the area, or those too large to fit inside the area, are pushed away from the center of the area until they are completely outside the area."]
+
+  [cards.spells.mtg.PHB."Mirage Arcane"]
+  split_after = ["Similarly, you can alter the appearance of structures, or add them where none are present. The spell doesn't disguise, conceal, or add creatures."]
+
+  [cards.spells.mtg.PHB."Mordenkainen's Magnificent Mansion"]
+  split_after = ["Beyond the portal is a magnificent foyer with numerous chambers beyond. The atmosphere is clean, fresh, and warm."]
+
+  [cards.spells.mtg.PHB."Plane Shift"]
+  split_after = ["You can specify a target destination in general terms, such as the City of Brass on the Elemental Plane of Fire or the palace of Dispater on the second level of the Nine Hells, and you appear in or near that destination. If you are trying to reach the City of Brass, for example, you might arrive in its Street of Steel, before its Gate of Ashes, or looking at the city from across the Sea of Fire, at the DM's discretion."]
+
+  [cards.spells.mtg.PHB."Project Image"]
+  split_after = ["You can use your action to move this illusion up to twice your speed, and make it gesture, speak, and behave in whatever way you choose. It mimics your mannerisms perfectly."]
+
+  [cards.spells.mtg.PHB.Simulacrum]
+  split_after = ["The duplicate is a creature, partially real and formed from ice or snow, and it can take actions and otherwise be affected as a normal creature. It appears to be the same as the original, but it has half the creature's hit point maximum and is formed without any equipment. Otherwise, the illusion uses all the statistics of the creature it duplicates, except that it is a construct."]
+
+  [cards.spells.mtg.PHB.Symbol]
+  split_after = ["The glyph is nearly invisible, requiring an Intelligence (Investigation) check against your spell save DC to find it."]
+
+  [cards.spells.mtg.PHB.Teleport]
+  split_after = ["The destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The DM rolls d100 and consults the table."]
+
+  [cards.spells.mtg.XGE."Temple of the Gods"]
+  split_after = ["You make all decisions about the temple's appearance. The interior is enclosed by a floor, walls, and a roof, with one door granting access to the interior and as many windows as you wish. Only you and any creatures you designate when you cast the spell can open or close the door."]
+
+  [cards.spells.mtg.XGE.Whirlwind]
+  split_after = ["The whirlwind is a 10-foot-radius, 30-foot-high cylinder centered on that point. Until the spell ends, you can use your action to move the whirlwind up to 30 feet in any direction along the ground. The whirlwind sucks up any Medium or smaller objects that aren't secured to anything and that aren't worn or carried by anyone."]
+
+  [cards.spells.mtg.PHB."Animal Shapes"]
+  split_after = ["Choose any number of willing creatures that you can see within range. You transform each target into the form of a Large or smaller beast with a challenge rating of 4 or lower. On subsequent turns, you can use your action to transform affected creatures into new forms."]
+
+  [cards.spells.mtg.EGW."Dark Star"]
+  split_after = ["For the duration, the spell's area is 3. A creature with darkvision can't see through the magical darkness, and nonmagical light can't illuminate it. No sound can be created within or pass through the area. Any creature or object entirely inside the sphere is immune to thunder damage, and creatures are deafened while entirely inside it. Casting a spell that includes a verbal component is impossible there."]
+
+  [cards.spells.mtg.PHB."Dominate Monster"]
+  split_after = ["It must succeed on a Wisdom saving throw or be charmed by you for the duration. If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw."]
+
+  [cards.spells.mtg.XGE."Illusory Dragon"]
+  split_after = ["When the illusion appears, any of your enemies that can see it must succeed on a Wisdom saving throw or become frightened of it for 1 minute. If a frightened creature ends its turn in a location where it doesn't have line of sight to the illusion, it can repeat the saving throw, ending the effect on itself on a success."]
+
+  [cards.spells.mtg.XGE."Mighty Fortress"]
+  split_after = ["The fortress has four turrets with square bases, each one 20 feet on a side and 30 feet tall, with one turret on each corner. The turrets are connected to each other by stone walls that are each 80 feet long, creating an enclosed area. Each wall is 1 foot thick and is composed of panels that are 10 feet wide and 20 feet tall. Each panel is contiguous with two other panels or one other panel and a turret. You can place up to four stone doors in the fortress's outer wall."]
+
+  [cards.spells.mtg.PHB.Tsunami]
+  split_after = ["When the wall appears, each creature within its area must make a Strength saving throw. On a failed save, a creature takes 6d10 bludgeoning damage, or half as much damage on a successful save."]
+
+  [cards.spells.mtg.PHB."Astral Projection"]
+  split_after = ["The material body you leave behind is unconscious and in a state of suspended animation, it doesn't need food or air and doesn't age."]
+
+  [cards.spells.mtg.PHB.Gate]
+  split_after = ["Deities and other planar rulers can prevent portals created by this spell from opening in their presence or anywhere within their domains."]
+
+  [cards.spells.mtg.PHB.Imprisonment]
+  split_after = ["The special component for this version of the spell is a miniature representation of the prison made from jade."]
+
+  [cards.spells.mtg.XGE."Mass Polymorph"]
+  split_after = ["Each target assumes a beast form of your choice, and you can choose the same form or different ones for each target. The new form can be any beast you have seen whose challenge rating is equal to or less than the target's (or half the target's level, if the target doesn't have a challenge rating). The target's game statistics, including mental ability scores, are replaced by the statistics of the chosen beast, but the target retains its hit points, alignment, and personality."]
+
+  [cards.spells.mtg.PHB."Prismatic Wall"]
+  split_after = ["Alternatively, you can shape the wall into a sphere up to 30 feet in diameter centered on a point you choose within range. The wall remains in place for the duration. If you position the wall so that it passes through a space occupied by a creature, the spell fails, and your action and the spell slot are wasted."]
+
+  [cards.spells.mtg.EGW."Ravenous Void"]
+  split_after = ["When the sphere appears and at the start of each of your turns until the spell ends, unsecured objects within 100 feet of the sphere are pulled toward the sphere's center, ending in an unoccupied space as close to the center as possible."]
+
+  [cards.spells.mtg.PHB.Shapechange]
+  split_after = ["The new form can be of any creature with a challenge rating equal to your level or lower. The creature can't be a construct or an undead, and you must have seen the sort of creature at least once. You transform into an average example of that creature, one without any class levels or the Spellcasting trait."]
+
+  [cards.spells.mtg.PHB."True Polymorph"]
+  split_after = ["This spell has no effect on a shapechanger or a creature with 0 hit points. An unwilling creature can make a Wisdom saving throw, and if it succeeds, it isn't affected by this spell."]
+
+  [cards.spells.mtg.PHB.Wish]
+  split_after = ["The basic use of this spell is to duplicate any other spell of 8th level or lower. You don't need to meet any requirements in that spell, including costly components. The spell simply takes effect. Alternatively, you can create one of the following effects of your choice:"]
