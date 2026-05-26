@@ -29,8 +29,8 @@ split_after = []
 font_size = 8.5
 
 [cards.spells.3x5.AitFR-AVT."Linked Glyphs"]
-font_size = 7.5
-split_after = []
+font_size = 7
+split_after = ["such as those who say a certain password."]
 
 [cards.spells.3x5.BMT.Antagonize]
 font_size = 8.5
@@ -580,8 +580,8 @@ split_after = []
 font_size = 8.5
 
 [cards.spells.3x5.PHB."Find Familiar"]
-font_size = 7.5
-split_after = []
+font_size = 7
+split_after = ["spell when you cast it."]
 
 [cards.spells.3x5.PHB."Find Steed"]
 font_size = 7.5
@@ -672,8 +672,8 @@ font_size = 8.5
 font_size = 8.5
 
 [cards.spells.3x5.PHB."Glyph of Warding"]
-font_size = 7.5
-split_after = []
+font_size = 7
+split_after = ["such as those who say a certain password."]
 
 [cards.spells.3x5.PHB.Goodberry]
 font_size = 8.5
