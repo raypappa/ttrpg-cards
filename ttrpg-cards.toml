@@ -6349,7 +6349,7 @@ font_size = 8.5
 
 [cards.spells.mtg.EGW."Dark Star"]
 font_size = 7
-split_after = []
+split_after = ["force damage on a"]
 
 [cards.spells.mtg.EGW."Fortune's Favor"]
 font_size = 7
@@ -6376,7 +6376,7 @@ font_size = 7.5
 
 [cards.spells.mtg.EGW."Ravenous Void"]
 font_size = 7
-split_after = []
+split_after = ["takes 5d20 force damage"]
 
 [cards.spells.mtg.EGW."Reality Break"]
 font_size = 8.5
@@ -6462,7 +6462,7 @@ split_after = ["to the creature that you described,"]
 
 [cards.spells.mtg.PHB."Animal Shapes"]
 font_size = 7
-split_after = []
+split_after = ["creature's normal form to"]
 
 [cards.spells.mtg.PHB."Animate Dead"]
 font_size = 7
@@ -6499,7 +6499,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Astral Projection"]
 font_size = 7
-split_after = []
+split_after = [" As long as the tether remains intact,"]
 
 [cards.spells.mtg.PHB.Augury]
 font_size = 7
@@ -6608,7 +6608,7 @@ split_after = []
 
 [cards.spells.mtg.PHB.Clone]
 font_size = 7
-split_after = []
+split_after = ["The clone is physically"]
 
 [cards.spells.mtg.PHB."Cloud of Daggers"]
 font_size = 8.5
@@ -6805,7 +6805,7 @@ split_after = ["You can specify a simple"]
 
 [cards.spells.mtg.PHB."Dominate Monster"]
 font_size = 7
-split_after = []
+split_after = ["doesn't receive further direction"]
 
 [cards.spells.mtg.PHB."Dominate Person"]
 font_size = 7
@@ -6957,7 +6957,7 @@ split_after = ["it was carrying or holding can't"]
 
 [cards.spells.mtg.PHB.Gate]
 font_size = 7
-split_after = []
+split_after = ["is on a plane other than the one"]
 
 [cards.spells.mtg.PHB.Geas]
 font_size = 7
@@ -7081,7 +7081,7 @@ split_after = []
 
 [cards.spells.mtg.PHB.Imprisonment]
 font_size = 7
-split_after = []
+split_after = ["fine chain of precious metal."]
 
 [cards.spells.mtg.PHB."Incendiary Cloud"]
 font_size = 8
@@ -7326,7 +7326,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Prismatic Wall"]
 font_size = 7
-split_after = []
+split_after = [" The wall consists of seven layers,"]
 
 [cards.spells.mtg.PHB."Produce Flame"]
 font_size = 8.5
@@ -7382,7 +7382,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Resurrection]
 font_size = 7
-split_after = []
+split_after = ["restore life to a creature"]
 
 [cards.spells.mtg.PHB."Reverse Gravity"]
 font_size = 7
@@ -7427,7 +7427,7 @@ split_after = []
 
 [cards.spells.mtg.PHB.Shapechange]
 font_size = 7
-split_after = []
+split_after = ["use any legendary actions"]
 
 [cards.spells.mtg.PHB.Shatter]
 font_size = 8
@@ -7453,7 +7453,7 @@ split_after = ["check against your spell save"]
 
 [cards.spells.mtg.PHB.Simulacrum]
 font_size = 7
-split_after = []
+split_after = ["moveing and acting in"]
 
 [cards.spells.mtg.PHB.Sleep]
 font_size = 7
@@ -7524,7 +7524,7 @@ font_size = 8
 
 [cards.spells.mtg.PHB.Symbol]
 font_size = 7
-split_after = []
+split_after = ["glyphs inscribe on a"]
 
 [cards.spells.mtg.PHB."Tasha's Hideous Laughter"]
 font_size = 8.5
@@ -7537,7 +7537,7 @@ font_size = 8
 
 [cards.spells.mtg.PHB.Teleport]
 font_size = 7
-split_after = []
+split_after = ["place whose location"]
 
 [cards.spells.mtg.PHB."Teleportation Circle"]
 font_size = 7
@@ -7574,7 +7574,7 @@ font_size = 8
 
 [cards.spells.mtg.PHB."True Polymorph"]
 font_size = 7
-split_after = []
+split_after = ["it had before it transformed."]
 
 [cards.spells.mtg.PHB."True Resurrection"]
 font_size = 7
@@ -7588,7 +7588,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Tsunami]
 font_size = 7
-split_after = []
+split_after = ["When the wall"]
 
 [cards.spells.mtg.PHB."Unseen Servant"]
 font_size = 7
@@ -7646,7 +7646,7 @@ split_after = ["behind the wall are deflected upward and automatically miss."]
 
 [cards.spells.mtg.PHB.Wish]
 font_size = 7
-split_after = []
+split_after = ["greater restoration spell."]
 
 [cards.spells.mtg.PHB."Witch Bolt"]
 font_size = 7
@@ -7877,7 +7877,7 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Illusory Dragon"]
 font_size = 7
-split_after = []
+split_after = ["cone must make an"]
 
 [cards.spells.mtg.XGE.Immolation]
 font_size = 8.5
@@ -7918,7 +7918,7 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Mass Polymorph"]
 font_size = 7
-split_after = []
+split_after = ["by temporary hit points"]
 
 [cards.spells.mtg.XGE."Maximilian's Earthen Grasp"]
 font_size = 7
@@ -7934,7 +7934,7 @@ split_after = []
 
 [cards.spells.mtg.XGE."Mighty Fortress"]
 font_size = 7
-split_after = []
+split_after = ["inside the enclosed"]
 
 [cards.spells.mtg.XGE."Mind Spike"]
 font_size = 8
@@ -8015,7 +8015,7 @@ font_size = 8
 
 [cards.spells.mtg.XGE."Temple of the Gods"]
 font_size = 7
-split_after = []
+split_after = ["the temperature is mild."]
 
 [cards.spells.mtg.XGE."Tenser's Transformation"]
 font_size = 7
@@ -8065,7 +8065,7 @@ split_after = ["or smaller creatures or one Large creature."]
 
 [cards.spells.mtg.XGE.Whirlwind]
 font_size = 7
-split_after = []
+split_after = ["creature starts its turn"]
 
 [cards.spells.mtg.XGE."Word of Radiance"]
 font_size = 8.5
