@@ -96,6 +96,11 @@ LAST_VISIBLE_WORDS_JS = """el => {
     document.body.removeChild(testDiv);
 
     var lastVisible = fullText.substring(0, bestFit).trim();
+    // Trim back to the last word boundary so we don't cut mid-word
+    var lastSpace = lastVisible.lastIndexOf(' ');
+    if (lastSpace > 0) {
+        lastVisible = lastVisible.substring(0, lastSpace);
+    }
     return lastVisible.length > 60 ? "..." + lastVisible.slice(-60) : lastVisible;
 }"""
 
