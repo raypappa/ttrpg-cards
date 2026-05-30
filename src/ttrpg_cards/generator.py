@@ -112,9 +112,11 @@ def _split_entries(
         Substring matches against all entry text.  For a ``TextEntry`` the
         text is split at the substring position — everything up through the
         match goes on the current card, and the remainder starts the next
-        card.  For a ``ListEntry`` the matched entry becomes the *last* entry
-        on its card.  Entries are matched in the order given; each string is
-        consumed by the first entry (from the start) that contains it.
+        card.  For a ``ListEntry`` the list is split at the item containing
+        the match — items up through the match go on the current card, and
+        the remaining items start the next card.  Entries are matched in the
+        order given; each string is consumed by the first entry (from the
+        start) that contains it.
     """
     if not forced_split_strings:
         return [entries]
@@ -153,9 +155,12 @@ def _split_entries(
                 groups.append([*preceding, this])
                 start = i + 1
         else:
-            # ListEntry — boundary split (keep entry whole)
-            groups.append([*preceding, this])
-            start = i + 1
+            # ListEntry — split within the list at the matching item
+            _split_list_entry(work, i, s, preceding, groups)
+            start = i
+            remaining.pop(0)
+            i += 1
+            continue
 
         remaining.pop(0)
         i += 1
@@ -164,6 +169,55 @@ def _split_entries(
         groups.append(work[start:])
 
     return groups
+
+
+def _split_list_entry(
+    work: list[Entry],
+    idx: int,
+    split_str: str,
+    preceding: list[Entry],
+    groups: list[list[Entry]],
+) -> None:
+    """Split a ListEntry at the item containing *split_str*.
+
+    Items up through the match go into the current group.  The remainder
+    (partial item text + any trailing items) replaces the entry at *idx*
+    to start the next group.
+    """
+    entry = work[idx]
+    if not isinstance(entry, ListEntry):
+        groups.append([*preceding, entry])
+        return
+
+    # Find which item contains the split string
+    for item_idx, item_text in enumerate(entry.items):
+        if split_str in item_text:
+            pos = item_text.index(split_str) + len(split_str)
+            # Items before this one go on the current card
+            before_items = entry.items[:item_idx]
+            # Split this item
+            before_text = item_text[:pos].rstrip()
+            after_text = item_text[pos:].lstrip()
+            # Build the first group's list entry
+            first_list = before_items + ([before_text] if before_text else [])
+            # Build the remainder list entry
+            after_items = ([after_text] if after_text else []) + entry.items[item_idx + 1 :]
+
+            chunk = list(preceding)
+            if first_list:
+                chunk.append(ListEntry(items=first_list))
+            groups.append(chunk)
+
+            if after_items:
+                work[idx] = ListEntry(items=after_items)
+            else:
+                # No remainder — remove the entry entirely
+                work.pop(idx)
+            return
+
+    # Fallback: split string not found in any single item (shouldn't happen
+    # since _entry_text confirmed it's in the joined text).  Keep whole.
+    groups.append([*preceding, entry])
 
 
 def _would_split(
