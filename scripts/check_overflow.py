@@ -1,26 +1,32 @@
 #!/usr/bin/env python3
 """Check generated card HTML for text overflow using Playwright.
 
-Loads browser-ready HTML produced by the main ttrpg-cards pipeline,
-renders it in Chromium, and checks every card's .entries element for
-overflow using the standard clientWidth/scrollWidth technique.
+Either loads existing browser-ready HTML produced by the main ttrpg-cards
+pipeline, or generates HTML on the fly via the project's own generators.
+Renders in Chromium and checks every card's .entries element for overflow.
 
 Usage:
-    # Generate HTML first:
-    uv run ttrpg-cards spells --source PHB --class Wizard
-    # Then check:
+    # Check an existing HTML file:
     uv run scripts/check_overflow.py cards/spells_phb.html
 
-    # Or pass the PDF path (script finds the sibling .html):
+    # Check sibling HTML of a PDF:
     uv run scripts/check_overflow.py cards/spells_phb.pdf
 
-    # Or pass a directory to check all HTML files:
+    # Check all HTML files in a directory:
     uv run scripts/check_overflow.py cards/
+
+    # Generate and check on the fly (uses the project's own generators):
+    uv run scripts/check_overflow.py --generate spells --source PHB --class Wizard
+    uv run scripts/check_overflow.py --generate feats --source PHB
+    uv run scripts/check_overflow.py --generate class-features --class Fighter
+    uv run scripts/check_overflow.py --generate racial-features --race Elf
 """
 
 from __future__ import annotations
 
+import re
 import sys
+import tempfile
 from pathlib import Path
 
 import click
@@ -35,37 +41,18 @@ OVERFLOW_CHECK_JS = """el => {
     return isOverflowing;
 }"""
 
-OVERFLOW_TEXT_JS = """el => {
-    // Find which child elements extend past the visible area.
-    var containerRect = el.getBoundingClientRect();
-    var containerBottom = containerRect.bottom;
-    var overflowParts = [];
-    var children = el.querySelectorAll('p, li');
-    for (var i = 0; i < children.length; i++) {
-        var childRect = children[i].getBoundingClientRect();
-        if (childRect.bottom > containerBottom + 1) {  // 1px tolerance
-            overflowParts.push(children[i].textContent.trim());
-        }
-    }
-    return overflowParts;
-}"""
-
 LAST_VISIBLE_WORDS_JS = """el => {
     var containerRect = el.getBoundingClientRect();
     var containerHeight = containerRect.height;
     var containerWidth = containerRect.width;
 
-    // Temporarily make overflow visible so we can measure full content height
     var origOverflow = el.style.overflow;
     el.style.overflow = 'visible';
     var fullHeight = el.scrollHeight;
     el.style.overflow = origOverflow;
 
-    // If content barely overflows, return empty (nothing meaningful cut)
     if (fullHeight <= containerHeight + 2) return "";
 
-    // Binary search on text content to find the cutoff point.
-    // Use a hidden test div with the same styles.
     var fullText = el.textContent;
     var testDiv = document.createElement('div');
     var cs = window.getComputedStyle(el);
@@ -96,7 +83,6 @@ LAST_VISIBLE_WORDS_JS = """el => {
     document.body.removeChild(testDiv);
 
     var lastVisible = fullText.substring(0, bestFit).trim();
-    // Trim back to the last word boundary so we don't cut mid-word
     var lastSpace = lastVisible.lastIndexOf(' ');
     if (lastSpace > 0) {
         lastVisible = lastVisible.substring(0, lastSpace);
@@ -122,6 +108,81 @@ def _resolve_html_path(input_path: str) -> list[Path]:
     sys.exit(1)
 
 
+def _patch_fonts_for_browser(html: str) -> str:
+    """Replace file:// font paths with the remote URL version for browser rendering."""
+    from ttrpg_cards.renderer.styles import font_css  # noqa: PLC0415
+
+    url_css = font_css(for_html=True)
+    result = re.sub(r"@font-face\s*\{[^}]*?\}\s*", "", html, flags=re.DOTALL)
+    return result.replace("<style>", "<style>" + url_css, 1)
+
+
+def _generate_html(
+    card_type: str,
+    size: str,
+    source: str | None = None,
+    spell_class: str | None = None,
+    class_name: str | None = None,
+    race_name: str | None = None,
+    font_size: float | None = None,
+) -> Path:
+    """Generate HTML via the project's own generators. Returns path to temp HTML file."""
+    from ttrpg_cards.models import CardSize  # noqa: PLC0415
+
+    card_size = CardSize(size)
+    tmpdir = Path(tempfile.mkdtemp(prefix="ttrpg_overflow_"))
+
+    if card_type == "spells":
+        from ttrpg_cards.generator import generate_spells  # noqa: PLC0415
+
+        generate_spells(
+            output_dir=str(tmpdir),
+            size=card_size,
+            source=source,
+            spell_class=spell_class,
+            cli_font_size=font_size,
+        )
+    elif card_type == "feats":
+        from ttrpg_cards.generator import generate_feats  # noqa: PLC0415
+
+        generate_feats(
+            output_dir=str(tmpdir),
+            size=card_size,
+            source=source,
+            cli_font_size=font_size,
+        )
+    elif card_type == "class-features":
+        from ttrpg_cards.generator import generate_class_features  # noqa: PLC0415
+
+        generate_class_features(
+            output_dir=str(tmpdir),
+            size=card_size,
+            source=source,
+            class_name=class_name,
+            cli_font_size=font_size,
+        )
+    elif card_type == "racial-features":
+        from ttrpg_cards.generator import generate_racial_features  # noqa: PLC0415
+
+        generate_racial_features(
+            output_dir=str(tmpdir),
+            size=card_size,
+            source=source,
+            race_name=race_name,
+            cli_font_size=font_size,
+        )
+    else:
+        click.echo(f"Unknown card type: {card_type}", err=True)
+        sys.exit(1)
+
+    html_files = sorted(tmpdir.glob("*.html"))
+    if not html_files:
+        click.echo("No HTML generated. Check your filters.", err=True)
+        sys.exit(1)
+
+    return html_files[0]
+
+
 def _extract_card_title(card_el: object) -> str:
     """Extract the title text from a card element."""
     title_el = card_el.query_selector(".title-text")  # ty: ignore[unresolved-attribute]
@@ -129,7 +190,31 @@ def _extract_card_title(card_el: object) -> str:
 
 
 @click.command()  # type: ignore[misc]
-@click.argument("input_path", type=click.Path(exists=True))
+@click.argument("input_path", type=click.Path(exists=True), required=False)
+@click.option(
+    "--generate",
+    "generate_type",
+    type=click.Choice(["spells", "feats", "class-features", "racial-features"]),
+    help="Generate HTML on the fly using the project's own generators",
+)
+@click.option(
+    "-s",
+    "--size",
+    "card_size",
+    type=click.Choice(["mtg", "3x5"]),
+    default="mtg",
+    help="Card size for generation (default: mtg)",
+)
+@click.option("--source", type=str, default=None, help="Filter by source (e.g. PHB)")
+@click.option("--class", "spell_class", type=str, default=None, help="Filter by spell class")
+@click.option("--class-name", type=str, default=None, help="Filter by class name (class-features)")
+@click.option("--race", type=str, default=None, help="Filter by race name (racial-features)")
+@click.option(
+    "--font-size",
+    type=float,
+    default=None,
+    help="Font size override for generation (pt)",
+)
 @click.option(
     "--headful",
     is_flag=True,
@@ -141,7 +226,14 @@ def _extract_card_title(card_el: object) -> str:
     help="Keep the browser open at the end until Enter is pressed",
 )
 def main(
-    input_path: str,
+    input_path: str | None,
+    generate_type: str | None,
+    card_size: str,
+    source: str | None,
+    spell_class: str | None,
+    class_name: str | None,
+    race: str | None,
+    font_size: float | None,
     headful: bool,
     pause: bool,
 ) -> None:
@@ -151,10 +243,37 @@ def main(
     # --pause implies --headful
     headful = headful or pause
 
-    html_files = _resolve_html_path(input_path)
-    if not html_files:
-        click.echo("No HTML files found.")
-        sys.exit(0)
+    generated_tmp: Path | None = None
+    if generate_type:
+        click.echo(f"Generating HTML for {generate_type} ({card_size})...")
+        generated_tmp = _generate_html(
+            card_type=generate_type,
+            size=card_size,
+            source=source,
+            spell_class=spell_class,
+            class_name=class_name,
+            race_name=race,
+            font_size=font_size,
+        )
+        html = generated_tmp.read_text(encoding="utf-8")
+        html = _patch_fonts_for_browser(html)
+        generated_tmp.write_text(html, encoding="utf-8")
+        html_files: list[Path] = [generated_tmp]
+        click.echo(f"Generated {generated_tmp.name}.")
+    elif input_path:
+        html_files = _resolve_html_path(input_path)
+        if not html_files:
+            click.echo("No HTML files found.")
+            sys.exit(0)
+        # Patch fonts for browser rendering (saved HTML has @font-face stripped)
+        for hf in html_files:
+            html = hf.read_text(encoding="utf-8")
+            patched = _patch_fonts_for_browser(html)
+            if patched != html:
+                hf.write_text(patched, encoding="utf-8")
+    else:
+        click.echo("Error: provide an INPUT_PATH or use --generate.", err=True)
+        sys.exit(1)
 
     click.echo(f"Checking {len(html_files)} HTML file(s)...")
 
@@ -207,6 +326,10 @@ def main(
             input()
 
         browser.close()
+
+    # Cleanup temp file if generated
+    if generated_tmp:
+        generated_tmp.parent.rmdir()
 
     click.echo("")
     if total_overflow:
