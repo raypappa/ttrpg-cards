@@ -128,7 +128,7 @@ def _extract_card_title(card_el: object) -> str:
 @click.option(
     "--headful",
     is_flag=True,
-    help="Show the browser window (useful for debugging)",
+    help="Show the browser window (implied by --pause)",
 )
 @click.option(
     "--pause",
@@ -142,6 +142,9 @@ def main(
 ) -> None:
     """Check card HTML for text overflow using a headless browser."""
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
+
+    # --pause implies --headful
+    headful = headful or pause
 
     html_files = _resolve_html_path(input_path)
     if not html_files:
