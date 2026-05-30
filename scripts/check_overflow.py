@@ -50,6 +50,55 @@ OVERFLOW_TEXT_JS = """el => {
     return overflowParts;
 }"""
 
+LAST_VISIBLE_WORDS_JS = """el => {
+    var containerRect = el.getBoundingClientRect();
+    var containerHeight = containerRect.height;
+    var containerWidth = containerRect.width;
+
+    // Temporarily make overflow visible so we can measure full content height
+    var origOverflow = el.style.overflow;
+    el.style.overflow = 'visible';
+    var fullHeight = el.scrollHeight;
+    el.style.overflow = origOverflow;
+
+    // If content barely overflows, return empty (nothing meaningful cut)
+    if (fullHeight <= containerHeight + 2) return "";
+
+    // Binary search on text content to find the cutoff point.
+    // Use a hidden test div with the same styles.
+    var fullText = el.textContent;
+    var testDiv = document.createElement('div');
+    var cs = window.getComputedStyle(el);
+    testDiv.style.cssText = 'position:absolute;visibility:hidden;overflow:visible;'
+        + 'width:' + containerWidth + 'px;'
+        + 'font-family:' + cs.fontFamily + ';'
+        + 'font-size:' + cs.fontSize + ';'
+        + 'line-height:' + cs.lineHeight + ';'
+        + 'padding:' + cs.padding + ';'
+        + 'box-sizing:' + cs.boxSizing + ';'
+        + 'word-wrap:' + cs.wordWrap + ';'
+        + 'overflow-wrap:' + cs.overflowWrap + ';'
+        + 'hyphens:' + cs.hyphens + ';';
+    document.body.appendChild(testDiv);
+
+    var low = 0, high = fullText.length, bestFit = 0;
+    while (low <= high) {
+        var mid = Math.floor((low + high) / 2);
+        testDiv.textContent = fullText.substring(0, mid);
+        if (testDiv.scrollHeight <= containerHeight) {
+            bestFit = mid;
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    document.body.removeChild(testDiv);
+
+    var lastVisible = fullText.substring(0, bestFit).trim();
+    return lastVisible.length > 60 ? "..." + lastVisible.slice(-60) : lastVisible;
+}"""
+
 
 def _resolve_html_path(input_path: str) -> list[Path]:
     """Resolve input to a list of HTML files to check."""
@@ -125,12 +174,12 @@ def main(
                 if is_overflowing:
                     card_el = entries_el.query_selector("xpath=ancestor::div[@class='card']")
                     title = _extract_card_title(card_el) if card_el else f"card #{idx}"
-                    overflow_text = entries_el.evaluate(OVERFLOW_TEXT_JS)
+                    last_visible = entries_el.evaluate(LAST_VISIBLE_WORDS_JS)
                     overflow_results.append(
                         {
                             "index": idx,
                             "title": title,
-                            "overflow_text": overflow_text,
+                            "last_visible": last_visible,
                         }
                     )
 
@@ -139,8 +188,9 @@ def main(
                 click.echo(f"OVERFLOW: {len(overflow_results)} of {card_count} cards:")
                 for result in overflow_results:
                     click.echo(f'  #{result["index"] + 1}: "{result["title"]}"')
-                    for snippet in result.get("overflow_text", []):
-                        click.echo(f"      ...{snippet}")
+                    last_vis = result.get("last_visible", "")
+                    if last_vis:
+                        click.echo(f'      ends at: "{last_vis}"')
             else:
                 click.echo(f"OK — all {card_count} cards fit.")
 
