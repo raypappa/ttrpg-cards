@@ -147,6 +147,7 @@ def _generate_html(
             source=source,
             spell_class=spell_class,
             cli_font_size=font_size,
+            write_pdf=False,
         )
     elif card_type == "feats":
         from ttrpg_cards.generator import generate_feats  # noqa: PLC0415
@@ -156,6 +157,7 @@ def _generate_html(
             size=card_size,
             source=source,
             cli_font_size=font_size,
+            write_pdf=False,
         )
     elif card_type == "class-features":
         from ttrpg_cards.generator import generate_class_features  # noqa: PLC0415
@@ -166,6 +168,7 @@ def _generate_html(
             source=source,
             class_name=class_name,
             cli_font_size=font_size,
+            write_pdf=False,
         )
     elif card_type == "racial-features":
         from ttrpg_cards.generator import generate_racial_features  # noqa: PLC0415
@@ -176,6 +179,7 @@ def _generate_html(
             source=source,
             race_name=race_name,
             cli_font_size=font_size,
+            write_pdf=False,
         )
     else:
         click.echo(f"Unknown card type: {card_type}", err=True)
