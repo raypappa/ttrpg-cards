@@ -53,51 +53,83 @@ LAST_VISIBLE_WORDS_JS = """el => {
 
     if (containerScrollHeight <= containerHeight + 2) return "";
 
-    // Scroll element into view so caretPositionFromPoint works reliably
+    // Scroll element into viewport so getClientRects works reliably
     el.scrollIntoView({block: 'start'});
 
+    // Re-capture rect AFTER scroll
     var containerRect = el.getBoundingClientRect();
-    var x = containerRect.left + containerRect.width / 2;
-    var y = containerRect.top + containerHeight - 1;
+    var containerBottom = containerRect.top + containerHeight;
 
-    // Probe from the bottom edge upward to find the last visible character
-    var pos = null;
-    for (var dy = 0; dy >= -10; dy -= 2) {
-        pos = document.caretPositionFromPoint(x, y + dy);
-        if (pos && pos.offsetNode.nodeType === 3) {
-            break;
-        }
-        pos = null;
-    }
-
-    if (!pos) return "";
-
-    // Count characters before the caret position by walking all text nodes
-    var fullText = el.textContent;
-    var charCount = 0;
+    // Collect all text nodes and build a global character index
+    var textNodes = [];
+    var charMap = [];  // [{node, charIdx, global}]
+    var globalIdx = 0;
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
-    var currentNode;
-    while (currentNode = walker.nextNode()) {
-        if (currentNode === pos.offsetNode) {
-            charCount += pos.offset;
-            break;
-        }
-        charCount += currentNode.textContent.length;
-    }
-
-    var lastVisible = fullText.substring(0, charCount).trim();
-
-    // Snap to word boundary if we cut mid-word
-    if (lastVisible.length > 0 && charCount < fullText.length && fullText[charCount] !== ' ') {
-        var lastSpace = lastVisible.lastIndexOf(' ');
-        if (lastSpace > 0) {
-            lastVisible = lastVisible.substring(0, lastSpace);
+    var node;
+    while (node = walker.nextNode()) {
+        if (node.textContent.trim().length > 0) {
+            var text = node.textContent;
+            textNodes.push(node);
+            for (var j = 0; j < text.length; j++) {
+                charMap.push({node: node, charIdx: j, global: globalIdx});
+                globalIdx++;
+            }
         }
     }
 
-    // Return tail of last visible text (up to ~60 chars, word-aligned)
-    if (lastVisible.length > 60) {
-        var tail = lastVisible.slice(-60);
+    if (charMap.length === 0) return "";
+
+    // Binary search for the last FULLY visible character
+    // A character is fully visible only if its bottom edge is within the container
+    var lo = 0, hi = charMap.length - 1;
+    var lastVisibleGlobal = -1;
+
+    function isCharFullyVisible(gIdx) {
+        var info = charMap[gIdx];
+        var range = document.createRange();
+        range.setStart(info.node, info.charIdx);
+        range.setEnd(info.node, info.charIdx + 1);
+        var rects = range.getClientRects();
+        if (rects.length === 0) return false;
+        for (var r = 0; r < rects.length; r++) {
+            if (rects[r].bottom <= containerBottom) return true;
+        }
+        return false;
+    }
+
+    // First check if the last character is fully visible
+    if (isCharFullyVisible(hi)) {
+        lastVisibleGlobal = hi;
+    } else {
+        // Binary search for the boundary
+        while (lo <= hi) {
+            var mid = Math.floor((lo + hi) / 2);
+            if (isCharFullyVisible(mid)) {
+                lastVisibleGlobal = mid;
+                lo = mid + 1;
+            } else {
+                hi = mid - 1;
+            }
+        }
+    }
+
+    if (lastVisibleGlobal < 0) return "";
+
+    // Extract text up to lastVisibleGlobal, snap to word boundary
+    var fullText = el.textContent;
+    var cutoff = lastVisibleGlobal;
+
+    // Snap to word boundary: if next char is not a space, back up to last space
+    if (cutoff < fullText.length && fullText[cutoff] !== ' ' && fullText[cutoff] !== '\\n') {
+        var lastSpace = fullText.lastIndexOf(' ', cutoff);
+        if (lastSpace > 0) cutoff = lastSpace;
+    }
+
+    var lastVisible = fullText.substring(0, cutoff).trim();
+
+    // Return tail of last visible text (up to ~80 chars, word-aligned)
+    if (lastVisible.length > 80) {
+        var tail = lastVisible.slice(-80);
         var firstSpace = tail.indexOf(' ');
         if (firstSpace > 0) {
             return tail.substring(firstSpace);
