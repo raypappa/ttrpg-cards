@@ -6388,7 +6388,7 @@ font_size = 8.5
 font_size = 7
 
 [cards.spells.mtg.PHB."Color Spray"]
-font_size = 8.5
+font_size = 7
 
 [cards.spells.mtg.PHB.Command]
 font_size = 7

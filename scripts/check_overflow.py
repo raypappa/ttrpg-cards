@@ -48,51 +48,54 @@ OVERFLOW_CHECK_JS = """el => {
 }"""
 
 LAST_VISIBLE_WORDS_JS = """el => {
+    var containerHeight = el.clientHeight;
+    var containerScrollHeight = el.scrollHeight;
+
+    if (containerScrollHeight <= containerHeight + 2) return "";
+
+    // Scroll element into view so caretPositionFromPoint works reliably
+    el.scrollIntoView({block: 'start'});
+
     var containerRect = el.getBoundingClientRect();
-    var containerHeight = containerRect.height;
-    var containerWidth = containerRect.width;
+    var x = containerRect.left + containerRect.width / 2;
+    var y = containerRect.top + containerHeight - 1;
 
-    var origOverflow = el.style.overflow;
-    el.style.overflow = 'visible';
-    var fullHeight = el.scrollHeight;
-    el.style.overflow = origOverflow;
+    // Probe from the bottom edge upward to find the last visible character
+    var pos = null;
+    for (var dy = 0; dy >= -10; dy -= 2) {
+        pos = document.caretPositionFromPoint(x, y + dy);
+        if (pos && pos.offsetNode.nodeType === 3) {
+            break;
+        }
+        pos = null;
+    }
 
-    if (fullHeight <= containerHeight + 2) return "";
+    if (!pos) return "";
 
+    // Count characters before the caret position by walking all text nodes
     var fullText = el.textContent;
-    var testDiv = document.createElement('div');
-    var cs = window.getComputedStyle(el);
-    testDiv.style.cssText = 'position:absolute;visibility:hidden;overflow:visible;'
-        + 'width:' + containerWidth + 'px;'
-        + 'font-family:' + cs.fontFamily + ';'
-        + 'font-size:' + cs.fontSize + ';'
-        + 'line-height:' + cs.lineHeight + ';'
-        + 'padding:' + cs.padding + ';'
-        + 'box-sizing:' + cs.boxSizing + ';'
-        + 'word-wrap:' + cs.wordWrap + ';'
-        + 'overflow-wrap:' + cs.overflowWrap + ';'
-        + 'hyphens:' + cs.hyphens + ';';
-    document.body.appendChild(testDiv);
+    var charCount = 0;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var currentNode;
+    while (currentNode = walker.nextNode()) {
+        if (currentNode === pos.offsetNode) {
+            charCount += pos.offset;
+            break;
+        }
+        charCount += currentNode.textContent.length;
+    }
 
-    var low = 0, high = fullText.length, bestFit = 0;
-    while (low <= high) {
-        var mid = Math.floor((low + high) / 2);
-        testDiv.textContent = fullText.substring(0, mid);
-        if (testDiv.scrollHeight <= containerHeight) {
-            bestFit = mid;
-            low = mid + 1;
-        } else {
-            high = mid - 1;
+    var lastVisible = fullText.substring(0, charCount).trim();
+
+    // Snap to word boundary if we cut mid-word
+    if (lastVisible.length > 0 && charCount < fullText.length && fullText[charCount] !== ' ') {
+        var lastSpace = lastVisible.lastIndexOf(' ');
+        if (lastSpace > 0) {
+            lastVisible = lastVisible.substring(0, lastSpace);
         }
     }
 
-    document.body.removeChild(testDiv);
-
-    var lastVisible = fullText.substring(0, bestFit).trim();
-    var lastSpace = lastVisible.lastIndexOf(' ');
-    if (lastSpace > 0) {
-        lastVisible = lastVisible.substring(0, lastSpace);
-    }
+    // Return tail of last visible text (up to ~60 chars, word-aligned)
     if (lastVisible.length > 60) {
         var tail = lastVisible.slice(-60);
         var firstSpace = tail.indexOf(' ');
