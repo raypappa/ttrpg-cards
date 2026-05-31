@@ -1573,6 +1573,1581 @@ font_size = 8.5
 [cards.spells.3x5.XGE."Zephyr Strike"]
 font_size = 8.5
 
+[cards.spells.mtg.AAG."Air Bubble"]
+font_size = 8.5
+
+[cards.spells.mtg.AAG."Create Spelljamming Helm"]
+font_size = 8.5
+
+[cards.spells.mtg.AI."Distort Value"]
+font_size = 7
+
+[cards.spells.mtg.AI."Fast Friends"]
+font_size = 7
+
+[cards.spells.mtg.AI."Gift of Gab"]
+font_size = 7.5
+
+[cards.spells.mtg.AI."Incite Greed"]
+font_size = 7.5
+
+[cards.spells.mtg.AI."Jim's Glowing Coin"]
+font_size = 8.5
+
+[cards.spells.mtg.AI."Jim's Magic Missile"]
+font_size = 7
+
+[cards.spells.mtg.AI."Motivational Speech"]
+font_size = 8
+
+[cards.spells.mtg.AitFR-AVT."Linked Glyphs"]
+font_size = 7
+
+[cards.spells.mtg.BMT.Antagonize]
+font_size = 7
+
+[cards.spells.mtg.BMT."Spirit of Death"]
+font_size = 7
+
+[cards.spells.mtg.BMT."Spray of Cards"]
+font_size = 8.5
+
+[cards.spells.mtg.EGW."Dark Star"]
+font_size = 7
+
+[cards.spells.mtg.EGW."Fortune's Favor"]
+font_size = 7
+
+[cards.spells.mtg.EGW."Gift of Alacrity"]
+font_size = 8.5
+
+[cards.spells.mtg.EGW."Gravity Fissure"]
+font_size = 8
+
+[cards.spells.mtg.EGW."Gravity Sinkhole"]
+font_size = 8
+
+[cards.spells.mtg.EGW."Immovable Object"]
+font_size = 7
+
+[cards.spells.mtg.EGW."Magnify Gravity"]
+font_size = 7.5
+
+[cards.spells.mtg.EGW."Pulse Wave"]
+font_size = 7.5
+
+[cards.spells.mtg.EGW."Ravenous Void"]
+font_size = 7
+
+[cards.spells.mtg.EGW."Reality Break"]
+font_size = 8.5
+
+[cards.spells.mtg.EGW."Sapping Sting"]
+font_size = 8.5
+
+[cards.spells.mtg.EGW."Temporal Shunt"]
+font_size = 8.5
+
+[cards.spells.mtg.EGW."Tether Essence"]
+font_size = 8
+
+[cards.spells.mtg.EGW."Time Ravage"]
+font_size = 8
+
+[cards.spells.mtg.EGW.Wristpocket]
+font_size = 8.5
+
+[cards.spells.mtg.FTD."Ashardalon's Stride"]
+font_size = 8.5
+
+[cards.spells.mtg.FTD."Draconic Transformation"]
+font_size = 8.5
+
+[cards.spells.mtg.FTD."Fizban's Platinum Shield"]
+font_size = 8.5
+
+[cards.spells.mtg.FTD."Nathair's Mischief"]
+font_size = 8.5
+
+[cards.spells.mtg.FTD."Raulothim's Psychic Lance"]
+font_size = 7.5
+
+[cards.spells.mtg.FTD."Rime's Binding Ice"]
+font_size = 8.5
+
+[cards.spells.mtg.FTD."Summon Draconic Spirit"]
+font_size = 7
+
+[cards.spells.mtg.GGR."Encode Thoughts"]
+font_size = 7
+
+[cards.spells.mtg.IDRotF."Create Magen"]
+font_size = 7
+
+[cards.spells.mtg.IDRotF."Frost Fingers"]
+font_size = 8.5
+
+[cards.spells.mtg.LLK."Flock of Familiars"]
+font_size = 7
+
+[cards.spells.mtg.LLK."Galder's Speedy Courier"]
+font_size = 7
+
+[cards.spells.mtg.LLK."Galder's Tower"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Acid Splash"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Aid]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Alarm]
+font_size = 8
+
+[cards.spells.mtg.PHB."Alter Self"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Animal Friendship"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Animal Messenger"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Animal Shapes"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Animate Dead"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Animate Objects"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Antilife Shell"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Antimagic Field"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Antipathy/Sympathy"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Arcane Eye"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Arcane Gate"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Arcane Lock"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Armor of Agathys"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Arms of Hadar"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Astral Projection"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Augury]
+font_size = 7
+
+[cards.spells.mtg.PHB."Aura of Life"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Aura of Purity"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Aura of Vitality"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Awaken]
+font_size = 7
+
+[cards.spells.mtg.PHB.Bane]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Banishing Smite"]
+font_size = 8
+
+[cards.spells.mtg.PHB.Banishment]
+font_size = 7
+
+[cards.spells.mtg.PHB.Barkskin]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Beacon of Hope"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Beast Sense"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Bestow Curse"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Bigby's Hand"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Blade Barrier"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Blade Ward"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Bless]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Blight]
+font_size = 7
+
+[cards.spells.mtg.PHB."Blinding Smite"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Blindness/Deafness"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Blink]
+font_size = 7
+
+[cards.spells.mtg.PHB.Blur]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Branding Smite"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Burning Hands"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Call Lightning"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Calm Emotions"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Chain Lightning"]
+font_size = 7.5
+
+[cards.spells.mtg.PHB."Charm Person"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Chill Touch"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Chromatic Orb"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Circle of Death"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Circle of Power"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Clairvoyance]
+font_size = 7
+
+[cards.spells.mtg.PHB.Clone]
+font_size = 7
+
+[cards.spells.mtg.PHB."Cloud of Daggers"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Cloudkill]
+font_size = 7
+
+[cards.spells.mtg.PHB."Color Spray"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Command]
+font_size = 7
+
+[cards.spells.mtg.PHB.Commune]
+font_size = 7
+
+[cards.spells.mtg.PHB."Commune with Nature"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Compelled Duel"]
+font_size = 7.5
+
+[cards.spells.mtg.PHB."Comprehend Languages"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Compulsion]
+font_size = 7.5
+
+[cards.spells.mtg.PHB."Cone of Cold"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Confusion]
+font_size = 7
+
+[cards.spells.mtg.PHB."Conjure Animals"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Conjure Barrage"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Conjure Celestial"]
+font_size = 7.5
+
+[cards.spells.mtg.PHB."Conjure Elemental"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Conjure Fey"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Conjure Minor Elementals"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Conjure Volley"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Conjure Woodland Beings"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Contact Other Plane"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Contagion]
+font_size = 8
+
+[cards.spells.mtg.PHB.Contingency]
+font_size = 7
+
+[cards.spells.mtg.PHB."Continual Flame"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Control Water"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Control Weather"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Cordon of Arrows"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Counterspell]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Create Food and Water"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Create Undead"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Create or Destroy Water"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Creation]
+font_size = 7
+
+[cards.spells.mtg.PHB."Crown of Madness"]
+font_size = 7.5
+
+[cards.spells.mtg.PHB."Crusader's Mantle"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Cure Wounds"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Dancing Lights"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Darkness]
+font_size = 7
+
+[cards.spells.mtg.PHB.Darkvision]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Daylight]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Death Ward"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Delayed Blast Fireball"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Demiplane]
+font_size = 7
+
+[cards.spells.mtg.PHB."Destructive Wave"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Detect Evil and Good"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Detect Magic"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Detect Poison and Disease"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Detect Thoughts"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Dimension Door"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Disguise Self"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Disintegrate]
+font_size = 7
+
+[cards.spells.mtg.PHB."Dispel Evil and Good"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Dispel Magic"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Dissonant Whispers"]
+font_size = 8
+
+[cards.spells.mtg.PHB.Divination]
+font_size = 7
+
+[cards.spells.mtg.PHB."Divine Favor"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Divine Word"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Dominate Beast"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Dominate Monster"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Dominate Person"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Drawmij's Instant Summons"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Dream]
+font_size = 7
+
+[cards.spells.mtg.PHB.Druidcraft]
+font_size = 7.5
+
+[cards.spells.mtg.PHB.Earthquake]
+font_size = 7
+
+[cards.spells.mtg.PHB."Eldritch Blast"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Elemental Weapon"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Enhance Ability"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Enlarge/Reduce"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Ensnaring Strike"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Entangle]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Enthrall]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Etherealness]
+font_size = 7
+
+[cards.spells.mtg.PHB."Evard's Black Tentacles"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Expeditious Retreat"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Eyebite]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Fabricate]
+font_size = 7
+
+[cards.spells.mtg.PHB."Faerie Fire"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."False Life"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Fear]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Feather Fall"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Feeblemind]
+font_size = 7
+
+[cards.spells.mtg.PHB."Feign Death"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Find Familiar"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Find Steed"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Find Traps"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Find the Path"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Finger of Death"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Fire Bolt"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Fire Shield"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Fire Storm"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Fireball]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Flame Blade"]
+font_size = 7.5
+
+[cards.spells.mtg.PHB."Flame Strike"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Flaming Sphere"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Flesh to Stone"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Fly]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Fog Cloud"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Forbiddance]
+font_size = 7
+
+[cards.spells.mtg.PHB.Forcecage]
+font_size = 7
+
+[cards.spells.mtg.PHB.Foresight]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Freedom of Movement"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Friends]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Gaseous Form"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Gate]
+font_size = 7
+
+[cards.spells.mtg.PHB.Geas]
+font_size = 7
+
+[cards.spells.mtg.PHB."Gentle Repose"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Giant Insect"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Glibness]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Globe of Invulnerability"]
+font_size = 7.5
+
+[cards.spells.mtg.PHB."Glyph of Warding"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Goodberry]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Grasping Vine"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Grease]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Greater Invisibility"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Greater Restoration"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Guardian of Faith"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Guards and Wards"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Guidance]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Guiding Bolt"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Gust of Wind"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Hail of Thorns"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Hallow]
+font_size = 7
+
+[cards.spells.mtg.PHB."Hallucinatory Terrain"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Harm]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Haste]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Heal]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Healing Word"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Heat Metal"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Hellish Rebuke"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Heroes' Feast"]
+font_size = 8
+
+[cards.spells.mtg.PHB.Heroism]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Hex]
+font_size = 7
+
+[cards.spells.mtg.PHB."Hold Monster"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Hold Person"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Holy Aura"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Hunger of Hadar"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Hunter's Mark"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Hypnotic Pattern"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Ice Storm"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Identify]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Illusory Script"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Imprisonment]
+font_size = 7
+
+[cards.spells.mtg.PHB."Incendiary Cloud"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Inflict Wounds"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Insect Plague"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Invisibility]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Jump]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Knock]
+font_size = 8
+
+[cards.spells.mtg.PHB."Legend Lore"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Leomund's Secret Chest"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Leomund's Tiny Hut"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Lesser Restoration"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Levitate]
+font_size = 7
+
+[cards.spells.mtg.PHB.Light]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Lightning Arrow"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Lightning Bolt"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Locate Animals or Plants"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Locate Creature"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Locate Object"]
+font_size = 8
+
+[cards.spells.mtg.PHB.Longstrider]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Mage Armor"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Mage Hand"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Magic Circle"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Magic Jar"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Magic Missile"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Magic Mouth"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Magic Weapon"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Major Image"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Mass Cure Wounds"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Mass Heal"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Mass Healing Word"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Mass Suggestion"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Maze]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Meld into Stone"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Melf's Acid Arrow"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Mending]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Message]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Meteor Swarm"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Mind Blank"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Minor Illusion"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Mirage Arcane"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Mirror Image"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Mislead]
+font_size = 8
+
+[cards.spells.mtg.PHB."Misty Step"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Modify Memory"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Moonbeam]
+font_size = 7
+
+[cards.spells.mtg.PHB."Mordenkainen's Faithful Hound"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Mordenkainen's Magnificent Mansion"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Mordenkainen's Private Sanctum"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Mordenkainen's Sword"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Move Earth"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Nondetection]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Nystul's Magic Aura"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Otiluke's Freezing Sphere"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Otiluke's Resilient Sphere"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Otto's Irresistible Dance"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Pass without Trace"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Passwall]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Phantasmal Force"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Phantasmal Killer"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Phantom Steed"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Planar Ally"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Planar Binding"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Plane Shift"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Plant Growth"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Poison Spray"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Polymorph]
+font_size = 7
+
+[cards.spells.mtg.PHB."Power Word Heal"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Power Word Kill"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Power Word Stun"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Prayer of Healing"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Prestidigitation]
+font_size = 7
+
+[cards.spells.mtg.PHB."Prismatic Spray"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Prismatic Wall"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Produce Flame"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Programmed Illusion"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Project Image"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Protection from Energy"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Protection from Evil and Good"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Protection from Poison"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Purify Food and Drink"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Raise Dead"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Rary's Telepathic Bond"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Ray of Enfeeblement"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Ray of Frost"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Ray of Sickness"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Regenerate]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Reincarnate]
+font_size = 7
+
+[cards.spells.mtg.PHB."Remove Curse"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Resistance]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Resurrection]
+font_size = 7
+
+[cards.spells.mtg.PHB."Reverse Gravity"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Revivify]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Rope Trick"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Sacred Flame"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Sanctuary]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Scorching Ray"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Scrying]
+font_size = 7
+
+[cards.spells.mtg.PHB."Searing Smite"]
+font_size = 7
+
+[cards.spells.mtg.PHB."See Invisibility"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Seeming]
+font_size = 7
+
+[cards.spells.mtg.PHB.Sending]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Sequester]
+font_size = 7
+
+[cards.spells.mtg.PHB.Shapechange]
+font_size = 7
+
+[cards.spells.mtg.PHB.Shatter]
+font_size = 8
+
+[cards.spells.mtg.PHB.Shield]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Shield of Faith"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Shillelagh]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Shocking Grasp"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Silence]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Silent Image"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Simulacrum]
+font_size = 7
+
+[cards.spells.mtg.PHB.Sleep]
+font_size = 7
+
+[cards.spells.mtg.PHB."Sleet Storm"]
+font_size = 8
+
+[cards.spells.mtg.PHB.Slow]
+font_size = 7
+
+[cards.spells.mtg.PHB."Spare the Dying"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Speak with Animals"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Speak with Dead"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Speak with Plants"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Spider Climb"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Spike Growth"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Spirit Guardians"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Spiritual Weapon"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Staggering Smite"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Stinking Cloud"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Stone Shape"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Stoneskin]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Storm of Vengeance"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Suggestion]
+font_size = 7
+
+[cards.spells.mtg.PHB.Sunbeam]
+font_size = 8
+
+[cards.spells.mtg.PHB.Sunburst]
+font_size = 8
+
+[cards.spells.mtg.PHB."Swift Quiver"]
+font_size = 8
+
+[cards.spells.mtg.PHB.Symbol]
+font_size = 7
+
+[cards.spells.mtg.PHB."Tasha's Hideous Laughter"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Telekinesis]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Telepathy]
+font_size = 8
+
+[cards.spells.mtg.PHB.Teleport]
+font_size = 7
+
+[cards.spells.mtg.PHB."Teleportation Circle"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Tenser's Floating Disk"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Thaumaturgy]
+font_size = 7
+
+[cards.spells.mtg.PHB."Thorn Whip"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Thunderous Smite"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Thunderwave]
+font_size = 8
+
+[cards.spells.mtg.PHB."Time Stop"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Tongues]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Transport via Plants"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Tree Stride"]
+font_size = 8
+
+[cards.spells.mtg.PHB."True Polymorph"]
+font_size = 7
+
+[cards.spells.mtg.PHB."True Resurrection"]
+font_size = 7
+
+[cards.spells.mtg.PHB."True Seeing"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."True Strike"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Tsunami]
+font_size = 7
+
+[cards.spells.mtg.PHB."Unseen Servant"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Vampiric Touch"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Vicious Mockery"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Wall of Fire"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Wall of Force"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Wall of Ice"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Wall of Stone"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Wall of Thorns"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Warding Bond"]
+font_size = 8
+
+[cards.spells.mtg.PHB."Water Breathing"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Water Walk"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB.Web]
+font_size = 7
+
+[cards.spells.mtg.PHB.Weird]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Wind Walk"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Wind Wall"]
+font_size = 7
+
+[cards.spells.mtg.PHB.Wish]
+font_size = 7
+
+[cards.spells.mtg.PHB."Witch Bolt"]
+font_size = 7
+
+[cards.spells.mtg.PHB."Word of Recall"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Wrathful Smite"]
+font_size = 8.5
+
+[cards.spells.mtg.PHB."Zone of Truth"]
+font_size = 8.5
+
+[cards.spells.mtg.SCC."Borrowed Knowledge"]
+font_size = 8.5
+
+[cards.spells.mtg.SCC."Kinetic Jaunt"]
+font_size = 8.5
+
+[cards.spells.mtg.SCC."Silvery Barbs"]
+font_size = 8.5
+
+[cards.spells.mtg.SCC."Vortex Warp"]
+font_size = 8.5
+
+[cards.spells.mtg.SCC."Wither and Bloom"]
+font_size = 7
+
+[cards.spells.mtg.SatO."Gate Seal"]
+font_size = 8.5
+
+[cards.spells.mtg.SatO."Warp Sense"]
+font_size = 8
+
+[cards.spells.mtg.TCE."Blade of Disaster"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Booming Blade"]
+font_size = 7.5
+
+[cards.spells.mtg.TCE."Dream of the Blue Veil"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Green-Flame Blade"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Intellect Fortress"]
+font_size = 8.5
+
+[cards.spells.mtg.TCE."Lightning Lure"]
+font_size = 8.5
+
+[cards.spells.mtg.TCE."Mind Sliver"]
+font_size = 8.5
+
+[cards.spells.mtg.TCE."Spirit Shroud"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Aberration"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Beast"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Celestial"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Construct"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Elemental"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Fey"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Fiend"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Shadowspawn"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Summon Undead"]
+font_size = 7
+
+[cards.spells.mtg.TCE."Sword Burst"]
+font_size = 8.5
+
+[cards.spells.mtg.TCE."Tasha's Caustic Brew"]
+font_size = 8.5
+
+[cards.spells.mtg.TCE."Tasha's Mind Whip"]
+font_size = 8
+
+[cards.spells.mtg.TCE."Tasha's Otherworldly Guise"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Abi-Dalzim's Horrid Wilting"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Absorb Elements"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Aganazzar's Scorcher"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Beast Bond"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Bones of the Earth"]
+font_size = 7
+
+[cards.spells.mtg.XGE.Catapult]
+font_size = 7.5
+
+[cards.spells.mtg.XGE.Catnap]
+font_size = 8
+
+[cards.spells.mtg.XGE."Cause Fear"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE.Ceremony]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Chaos Bolt"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Charm Monster"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Control Flames"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Control Winds"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Create Bonfire"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Create Homunculus"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Crown of Stars"]
+font_size = 7.5
+
+[cards.spells.mtg.XGE."Danse Macabre"]
+font_size = 7
+
+[cards.spells.mtg.XGE.Dawn]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Dragon's Breath"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Druid Grove"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Dust Devil"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Earth Tremor"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE.Earthbind]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Elemental Bane"]
+font_size = 8
+
+[cards.spells.mtg.XGE."Enemies Abound"]
+font_size = 7.5
+
+[cards.spells.mtg.XGE.Enervation]
+font_size = 7
+
+[cards.spells.mtg.XGE."Erupting Earth"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Far Step"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Find Greater Steed"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Flame Arrows"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE.Frostbite]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Guardian of Nature"]
+font_size = 7.5
+
+[cards.spells.mtg.XGE.Gust]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Healing Spirit"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Holy Weapon"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Ice Knife"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Illusory Dragon"]
+font_size = 7
+
+[cards.spells.mtg.XGE.Immolation]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Infernal Calling"]
+font_size = 7
+
+[cards.spells.mtg.XGE.Infestation]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Investiture of Flame"]
+font_size = 7.5
+
+[cards.spells.mtg.XGE."Investiture of Ice"]
+font_size = 7.5
+
+[cards.spells.mtg.XGE."Investiture of Stone"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Investiture of Wind"]
+font_size = 7.5
+
+[cards.spells.mtg.XGE.Invulnerability]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Life Transference"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Maddening Darkness"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE.Maelstrom]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Magic Stone"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Mass Polymorph"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Maximilian's Earthen Grasp"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Melf's Minute Meteors"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Mental Prison"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Mighty Fortress"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Mind Spike"]
+font_size = 8
+
+[cards.spells.mtg.XGE."Mold Earth"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Negative Energy Flood"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Power Word Pain"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Primal Savagery"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Primordial Ward"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Psychic Scream"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE.Pyrotechnics]
+font_size = 8.5
+
+[cards.spells.mtg.XGE.Scatter]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Shadow Blade"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Shadow of Moil"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Shape Water"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Sickening Radiance"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Skill Empowerment"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE.Skywrite]
+font_size = 8.5
+
+[cards.spells.mtg.XGE.Snare]
+font_size = 7
+
+[cards.spells.mtg.XGE."Snilloc's Snowball Swarm"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Soul Cage"]
+font_size = 8
+
+[cards.spells.mtg.XGE."Steel Wind Strike"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Storm Sphere"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Summon Greater Demon"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Summon Lesser Demons"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Synaptic Static"]
+font_size = 8
+
+[cards.spells.mtg.XGE."Temple of the Gods"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Tenser's Transformation"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Thunder Step"]
+font_size = 7
+
+[cards.spells.mtg.XGE.Thunderclap]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Tidal Wave"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Tiny Servant"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Toll the Dead"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Transmute Rock"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Vitriolic Sphere"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Wall of Light"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Wall of Sand"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Wall of Water"]
+font_size = 7
+
+[cards.spells.mtg.XGE."Warding Wind"]
+font_size = 8
+
+[cards.spells.mtg.XGE."Watery Sphere"]
+font_size = 7
+
+[cards.spells.mtg.XGE.Whirlwind]
+font_size = 7
+
+[cards.spells.mtg.XGE."Word of Radiance"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Wrath of Nature"]
+font_size = 8.5
+
+[cards.spells.mtg.XGE."Zephyr Strike"]
+font_size = 8.5
+
 [cards.feats.3x5.BGG."Ember of the Fire Giant"]
 font_size = 8.5
 
@@ -1895,6 +3470,330 @@ font_size = 8.5
 font_size = 8.5
 
 [cards.feats.3x5.XGE."Wood Elf Magic"]
+font_size = 8.5
+
+[cards.feats.mtg.BGG."Ember of the Fire Giant"]
+font_size = 8.5
+
+[cards.feats.mtg.BGG."Fury of the Frost Giant"]
+font_size = 8.5
+
+[cards.feats.mtg.BGG."Guile of the Cloud Giant"]
+font_size = 8.5
+
+[cards.feats.mtg.BGG."Keenness of the Stone Giant"]
+font_size = 8.5
+
+[cards.feats.mtg.BGG."Rune Shaper"]
+font_size = 8.5
+
+[cards.feats.mtg.BGG."Soul of the Storm Giant"]
+font_size = 8.5
+
+[cards.feats.mtg.BGG."Strike of the Giants"]
+font_size = 8.5
+
+[cards.feats.mtg.BGG."Vigor of the Hill Giant"]
+font_size = 8.5
+
+[cards.feats.mtg.BMT.Cartomancer]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Adept of the Black Robes"]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Adept of the Red Robes"]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Adept of the White Robes"]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Divinely Favored"]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Initiate of High Sorcery"]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Knight of the Crown"]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Knight of the Rose"]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Knight of the Sword"]
+font_size = 8.5
+
+[cards.feats.mtg.DSotDQ."Squire of Solamnia"]
+font_size = 8.5
+
+[cards.feats.mtg.ERLW."Aberrant Dragonmark"]
+font_size = 8.5
+
+[cards.feats.mtg.ERLW."Revenant Blade"]
+font_size = 8.5
+
+[cards.feats.mtg.FTD."Gift of the Chromatic Dragon"]
+font_size = 8.5
+
+[cards.feats.mtg.FTD."Gift of the Gem Dragon"]
+font_size = 8.5
+
+[cards.feats.mtg.FTD."Gift of the Metallic Dragon"]
+font_size = 8.5
+
+[cards.feats.mtg.MTF."Svirfneblin Magic"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Actor]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Alert]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Athlete]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Charger]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Crossbow Expert"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Defensive Duelist"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Dual Wielder"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Dungeon Delver"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Durable]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Elemental Adept"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Grappler]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Great Weapon Master"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Healer]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Heavily Armored"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Heavy Armor Master"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Inspiring Leader"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Keen Mind"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Lightly Armored"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Linguist]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Lucky]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Mage Slayer"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Magic Initiate"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Martial Adept"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Medium Armor Master"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Mobile]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Moderately Armored"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Mounted Combatant"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Observant]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Polearm Master"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Resilient]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Ritual Caster"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Savage Attacker"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Sentinel]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Sharpshooter]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Shield Master"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Skilled]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Skulker]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Spell Sniper"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Tavern Brawler"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB.Tough]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."War Caster"]
+font_size = 8.5
+
+[cards.feats.mtg.PHB."Weapon Master"]
+font_size = 8.5
+
+[cards.feats.mtg.PSK.Quicksmithing]
+font_size = 8.5
+
+[cards.feats.mtg.PSK."Servo Crafting"]
+font_size = 8.5
+
+[cards.feats.mtg.PSX."Vampiric Exultation"]
+font_size = 8.5
+
+[cards.feats.mtg.SCC."Strixhaven Initiate"]
+font_size = 8.5
+
+[cards.feats.mtg.SCC."Strixhaven Mascot"]
+font_size = 8.5
+
+[cards.feats.mtg.SatO."Agent of Order"]
+font_size = 8.5
+
+[cards.feats.mtg.SatO."Baleful Scion"]
+font_size = 8.5
+
+[cards.feats.mtg.SatO."Cohort of Chaos"]
+font_size = 8.5
+
+[cards.feats.mtg.SatO."Outlands Envoy"]
+font_size = 8.5
+
+[cards.feats.mtg.SatO."Planar Wanderer"]
+font_size = 8.5
+
+[cards.feats.mtg.SatO."Righteous Heritor"]
+font_size = 8.5
+
+[cards.feats.mtg.SatO."Scion of the Outer Planes"]
+font_size = 8.5
+
+[cards.feats.mtg.TCE."Artificer Initiate"]
+font_size = 8.5
+
+[cards.feats.mtg.TCE.Chef]
+font_size = 8.5
+
+[cards.feats.mtg.TCE.Crusher]
+font_size = 8.5
+
+[cards.feats.mtg.TCE."Eldritch Adept"]
+font_size = 8.5
+
+[cards.feats.mtg.TCE."Fey Touched"]
+font_size = 8.5
+
+[cards.feats.mtg.TCE."Fighting Initiate"]
+font_size = 8.5
+
+[cards.feats.mtg.TCE.Gunner]
+font_size = 8.5
+
+[cards.feats.mtg.TCE."Metamagic Adept"]
+font_size = 8.5
+
+[cards.feats.mtg.TCE.Piercer]
+font_size = 8.5
+
+[cards.feats.mtg.TCE.Poisoner]
+font_size = 8.5
+
+[cards.feats.mtg.TCE."Shadow Touched"]
+font_size = 8.5
+
+[cards.feats.mtg.TCE."Skill Expert"]
+font_size = 8.5
+
+[cards.feats.mtg.TCE.Slasher]
+font_size = 8.5
+
+[cards.feats.mtg.TCE.Telekinetic]
+font_size = 8.5
+
+[cards.feats.mtg.TCE.Telepathic]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Bountiful Luck"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Dragon Fear"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Dragon Hide"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Drow High Magic"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Dwarven Fortitude"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Elven Accuracy"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Fade Away"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Fey Teleportation"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Flames of Phlegethos"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Infernal Constitution"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Orcish Fury"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE.Prodigy]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Second Chance"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Squat Nimbleness"]
+font_size = 8.5
+
+[cards.feats.mtg.XGE."Wood Elf Magic"]
 font_size = 8.5
 
 [cards.features.3x5.BGG."Demiurgic Colossus"]
@@ -5041,3429 +6940,6 @@ font_size = 8.5
 [cards.features.3x5.XGE."Zealous Presence"]
 font_size = 8.5
 
-[cards.racial_features.3x5.AAG.Amorphous]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Armored Casing"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Astral Fire"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Astral Spark"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Astral Trance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Built for Success"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Chameleon Carapace"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Dexterous Feet"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Fey Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Firearms Mastery"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG.Glide]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Hadozee Dodge"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Healing Machine"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Hippo Build"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Hold Breath"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Keen Senses"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Mechanical Nature"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Natural Resilience"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Secondary Arms"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Sentry's Rest"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Shape Self"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG.Sleepless]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Specialized Design"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Starlight Step"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AAG."Thri-kreen Telepathy"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AI."Black Blood Healing"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AI."Limited Telepathy"]
-font_size = 8.5
-
-[cards.racial_features.3x5.AI.Persuasive]
-font_size = 8.5
-
-[cards.racial_features.3x5.AI."Telepathic Insight"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Aggressive]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Ambusher]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Amphibious]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Bite]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Blindsight]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Brittle Bones"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Celestial Legacy"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Celestial Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Chameleon Skin"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Dive Attack"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Gnome Cunning"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Hold Breath"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Innate Spellcasting"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Keen Hearing and Smell"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Martial Advantage"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Mimicry]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Natural Armor"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Nimble Escape"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Otherworldly Perception"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Pack Tactics"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Rampage]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Slippery]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Speak with Frogs and Toads"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Standing Leap"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Stench]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Stone Camouflage"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Sunlight Sensitivity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Superior Darkvision"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Swamp Camouflage"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG.Talons]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Undead Fortitude"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DMG."Undead Nature"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DSotDQ.Fearless]
-font_size = 8.5
-
-[cards.racial_features.3x5.DSotDQ."Kender Curiosity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.DSotDQ.Taunt]
-font_size = 8.5
-
-[cards.racial_features.3x5.EEPC.Flight]
-font_size = 8.5
-
-[cards.racial_features.3x5.EEPC.Talons]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW.Aggressive]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Changeling Instincts"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Constructed Resilience"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Dual Mind"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Integrated Protection"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW.Long-Limbed]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Mental Discipline"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Mind Link"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Powerful Build"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Primal Intuition"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Sentry's Rest"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Severed from Dreams"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW.Shapechanger]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW.Shifting]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW.Sneaky]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Specialized Design"]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW.Speed]
-font_size = 8.5
-
-[cards.racial_features.3x5.ERLW."Surprise Attack"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Breath Weapon"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Chromatic Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Chromatic Warding"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Draconic Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Gem Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Gem Flight"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Metallic Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Metallic Breath Weapon"]
-font_size = 8.5
-
-[cards.racial_features.3x5.FTD."Psionic Mind"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Animal Enhancement"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR.Charge]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Equine Build"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR.Fey]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Goring Rush"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Hammering Horns"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR.Hooves]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR.Horns]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Imposing Presence"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Keen Smell"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Loxodon Serenity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Natural Armor"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Partially Amphibious"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Powerful Build"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR.Survivor]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Tireless Precision"]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR.Trunk]
-font_size = 8.5
-
-[cards.racial_features.3x5.GGR."Vedalken Dispassion"]
-font_size = 8.5
-
-[cards.racial_features.3x5.LR."Leviathan Will"]
-font_size = 8.5
-
-[cards.racial_features.3x5.LR."Limited Amphibiousness"]
-font_size = 8.5
-
-[cards.racial_features.3x5.LR."Natural Armor"]
-font_size = 8.5
-
-[cards.racial_features.3x5.LR."Observant & Athletic"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT.Claws]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT."Daunting Roar"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT.Fey]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT."Hunter's Instincts"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT."Magic Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT."Mirthful Leaps"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT.Ram]
-font_size = 8.5
-
-[cards.racial_features.3x5.MOT.Reveler]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Adrenaline Rush"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Amphibious]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Astral Knowledge"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Bestial Instincts"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Bite]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Blessing of the Raven Queen"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Cat's Claws"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Cat's Talent"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Celestial Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Celestial Revelation"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Changeling Instincts"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Charge]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Child of the Sea"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Claws]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Control Air and Water"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Draconic Cry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Duergar Magic"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Dwarven Resilience"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Emissary of the Sea"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Equine Build"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Expert Duplication"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Fairy Magic"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Feline Agility"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Fey Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Fey Gift"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Fey Step"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Firbolg Magic"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Flight]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Fortune from the Many"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Friend of the Sea"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Fury of the Small"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Gift of the Svirfneblin"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Githyanki Psionics"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Githzerai Psionics"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Gnomish Magic Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Goring Rush"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Guardian of the Depths"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Hammering Horns"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Hare-Trigger]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Healing Hands"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Hidden Step"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Hold Breath"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Hooves]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Horns]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Hungry Jaws"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Keen Senses"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Kenku Recall"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Kobold Legacy"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Labyrinthine Recall"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Leporine Senses"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Light Bearer"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Little Giant"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Long-Limbed]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Lucky Footwork"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Magic Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Mental Discipline"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Mimicry]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Mirthful Leaps"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Mountain Born"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Natural Affinity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Natural Armor"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Nature's Intuition"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Necrotic Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Nimble Escape"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Poison Resilience"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Powerful Build"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Psionic Fortitude"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Psychic Resilience"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Rabbit Hop"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Ram]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Relentless Endurance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Reveler]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Serpentine Spellcasting"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Shapechanger]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Shell Defense"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Shifting]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Sneaky]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Speech of Beast and Leaf"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Speed]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Stone's Endurance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Surprise Attack"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Svirfneblin Camouflage"]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Talons]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM.Trance]
-font_size = 8.5
-
-[cards.racial_features.3x5.MPMM."Wind Caller"]
-font_size = 8.5
-
-[cards.racial_features.3x5.OGA.Amphibious]
-font_size = 8.5
-
-[cards.racial_features.3x5.OGA."Arboreal Alertness"]
-font_size = 8.5
-
-[cards.racial_features.3x5.OGA."Poison Immunity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.OGA."Poisonous Skin"]
-font_size = 8.5
-
-[cards.racial_features.3x5.OGA."Standing Leap"]
-font_size = 8.5
-
-[cards.racial_features.3x5.OGA."Water Dependency"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB.Brave]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Breath Weapon"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Damage Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Draconic Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Dwarven Combat Training"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Dwarven Resilience"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Fey Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Gnome Cunning"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Halfling Nimbleness"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Hellish Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Infernal Legacy"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Keen Senses"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB.Lucky]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB.Menacing]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Relentless Endurance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Savage Attacks"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Skill Versatility"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB.Speed]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB.Stonecunning]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB."Tool Proficiency"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PHB.Trance]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA.Flight]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Khenra Twins"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Khenra Weapon Training"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA.Menacing]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Natural Weapon"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Natural Weapons"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Poison Affinity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Poison Immunity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Relentless Endurance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Savage Attacks"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSA."Speed Burst"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSD.Flight]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSD.Hawkeyed]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Aether Lore"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Artisan's Expertise"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Born of Aether"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Dwarven Resilience"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Dwarven Toughness"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Elf Culture"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Elf Weapon Training"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Fey Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Gift of the Aetherborn"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Keen Senses"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK.Menacing]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK.Speed]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK.Trance]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSK."Vedalken Cunning"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSX.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSX.Flight]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSX.Menacing]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSX."Relentless Endurance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSX."Savage Attacks"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSX."Siren's Song"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ.Amphibious]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ."Blood Thirst"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ.Brave]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ.Climbing]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ."Fey Ancestry"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ.Grit]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ."Keen Senses"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ."Kor Climbing"]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ.Lucky]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ.Swimming]
-font_size = 8.5
-
-[cards.racial_features.3x5.PSZ."Vampiric Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.SCC.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.SCC.Flight]
-font_size = 8.5
-
-[cards.racial_features.3x5.SCC."Silent Feathers"]
-font_size = 8.5
-
-[cards.racial_features.3x5.TCE.Feat]
-font_size = 8.5
-
-[cards.racial_features.3x5.TCE."Variable Trait"]
-font_size = 8.5
-
-[cards.racial_features.3x5.TTP.Claws]
-font_size = 8.5
-
-[cards.racial_features.3x5.TTP."Hold Breath"]
-font_size = 8.5
-
-[cards.racial_features.3x5.TTP."Natural Armor"]
-font_size = 8.5
-
-[cards.racial_features.3x5.TTP."Shell Defense"]
-font_size = 8.5
-
-[cards.racial_features.3x5.TTP."Survival Instinct"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM.Aggressive]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM.Amphibious]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM.Bite]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Cat's Claws"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Cat's Talents"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Celestial Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Control Air and Water"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Cunning Artisan"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Emissary of the Sea"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Expert Forgery"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Feline Agility"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Firbolg Magic"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Fury of the Small"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Grovel, Cower, and Beg"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Guardians of the Depths"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Healing Hands"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Hidden Step"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Hold Breath"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Hungry Jaws"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Hunter's Lore"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Innate Spellcasting"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Kenku Training"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Light Bearer"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM.Long-Limbed]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Magic Resistance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Martial Training"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM.Mimicry]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Mountain Born"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Natural Armor"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Natural Athlete"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Nimble Escape"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Pack Tactics"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Poison Immunity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Powerful Build"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Primal Intuition"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Saving Face"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM.Sneaky]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Speech of Beast and Leaf"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Stone's Endurance"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Sunlight Sensitivity"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Surprise Attack"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VGM."Swim Speed"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VRGR."Ancestral Legacy"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VRGR.Darkvision]
-font_size = 8.5
-
-[cards.racial_features.3x5.VRGR."Deathless Nature"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VRGR."Eerie Token"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VRGR."Hex Magic"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VRGR."Knowledge from a Past Life"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VRGR."Spider Climb"]
-font_size = 8.5
-
-[cards.racial_features.3x5.VRGR."Vampiric Bite"]
-font_size = 8.5
-
-[cards.racial_features.3x5.WBtW."Fairy Magic"]
-font_size = 8.5
-
-[cards.racial_features.3x5.WBtW.Flight]
-font_size = 8.5
-
-[cards.racial_features.3x5.WBtW.Hare-Trigger]
-font_size = 8.5
-
-[cards.racial_features.3x5.WBtW."Leporine Senses"]
-font_size = 8.5
-
-[cards.racial_features.3x5.WBtW."Lucky Footwork"]
-font_size = 8.5
-
-[cards.racial_features.3x5.WBtW."Rabbit Hop"]
-font_size = 8.5
-[cards.spells.mtg.AAG."Air Bubble"]
-font_size = 8.5
-
-[cards.spells.mtg.AAG."Create Spelljamming Helm"]
-font_size = 8.5
-
-[cards.spells.mtg.AI."Distort Value"]
-font_size = 7
-split_after = [
-  " with a successful Intelligence (Investigation) check against your spell save",
-]
-
-[cards.spells.mtg.AI."Fast Friends"]
-font_size = 7
-split_after = [
-  " might cause harm to the creature, or if it conflicts with the creature's normal",
-]
-
-[cards.spells.mtg.AI."Gift of Gab"]
-font_size = 7.5
-
-[cards.spells.mtg.AI."Incite Greed"]
-font_size = 7.5
-
-[cards.spells.mtg.AI."Jim's Glowing Coin"]
-font_size = 8.5
-
-[cards.spells.mtg.AI."Jim's Magic Missile"]
-font_size = 7
-split_after = [
-  " attack roll scores a critical hit, the target of that missile takes 5d4 force",
-]
-
-[cards.spells.mtg.AI."Motivational Speech"]
-font_size = 8
-
-[cards.spells.mtg.AitFR-AVT."Linked Glyphs"]
-font_size = 7
-split_after = [
-  " this spell, the detection glyph is broken, and the spell ends without being",
-]
-
-[cards.spells.mtg.BMT.Antagonize]
-font_size = 7
-
-[cards.spells.mtg.BMT."Spirit of Death"]
-font_size = 7
-split_after = [
-  " the spirit any commands, it takes the Dodge action and uses its movement to",
-]
-
-[cards.spells.mtg.BMT."Spray of Cards"]
-font_size = 8.5
-
-[cards.spells.mtg.EGW."Dark Star"]
-font_size = 7
-split_after = [
-  " creature takes 8d10 force damage on a failed save, or half as much damage on a",
-]
-
-[cards.spells.mtg.EGW."Fortune's Favor"]
-font_size = 7
-split_after = [
-  " the original d20 roll has advantage or disadvantage, the creature rolls the",
-]
-
-[cards.spells.mtg.EGW."Gift of Alacrity"]
-font_size = 8.5
-
-[cards.spells.mtg.EGW."Gravity Fissure"]
-font_size = 8
-
-[cards.spells.mtg.EGW."Gravity Sinkhole"]
-font_size = 8
-
-[cards.spells.mtg.EGW."Immovable Object"]
-font_size = 7
-split_after = [
-  " that, when spoken within 5 feet of the object, suppresses this spell for 1",
-]
-
-[cards.spells.mtg.EGW."Magnify Gravity"]
-font_size = 7.5
-
-[cards.spells.mtg.EGW."Pulse Wave"]
-font_size = 7.5
-
-[cards.spells.mtg.EGW."Ravenous Void"]
-font_size = 7
-split_after = [
-  " first time on a turn or starts its turn there takes 5d10 force damage and is",
-]
-
-[cards.spells.mtg.EGW."Reality Break"]
-font_size = 8.5
-
-[cards.spells.mtg.EGW."Sapping Sting"]
-font_size = 8.5
-
-[cards.spells.mtg.EGW."Temporal Shunt"]
-font_size = 8.5
-
-[cards.spells.mtg.EGW."Tether Essence"]
-font_size = 8
-
-[cards.spells.mtg.EGW."Time Ravage"]
-font_size = 8
-
-[cards.spells.mtg.EGW.Wristpocket]
-font_size = 8.5
-
-[cards.spells.mtg.FTD."Ashardalon's Stride"]
-font_size = 8.5
-
-[cards.spells.mtg.FTD."Draconic Transformation"]
-font_size = 8.5
-
-[cards.spells.mtg.FTD."Fizban's Platinum Shield"]
-font_size = 8.5
-
-[cards.spells.mtg.FTD."Nathair's Mischief"]
-font_size = 8.5
-
-[cards.spells.mtg.FTD."Raulothim's Psychic Lance"]
-font_size = 7.5
-
-[cards.spells.mtg.FTD."Rime's Binding Ice"]
-font_size = 8.5
-
-[cards.spells.mtg.FTD."Summon Draconic Spirit"]
-font_size = 7
-split_after = [
-  " In combat, the creature shares your initiative count, but it takes its turn",
-]
-
-[cards.spells.mtg.GGR."Encode Thoughts"]
-font_size = 7
-
-[cards.spells.mtg.IDRotF."Create Magen"]
-font_size = 7
-
-[cards.spells.mtg.IDRotF."Frost Fingers"]
-font_size = 8.5
-
-[cards.spells.mtg.LLK."Flock of Familiars"]
-font_size = 7
-split_after = [
-  " the familiars conjured by this spell can deliver the spell, as normal. However,",
-]
-
-[cards.spells.mtg.LLK."Galder's Speedy Courier"]
-font_size = 7
-split_after = [
-  " portion of the creature's body.As soon as the lid of the chest is closed, the",
-]
-
-[cards.spells.mtg.LLK."Galder's Tower"]
-font_size = 7
-split_after = [
-  " parchments, ink, and ink pensA dining space with a table, chairs, magical",
-]
-
-[cards.spells.mtg.PHB."Acid Splash"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Aid]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Alarm]
-font_size = 8
-
-[cards.spells.mtg.PHB."Alter Self"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Animal Friendship"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Animal Messenger"]
-font_size = 7
-split_after = [
-  " or 25 miles for other animals. When the messenger arrives, it delivers your",
-]
-
-[cards.spells.mtg.PHB."Animal Shapes"]
-font_size = 7
-split_after = [
-  " form. As long as the excess damage doesn't reduce the creature's normal form to",
-]
-
-[cards.spells.mtg.PHB."Animate Dead"]
-font_size = 7
-split_after = [
-  " each of your turns, you can use a bonus action to mentally command any creature",
-]
-
-[cards.spells.mtg.PHB."Animate Objects"]
-font_size = 7
-split_after = [
-  " issuing the same command to each one). You decide what action the creature",
-]
-
-[cards.spells.mtg.PHB."Antilife Shell"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Antimagic Field"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Antipathy/Sympathy"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Arcane Eye"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Arcane Gate"]
-font_size = 7
-split_after = [
-  " and blocks vision through it. On your turn, you can rotate the rings as a bonus",
-]
-
-[cards.spells.mtg.PHB."Arcane Lock"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Armor of Agathys"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Arms of Hadar"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Astral Projection"]
-font_size = 7
-split_after = [
-  " your material body. As long as the tether remains intact, you can find your way",
-]
-
-[cards.spells.mtg.PHB.Augury]
-font_size = 7
-split_after = [
-  " the outcome, such as the casting of additional spells or the loss or gain of a",
-]
-
-[cards.spells.mtg.PHB."Aura of Life"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Aura of Purity"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Aura of Vitality"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Awaken]
-font_size = 7
-split_after = [
-  " chooses whether to remain friendly to you, based on how you treated it while it",
-]
-
-[cards.spells.mtg.PHB.Bane]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Banishing Smite"]
-font_size = 8
-
-[cards.spells.mtg.PHB.Banishment]
-font_size = 7
-split_after = [
-  " than the one you're on, the target is banished with a faint popping noise,",
-]
-
-[cards.spells.mtg.PHB.Barkskin]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Beacon of Hope"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Beast Sense"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Bestow Curse"]
-font_size = 7
-split_after = [
-  " has disadvantage on ability checks and saving throws made with that ability",
-]
-
-[cards.spells.mtg.PHB."Bigby's Hand"]
-font_size = 7
-split_after = [
-  " you cast the spell and as a bonus action on your subsequent turns, you can",
-]
-
-[cards.spells.mtg.PHB."Blade Barrier"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Blade Ward"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Bless]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Blight]
-font_size = 7
-
-[cards.spells.mtg.PHB."Blinding Smite"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Blindness/Deafness"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Blink]
-font_size = 7
-split_after = [
-  " on the Ethereal Plane. Creatures that aren't there can't perceive you or",
-]
-
-[cards.spells.mtg.PHB.Blur]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Branding Smite"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Burning Hands"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Call Lightning"]
-font_size = 7
-split_after = [
-  " one. On each of your turns until the spell ends, you can use your action to",
-]
-
-[cards.spells.mtg.PHB."Calm Emotions"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Chain Lightning"]
-font_size = 7.5
-
-[cards.spells.mtg.PHB."Charm Person"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Chill Touch"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Chromatic Orb"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Circle of Death"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Circle of Power"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Clairvoyance]
-font_size = 7
-
-[cards.spells.mtg.PHB.Clone]
-font_size = 7
-split_after = [
-  " provided that the soul is free and willing to return. The clone is physically",
-]
-
-[cards.spells.mtg.PHB."Cloud of Daggers"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Cloudkill]
-font_size = 7
-split_after = [
-  " 10 feet away from you at the start of each of your turns, rolling along the",
-]
-
-[cards.spells.mtg.PHB."Color Spray"]
-font_size = 7
-split_after = [
-  " the total before moving on to the creature with the next lowest hit points.",
-]
-
-[cards.spells.mtg.PHB.Command]
-font_size = 7
-
-[cards.spells.mtg.PHB.Commune]
-font_size = 7
-
-[cards.spells.mtg.PHB."Commune with Nature"]
-font_size = 7
-split_after = [
-  " of powerful undead in the area, the location of major sources of safe drinking",
-]
-
-[cards.spells.mtg.PHB."Compelled Duel"]
-font_size = 7.5
-
-[cards.spells.mtg.PHB."Comprehend Languages"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Compulsion]
-font_size = 7.5
-
-[cards.spells.mtg.PHB."Cone of Cold"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Confusion]
-font_size = 7
-
-[cards.spells.mtg.PHB."Conjure Animals"]
-font_size = 7
-split_after = [
-  " fey, and it disappears when it drops to 0 hit points or when the spell",
-]
-
-[cards.spells.mtg.PHB."Conjure Barrage"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Conjure Celestial"]
-font_size = 7.5
-
-[cards.spells.mtg.PHB."Conjure Elemental"]
-font_size = 7
-split_after = [
-  " elemental, which has its own turns. It obeys any verbal commands that you issue",
-]
-
-[cards.spells.mtg.PHB."Conjure Fey"]
-font_size = 7
-split_after = [
-  " but otherwise takes no actions.If your concentration is broken, the fey",
-]
-
-[cards.spells.mtg.PHB."Conjure Minor Elementals"]
-font_size = 7
-split_after = [
-  " elemental summoned by this spell disappears when it drops to 0 hit points or",
-]
-
-[cards.spells.mtg.PHB."Conjure Volley"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Conjure Woodland Beings"]
-font_size = 7
-split_after = [
-  " of challenge rating 1/4 or lowerA summoned creature disappears when it",
-]
-
-[cards.spells.mtg.PHB."Contact Other Plane"]
-font_size = 7
-
-[cards.spells.mtg.PHB.Contagion]
-font_size = 8
-
-[cards.spells.mtg.PHB.Contingency]
-font_size = 7
-split_after = [
-  " if it can normally target others. You can use only one contingency spell at a",
-]
-
-[cards.spells.mtg.PHB."Continual Flame"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Control Water"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Control Weather"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Cordon of Arrows"]
-font_size = 7
-split_after = [
-  " you cast this spell, you can designate any creatures you choose, and the spell",
-]
-
-[cards.spells.mtg.PHB.Counterspell]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Create Food and Water"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Create Undead"]
-font_size = 7
-split_after = [
-  " statistics for these creatures.)As a bonus action on each of your turns, you",
-]
-
-[cards.spells.mtg.PHB."Create or Destroy Water"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Creation]
-font_size = 7
-split_after = [
-  " any material created by this spell as another spell's material component causes",
-]
-
-[cards.spells.mtg.PHB."Crown of Madness"]
-font_size = 7.5
-
-[cards.spells.mtg.PHB."Crusader's Mantle"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Cure Wounds"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Dancing Lights"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Darkness]
-font_size = 7
-
-[cards.spells.mtg.PHB.Darkvision]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Daylight]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Death Ward"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Delayed Blast Fireball"]
-font_size = 7
-split_after = [
-  " much damage on a successful one.The spell's base damage is 12d6. If at the end",
-]
-
-[cards.spells.mtg.PHB.Demiplane]
-font_size = 7
-
-[cards.spells.mtg.PHB."Destructive Wave"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Detect Evil and Good"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Detect Magic"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Detect Poison and Disease"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Detect Thoughts"]
-font_size = 7
-split_after = [
-  " it succeeds, the spell ends. Either way, the target knows that you are probing",
-]
-
-[cards.spells.mtg.PHB."Dimension Door"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Disguise Self"]
-font_size = 7
-split_after = [
-  " you are disguised, a creature can use its action to inspect your appearance",
-]
-
-[cards.spells.mtg.PHB.Disintegrate]
-font_size = 7
-split_after = [
-  " creature can be restored to life only by means of a true resurrection or a wish",
-]
-
-[cards.spells.mtg.PHB."Dispel Evil and Good"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Dispel Magic"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Dissonant Whispers"]
-font_size = 8
-
-[cards.spells.mtg.PHB.Divination]
-font_size = 7
-
-[cards.spells.mtg.PHB."Divine Favor"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Divine Word"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Dominate Beast"]
-font_size = 7
-split_after = [
-  " action required), which it does its best to obey. You can specify a simple and",
-]
-
-[cards.spells.mtg.PHB."Dominate Monster"]
-font_size = 7
-split_after = [
-  " If the creature completes the order and doesn't receive further direction",
-]
-
-[cards.spells.mtg.PHB."Dominate Person"]
-font_size = 7
-split_after = [
-  " action required), which it does its best to obey. You can specify a simple and",
-]
-
-[cards.spells.mtg.PHB."Drawmij's Instant Summons"]
-font_size = 7
-
-[cards.spells.mtg.PHB.Dream]
-font_size = 7
-split_after = [
-  " ending the effect of the spell early. The target recalls the dream perfectly",
-]
-
-[cards.spells.mtg.PHB.Druidcraft]
-font_size = 7.5
-
-[cards.spells.mtg.PHB.Earthquake]
-font_size = 7
-
-[cards.spells.mtg.PHB."Eldritch Blast"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Elemental Weapon"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Enhance Ability"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Enlarge/Reduce"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Ensnaring Strike"]
-font_size = 7
-
-[cards.spells.mtg.PHB.Entangle]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Enthrall]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Etherealness]
-font_size = 7
-split_after = [
-  " and be affected by other creatures on that plane. Creatures that aren't on the",
-]
-
-[cards.spells.mtg.PHB."Evard's Black Tentacles"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Expeditious Retreat"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Eyebite]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Fabricate]
-font_size = 7
-split_after = [
-  " of craftsmanship, such as jewelry, weapons, glass, or armor, unless you have",
-]
-
-[cards.spells.mtg.PHB."Faerie Fire"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."False Life"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Fear]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Feather Fall"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Feeblemind]
-font_size = 7
-
-[cards.spells.mtg.PHB."Feign Death"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Find Familiar"]
-font_size = 7
-split_after = [
-  " leaving behind no physical form. It reappears after you cast this spell again.",
-]
-
-[cards.spells.mtg.PHB."Find Steed"]
-font_size = 7
-split_after = ["When the steed drops to 0 hit points, it"]
-
-[cards.spells.mtg.PHB."Find Traps"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Find the Path"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Finger of Death"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Fire Bolt"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Fire Shield"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Fire Storm"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Fireball]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Flame Blade"]
-font_size = 7.5
-
-[cards.spells.mtg.PHB."Flame Strike"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Flaming Sphere"]
-font_size = 7
-split_after = [
-  " the sphere stops moving this turn.When you move the sphere, you can direct it",
-]
-
-[cards.spells.mtg.PHB."Flesh to Stone"]
-font_size = 7
-split_after = [
-  " if it reverts to its original state.If you maintain your concentration on this",
-]
-
-[cards.spells.mtg.PHB.Fly]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Fog Cloud"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Forbiddance]
-font_size = 7
-split_after = [
-  " creature takes 5d10 radiant or necrotic damage (your choice when you cast this",
-]
-
-[cards.spells.mtg.PHB.Forcecage]
-font_size = 7
-split_after = [
-  " inside the cage can't leave it by nonmagical means. If the creature tries to",
-]
-
-[cards.spells.mtg.PHB.Foresight]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Freedom of Movement"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Friends]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Gaseous Form"]
-font_size = 7
-split_after = [
-  " talk or manipulate objects, and any objects it was carrying or holding can't",
-]
-
-[cards.spells.mtg.PHB.Gate]
-font_size = 7
-split_after = [
-  " nickname doesn't work). If that creature is on a plane other than the one you",
-]
-
-[cards.spells.mtg.PHB.Geas]
-font_size = 7
-split_after = [
-  " understand you is unaffected by the spell.You can issue any command you choose,",
-]
-
-[cards.spells.mtg.PHB."Gentle Repose"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Giant Insect"]
-font_size = 7
-
-[cards.spells.mtg.PHB.Glibness]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Globe of Invulnerability"]
-font_size = 7.5
-
-[cards.spells.mtg.PHB."Glyph of Warding"]
-font_size = 7
-split_after = [
-  " object is moved more than 10 feet from where you cast this spell, the glyph is",
-]
-
-[cards.spells.mtg.PHB.Goodberry]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Grasping Vine"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Grease]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Greater Invisibility"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Greater Restoration"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Guardian of Faith"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Guards and Wards"]
-font_size = 7
-split_after = [
-  " whole warded area radiates magic. A dispel magic cast on a specific effect, if",
-]
-
-[cards.spells.mtg.PHB.Guidance]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Guiding Bolt"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Gust of Wind"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Hail of Thorns"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Hallow]
-font_size = 7
-split_after = [
-  " of these effects apply to creatures in the area; you can designate whether the",
-]
-
-[cards.spells.mtg.PHB."Hallucinatory Terrain"]
-font_size = 7
-
-[cards.spells.mtg.PHB.Harm]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Haste]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Heal]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Healing Word"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Heat Metal"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Hellish Rebuke"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Heroes' Feast"]
-font_size = 8
-
-[cards.spells.mtg.PHB.Heroism]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Hex]
-font_size = 7
-split_after = [
-  " ends, you can use a bonus action on a subsequent turn of yours to curse a new",
-]
-
-[cards.spells.mtg.PHB."Hold Monster"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Hold Person"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Holy Aura"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Hunger of Hadar"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Hunter's Mark"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Hypnotic Pattern"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Ice Storm"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Identify]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Illusory Script"]
-font_size = 7
-
-[cards.spells.mtg.PHB.Imprisonment]
-font_size = 7
-split_after = [
-  " special component for this version of the spell is a fine chain of precious",
-]
-
-[cards.spells.mtg.PHB."Incendiary Cloud"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Inflict Wounds"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Insect Plague"]
-font_size = 7
-
-[cards.spells.mtg.PHB.Invisibility]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Jump]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Knock]
-font_size = 8
-
-[cards.spells.mtg.PHB."Legend Lore"]
-font_size = 7
-split_after = [
-  " information: \"Woe to the evildoer whose hand touches the axe, for even the haft",
-]
-
-[cards.spells.mtg.PHB."Leomund's Secret Chest"]
-font_size = 7
-split_after = [
-  " This effect ends if you cast this spell again, if the smaller replica chest is",
-]
-
-[cards.spells.mtg.PHB."Leomund's Tiny Hut"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Lesser Restoration"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Levitate]
-font_size = 7
-
-[cards.spells.mtg.PHB.Light]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Lightning Arrow"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Lightning Bolt"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Locate Animals or Plants"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Locate Creature"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Locate Object"]
-font_size = 8
-
-[cards.spells.mtg.PHB.Longstrider]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Mage Armor"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Mage Hand"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Magic Circle"]
-font_size = 7
-split_after = [
-  " the cylinder by nonmagical means. If the creature tries to use teleportation or",
-]
-
-[cards.spells.mtg.PHB."Magic Jar"]
-font_size = 7
-split_after = [
-  " soul becomes trapped in the container. On a success, the target resists",
-]
-
-[cards.spells.mtg.PHB."Magic Missile"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Magic Mouth"]
-font_size = 7
-split_after = [
-  " When you cast this spell, you can have the spell end after it delivers its",
-]
-
-[cards.spells.mtg.PHB."Magic Weapon"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Major Image"]
-font_size = 7
-split_after = [
-  " as you are within range of the illusion, you can use your action to cause the",
-]
-
-[cards.spells.mtg.PHB."Mass Cure Wounds"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Mass Heal"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Mass Healing Word"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Mass Suggestion"]
-font_size = 7
-split_after = [
-  " or do some other obviously harmful act automatically negates the effect of the",
-]
-
-[cards.spells.mtg.PHB.Maze]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Meld into Stone"]
-font_size = 7
-split_after = [
-  " fit within it) expels you and deals 6d6 bludgeoning damage to you. The stone's",
-]
-
-[cards.spells.mtg.PHB."Melf's Acid Arrow"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Mending]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Message]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Meteor Swarm"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Mind Blank"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Minor Illusion"]
-font_size = 7
-split_after = [
-  " uses its action to examine the sound or image, the creature can determine",
-]
-
-[cards.spells.mtg.PHB."Mirage Arcane"]
-font_size = 7
-split_after = [
-  " area disappears immediately.Creatures with truesight can see through the",
-]
-
-[cards.spells.mtg.PHB."Mirror Image"]
-font_size = 7
-split_after = [
-  " all other damage and effects. The spell ends when all three duplicates are",
-]
-
-[cards.spells.mtg.PHB.Mislead]
-font_size = 8
-
-[cards.spells.mtg.PHB."Misty Step"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Modify Memory"]
-font_size = 7
-split_after = [
-  " the target's memories are modified.While this charm lasts, you can affect the",
-]
-
-[cards.spells.mtg.PHB.Moonbeam]
-font_size = 7
-split_after = [
-  " If it fails, it also instantly reverts to its original form and can't assume",
-]
-
-[cards.spells.mtg.PHB."Mordenkainen's Faithful Hound"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Mordenkainen's Magnificent Mansion"]
-font_size = 7
-split_after = [
-  " and decorated as you choose. It contains sufficient food to serve a nine",
-]
-
-[cards.spells.mtg.PHB."Mordenkainen's Private Sanctum"]
-font_size = 7
-split_after = [
-  " properties:Sound can't pass through the barrier at the edge of the warded",
-]
-
-[cards.spells.mtg.PHB."Mordenkainen's Sword"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Move Earth"]
-font_size = 7
-split_after = [
-  " creatures in the area can't usually be trapped or injured by the ground's",
-]
-
-[cards.spells.mtg.PHB.Nondetection]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Nystul's Magic Aura"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Otiluke's Freezing Sphere"]
-font_size = 7
-split_after = [
-  " were swimming on the surface of frozen water are trapped in the ice. A trapped",
-]
-
-[cards.spells.mtg.PHB."Otiluke's Resilient Sphere"]
-font_size = 7
-split_after = [
-  " to push against the sphere's walls and thus roll the sphere at up to half the",
-]
-
-[cards.spells.mtg.PHB."Otto's Irresistible Dance"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Pass without Trace"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Passwall]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Phantasmal Force"]
-font_size = 7
-split_after = [
-  " real. The target rationalizes any illogical outcomes from interacting with the",
-]
-
-[cards.spells.mtg.PHB."Phantasmal Killer"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Phantom Steed"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Planar Ally"]
-font_size = 7
-split_after = [
-  " dungeon). You must be able to communicate with the creature to bargain for its",
-]
-
-[cards.spells.mtg.PHB."Planar Binding"]
-font_size = 7
-split_after = [
-  " If the creature was summoned or created by another spell, that spell's",
-]
-
-[cards.spells.mtg.PHB."Plane Shift"]
-font_size = 7
-split_after = [
-  " spaces next to the circle.You can use this spell to banish an unwilling",
-]
-
-[cards.spells.mtg.PHB."Plant Growth"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Poison Spray"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Polymorph]
-font_size = 7
-split_after = [
-  " dropping to 0 hit points, any excess damage carries over to its normal form. As",
-]
-
-[cards.spells.mtg.PHB."Power Word Heal"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Power Word Kill"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Power Word Stun"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Prayer of Healing"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Prestidigitation]
-font_size = 7
-split_after = [
-  " to three of its non-instantaneous effects active at a time, and you can dismiss",
-]
-
-[cards.spells.mtg.PHB."Prismatic Spray"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Prismatic Wall"]
-font_size = 7
-split_after = [
-  " or become blinded for 1 minute.The wall consists of seven layers, each with",
-]
-
-[cards.spells.mtg.PHB."Produce Flame"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Programmed Illusion"]
-font_size = 7
-split_after = [
-  " you could create an illusion of yourself to appear and warn off others who",
-]
-
-[cards.spells.mtg.PHB."Project Image"]
-font_size = 7
-split_after = [
-  " regard to your own surroundings.Physical interaction with the image reveals it",
-]
-
-[cards.spells.mtg.PHB."Protection from Energy"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Protection from Evil and Good"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Protection from Poison"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Purify Food and Drink"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Raise Dead"]
-font_size = 7
-split_after = [
-  " spell automatically fails.Coming back from the dead is an ordeal. The",
-]
-
-[cards.spells.mtg.PHB."Rary's Telepathic Bond"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Ray of Enfeeblement"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Ray of Frost"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Ray of Sickness"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Regenerate]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Reincarnate]
-font_size = 7
-
-[cards.spells.mtg.PHB."Remove Curse"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Resistance]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Resurrection]
-font_size = 7
-split_after = [
-  " by 1 until it disappears.Casting this spell to restore life to a creature",
-]
-
-[cards.spells.mtg.PHB."Reverse Gravity"]
-font_size = 7
-
-[cards.spells.mtg.PHB.Revivify]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Rope Trick"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Sacred Flame"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Sanctuary]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Scorching Ray"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Scrying]
-font_size = 7
-split_after = [
-  " see invisible objects sees the sensor as a luminous orb about the size of your",
-]
-
-[cards.spells.mtg.PHB."Searing Smite"]
-font_size = 7
-
-[cards.spells.mtg.PHB."See Invisibility"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Seeming]
-font_size = 7
-split_after = [
-  " objects pass through the hat, and anyone who touches it would feel nothing or",
-]
-
-[cards.spells.mtg.PHB.Sending]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Sequester]
-font_size = 7
-
-[cards.spells.mtg.PHB.Shapechange]
-font_size = 7
-split_after = [
-  " bonus in place of yours. You can't use any legendary actions or lair actions of",
-]
-
-[cards.spells.mtg.PHB.Shatter]
-font_size = 8
-
-[cards.spells.mtg.PHB.Shield]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Shield of Faith"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Shillelagh]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Shocking Grasp"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Silence]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Silent Image"]
-font_size = 7
-split_after = [
-  " with a successful Intelligence (Investigation) check against your spell save",
-]
-
-[cards.spells.mtg.PHB.Simulacrum]
-font_size = 7
-split_after = [
-  " simulacrum is friendly to you and creatures you designate. It obeys your",
-]
-
-[cards.spells.mtg.PHB.Sleep]
-font_size = 7
-split_after = [
-  " the total before moving on to the creature with the next lowest hit points.",
-]
-
-[cards.spells.mtg.PHB."Sleet Storm"]
-font_size = 8
-
-[cards.spells.mtg.PHB.Slow]
-font_size = 7
-split_after = [
-  " spell. If it can't, the spell is wasted.A creature affected by this spell makes",
-]
-
-[cards.spells.mtg.PHB."Spare the Dying"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Speak with Animals"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Speak with Dead"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Speak with Plants"]
-font_size = 7
-split_after = [
-  " a plant creature is in the area, you can communicate with it as if you shared a",
-]
-
-[cards.spells.mtg.PHB."Spider Climb"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Spike Growth"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Spirit Guardians"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Spiritual Weapon"]
-font_size = 7
-split_after = [
-  " weapon (as St. Cuthbert is known for his mace and Thor for his hammer)",
-]
-
-[cards.spells.mtg.PHB."Staggering Smite"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Stinking Cloud"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Stone Shape"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Stoneskin]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Storm of Vengeance"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Suggestion]
-font_size = 7
-split_after = [
-  " finishes what it was asked to do.You can also specify conditions that will",
-]
-
-[cards.spells.mtg.PHB.Sunbeam]
-font_size = 8
-
-[cards.spells.mtg.PHB.Sunburst]
-font_size = 8
-
-[cards.spells.mtg.PHB."Swift Quiver"]
-font_size = 8
-
-[cards.spells.mtg.PHB.Symbol]
-font_size = 7
-split_after = [
-  " what triggers the glyph when you cast the spell. For glyphs inscribed on a",
-]
-
-[cards.spells.mtg.PHB."Tasha's Hideous Laughter"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Telekinesis]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Telepathy]
-font_size = 8
-
-[cards.spells.mtg.PHB.Teleport]
-font_size = 7
-split_after = [
-  " seen once, possibly using magic. \"Description\" is a place whose location and",
-]
-
-[cards.spells.mtg.PHB."Teleportation Circle"]
-font_size = 7
-split_after = [
-  " you first gain the ability to cast this spell, you learn the sigil sequences",
-]
-
-[cards.spells.mtg.PHB."Tenser's Floating Disk"]
-font_size = 7
-split_after = [
-  " move more than 100 feet from the disk (typically because it can't move around",
-]
-
-[cards.spells.mtg.PHB.Thaumaturgy]
-font_size = 7
-
-[cards.spells.mtg.PHB."Thorn Whip"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Thunderous Smite"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Thunderwave]
-font_size = 8
-
-[cards.spells.mtg.PHB."Time Stop"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Tongues]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Transport via Plants"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Tree Stride"]
-font_size = 8
-
-[cards.spells.mtg.PHB."True Polymorph"]
-font_size = 7
-split_after = [
-  " returns to the number of hit points it had before it transformed. If it",
-]
-
-[cards.spells.mtg.PHB."True Resurrection"]
-font_size = 7
-
-[cards.spells.mtg.PHB."True Seeing"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."True Strike"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Tsunami]
-font_size = 7
-split_after = [
-  " take from the spell on subsequent rounds is reduced by 1d10. When the wall",
-]
-
-[cards.spells.mtg.PHB."Unseen Servant"]
-font_size = 7
-split_after = [
-  " you command the servant to perform a task that would move it more than 60 feet",
-]
-
-[cards.spells.mtg.PHB."Vampiric Touch"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Vicious Mockery"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Wall of Fire"]
-font_size = 7
-split_after = [
-  " creature that ends its turn within 10 feet of that side or inside the wall. A",
-]
-
-[cards.spells.mtg.PHB."Wall of Force"]
-font_size = 7
-split_after = [
-  " the wall instantly, however. The wall also extends into the Ethereal Plane,",
-]
-
-[cards.spells.mtg.PHB."Wall of Ice"]
-font_size = 7
-split_after = [
-  " to one side of the wall and must make a Dexterity saving throw. On a failed",
-]
-
-[cards.spells.mtg.PHB."Wall of Stone"]
-font_size = 7
-split_after = [
-  " object. The wall doesn't need to be vertical or rest on any firm foundation. It",
-]
-
-[cards.spells.mtg.PHB."Wall of Thorns"]
-font_size = 7
-split_after = [
-  " a creature takes 7d8 piercing damage, or half as much damage on a successful",
-]
-
-[cards.spells.mtg.PHB."Warding Bond"]
-font_size = 8
-
-[cards.spells.mtg.PHB."Water Breathing"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Water Walk"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB.Web]
-font_size = 7
-split_after = [
-  " a Strength check against your spell save DC. If it succeeds, it is no longer",
-]
-
-[cards.spells.mtg.PHB.Weird]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Wind Walk"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Wind Wall"]
-font_size = 7
-split_after = [
-  " automatically miss. (Boulders hurled by giants or siege engines, and similar",
-]
-
-[cards.spells.mtg.PHB.Wish]
-font_size = 7
-split_after = [
-  " grant up to ten creatures that you can see resistance to a damage type you",
-]
-
-[cards.spells.mtg.PHB."Witch Bolt"]
-font_size = 7
-
-[cards.spells.mtg.PHB."Word of Recall"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Wrathful Smite"]
-font_size = 8.5
-
-[cards.spells.mtg.PHB."Zone of Truth"]
-font_size = 8.5
-
-[cards.spells.mtg.SCC."Borrowed Knowledge"]
-font_size = 8.5
-
-[cards.spells.mtg.SCC."Kinetic Jaunt"]
-font_size = 8.5
-
-[cards.spells.mtg.SCC."Silvery Barbs"]
-font_size = 8.5
-
-[cards.spells.mtg.SCC."Vortex Warp"]
-font_size = 8.5
-
-[cards.spells.mtg.SCC."Wither and Bloom"]
-font_size = 7
-
-[cards.spells.mtg.SatO."Gate Seal"]
-font_size = 8.5
-
-[cards.spells.mtg.SatO."Warp Sense"]
-font_size = 8
-
-[cards.spells.mtg.TCE."Blade of Disaster"]
-font_size = 7
-
-[cards.spells.mtg.TCE."Booming Blade"]
-font_size = 7.5
-
-[cards.spells.mtg.TCE."Dream of the Blue Veil"]
-font_size = 7
-split_after = [
-  " born on the other world, which causes your destination to be a safe location",
-]
-
-[cards.spells.mtg.TCE."Green-Flame Blade"]
-font_size = 7
-
-[cards.spells.mtg.TCE."Intellect Fortress"]
-font_size = 8.5
-
-[cards.spells.mtg.TCE."Lightning Lure"]
-font_size = 8.5
-
-[cards.spells.mtg.TCE."Mind Sliver"]
-font_size = 8.5
-
-[cards.spells.mtg.TCE."Spirit Shroud"]
-font_size = 7
-
-[cards.spells.mtg.TCE."Summon Aberration"]
-font_size = 7
-split_after = [
-  " count, but it takes its turn immediately after yours. It obeys your verbal",
-]
-
-[cards.spells.mtg.TCE."Summon Beast"]
-font_size = 7
-split_after = [
-  " In combat, the creature shares your initiative count, but it takes its turn",
-]
-
-[cards.spells.mtg.TCE."Summon Celestial"]
-font_size = 7
-split_after = [
-  " action required by you). If you don't issue any, it takes the Dodge action and",
-]
-
-[cards.spells.mtg.TCE."Summon Construct"]
-font_size = 7
-split_after = [
-  " creature is an ally to you and your companions. In combat, the creature shares",
-]
-
-[cards.spells.mtg.TCE."Summon Elemental"]
-font_size = 7
-split_after = [
-  " In combat, the creature shares your initiative count, but it takes its turn",
-]
-
-[cards.spells.mtg.TCE."Summon Fey"]
-font_size = 7
-split_after = [
-  " count, but it takes its turn immediately after yours. It obeys your verbal",
-]
-
-[cards.spells.mtg.TCE."Summon Fiend"]
-font_size = 7
-split_after = [
-  " count, but it takes its turn immediately after yours. It obeys your verbal",
-]
-
-[cards.spells.mtg.TCE."Summon Shadowspawn"]
-font_size = 7
-split_after = [
-  " count, but it takes its turn immediately after yours. It obeys your verbal",
-]
-
-[cards.spells.mtg.TCE."Summon Undead"]
-font_size = 7
-split_after = [
-  " count, but it takes its turn immediately after yours. It obeys your verbal",
-]
-
-[cards.spells.mtg.TCE."Sword Burst"]
-font_size = 8.5
-
-[cards.spells.mtg.TCE."Tasha's Caustic Brew"]
-font_size = 8.5
-
-[cards.spells.mtg.TCE."Tasha's Mind Whip"]
-font_size = 8
-
-[cards.spells.mtg.TCE."Tasha's Otherworldly Guise"]
-font_size = 7
-split_after = [
-  " for the attack and damage rolls.You can attack twice, instead of once, when",
-]
-
-[cards.spells.mtg.XGE."Abi-Dalzim's Horrid Wilting"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Absorb Elements"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Aganazzar's Scorcher"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Beast Bond"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Bones of the Earth"]
-font_size = 7
-split_after = [
-  " must succeed on a Dexterity saving throw or be lifted by the pillar. A creature",
-]
-
-[cards.spells.mtg.XGE.Catapult]
-font_size = 7.5
-
-[cards.spells.mtg.XGE.Catnap]
-font_size = 8
-
-[cards.spells.mtg.XGE."Cause Fear"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE.Ceremony]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Chaos Bolt"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Charm Monster"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Control Flames"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Control Winds"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Create Bonfire"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Create Homunculus"]
-font_size = 7
-split_after = [
-  " and current hit points are both increased by it. This process can reduce you",
-]
-
-[cards.spells.mtg.XGE."Crown of Stars"]
-font_size = 7.5
-
-[cards.spells.mtg.XGE."Danse Macabre"]
-font_size = 7
-split_after = [
-  " action the creatures will take and where they will move during their next turn,",
-]
-
-[cards.spells.mtg.XGE.Dawn]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Dragon's Breath"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Druid Grove"]
-font_size = 7
-split_after = [
-  " the entire area. That spell's caster chooses which effect to end. Only when all",
-]
-
-[cards.spells.mtg.XGE."Dust Devil"]
-font_size = 7
-split_after = [
-  " over sand, dust, loose dirt, or light gravel, it sucks up the material and",
-]
-
-[cards.spells.mtg.XGE."Earth Tremor"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE.Earthbind]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Elemental Bane"]
-font_size = 8
-
-[cards.spells.mtg.XGE."Enemies Abound"]
-font_size = 7.5
-
-[cards.spells.mtg.XGE.Enervation]
-font_size = 7
-
-[cards.spells.mtg.XGE."Erupting Earth"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Far Step"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Find Greater Steed"]
-font_size = 7
-split_after = [
-  " disappears temporarily when it drops to 0 hit points or when you dismiss it",
-]
-
-[cards.spells.mtg.XGE."Flame Arrows"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE.Frostbite]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Guardian of Nature"]
-font_size = 7.5
-
-[cards.spells.mtg.XGE.Gust]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Healing Spirit"]
-font_size = 7
-split_after = [
-  " number of times, the spirit disappears.As a bonus action on your turn, you can",
-]
-
-[cards.spells.mtg.XGE."Holy Weapon"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Ice Knife"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Illusory Dragon"]
-font_size = 7
-split_after = [
-  " fire, lightning, necrotic, or poison. Each creature in the cone must make an",
-]
-
-[cards.spells.mtg.XGE.Immolation]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Infernal Calling"]
-font_size = 7
-split_after = [
-  " in its attacking you if it thinks it can prevail, or trying to tempt you to",
-]
-
-[cards.spells.mtg.XGE.Infestation]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Investiture of Flame"]
-font_size = 7.5
-
-[cards.spells.mtg.XGE."Investiture of Ice"]
-font_size = 7.5
-
-[cards.spells.mtg.XGE."Investiture of Stone"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Investiture of Wind"]
-font_size = 7.5
-
-[cards.spells.mtg.XGE.Invulnerability]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Life Transference"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Maddening Darkness"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE.Maelstrom]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Magic Stone"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Mass Polymorph"]
-font_size = 7
-split_after = [
-  " hit points can't be replaced by temporary hit points from another source.",
-]
-
-[cards.spells.mtg.XGE."Maximilian's Earthen Grasp"]
-font_size = 7
-split_after = [
-  " you can cause the hand to reach for a different creature or to move to a",
-]
-
-[cards.spells.mtg.XGE."Melf's Minute Meteors"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Mental Prison"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Mighty Fortress"]
-font_size = 7
-split_after = [
-  " keep stands inside the enclosed area. The keep has a square base that is 50",
-]
-
-[cards.spells.mtg.XGE."Mind Spike"]
-font_size = 8
-
-[cards.spells.mtg.XGE."Mold Earth"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Negative Energy Flood"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Power Word Pain"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Primal Savagery"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Primordial Ward"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Psychic Scream"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE.Pyrotechnics]
-font_size = 8.5
-
-[cards.spells.mtg.XGE.Scatter]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Shadow Blade"]
-font_size = 7
-split_after = [
-  " the end of the turn. Thereafter, while the spell persists, you can use a bonus",
-]
-
-[cards.spells.mtg.XGE."Shadow of Moil"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Shape Water"]
-font_size = 7
-split_after = [
-  " have no more than two of its non-instantaneous effects active at a time, and",
-]
-
-[cards.spells.mtg.XGE."Sickening Radiance"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Skill Empowerment"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE.Skywrite]
-font_size = 8.5
-
-[cards.spells.mtg.XGE.Snare]
-font_size = 7
-split_after = [
-  " the creature or someone else who can reach it can use an action to make",
-]
-
-[cards.spells.mtg.XGE."Snilloc's Snowball Swarm"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Soul Cage"]
-font_size = 8
-
-[cards.spells.mtg.XGE."Steel Wind Strike"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Storm Sphere"]
-font_size = 7
-split_after = [
-  " roll if the target is in the sphere. On a hit, the target takes 4d6 lightning",
-]
-
-[cards.spells.mtg.XGE."Summon Greater Demon"]
-font_size = 7
-split_after = [
-  " telling it what it must do on its next turn. If you issue no command, it spends",
-]
-
-[cards.spells.mtg.XGE."Summon Lesser Demons"]
-font_size = 7
-split_after = [
-  " demons are hostile to all creatures, including you. Roll initiative for the",
-]
-
-[cards.spells.mtg.XGE."Synaptic Static"]
-font_size = 8
-
-[cards.spells.mtg.XGE."Temple of the Gods"]
-font_size = 7
-split_after = [
-  " The smell of burning incense fills the air within, and the temperature is",
-]
-
-[cards.spells.mtg.XGE."Tenser's Transformation"]
-font_size = 7
-split_after = [
-  " benefit if you already have a feature, like Extra Attack, that gives you extra",
-]
-
-[cards.spells.mtg.XGE."Thunder Step"]
-font_size = 7
-split_after = [
-  " there must be an unoccupied space within 5 feet of your destination space for",
-]
-
-[cards.spells.mtg.XGE.Thunderclap]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Tidal Wave"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Tiny Servant"]
-font_size = 7
-split_after = [
-  " its next turn, or you can issue a simple, general command, such as to fetch a",
-]
-
-[cards.spells.mtg.XGE."Toll the Dead"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Transmute Rock"]
-font_size = 7
-split_after = [
-  " make a Dexterity saving throw. A creature takes 4d8 bludgeoning damage on a",
-]
-
-[cards.spells.mtg.XGE."Vitriolic Sphere"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Wall of Light"]
-font_size = 7
-split_after = [
-  " save, a creature takes 4d8 radiant damage, and it is blinded for 1 minute.",
-]
-
-[cards.spells.mtg.XGE."Wall of Sand"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Wall of Water"]
-font_size = 7
-
-[cards.spells.mtg.XGE."Warding Wind"]
-font_size = 8
-
-[cards.spells.mtg.XGE."Watery Sphere"]
-font_size = 7
-split_after = [
-  " or smaller creatures or one Large creature. If the sphere restrains a creature",
-]
-
-[cards.spells.mtg.XGE.Whirlwind]
-font_size = 7
-split_after = [
-  " in the whirlwind until the spell ends. When a creature starts its turn",
-]
-
-[cards.spells.mtg.XGE."Word of Radiance"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Wrath of Nature"]
-font_size = 8.5
-
-[cards.spells.mtg.XGE."Zephyr Strike"]
-font_size = 8.5
-
-[cards.feats.mtg.BGG."Ember of the Fire Giant"]
-font_size = 8.5
-
-[cards.feats.mtg.BGG."Fury of the Frost Giant"]
-font_size = 8.5
-
-[cards.feats.mtg.BGG."Guile of the Cloud Giant"]
-font_size = 8.5
-
-[cards.feats.mtg.BGG."Keenness of the Stone Giant"]
-font_size = 8.5
-
-[cards.feats.mtg.BGG."Rune Shaper"]
-font_size = 8.5
-
-[cards.feats.mtg.BGG."Soul of the Storm Giant"]
-font_size = 8.5
-
-[cards.feats.mtg.BGG."Strike of the Giants"]
-font_size = 8.5
-
-[cards.feats.mtg.BGG."Vigor of the Hill Giant"]
-font_size = 8.5
-
-[cards.feats.mtg.BMT.Cartomancer]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Adept of the Black Robes"]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Adept of the Red Robes"]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Adept of the White Robes"]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Divinely Favored"]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Initiate of High Sorcery"]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Knight of the Crown"]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Knight of the Rose"]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Knight of the Sword"]
-font_size = 8.5
-
-[cards.feats.mtg.DSotDQ."Squire of Solamnia"]
-font_size = 8.5
-
-[cards.feats.mtg.ERLW."Aberrant Dragonmark"]
-font_size = 8.5
-
-[cards.feats.mtg.ERLW."Revenant Blade"]
-font_size = 8.5
-
-[cards.feats.mtg.FTD."Gift of the Chromatic Dragon"]
-font_size = 8.5
-
-[cards.feats.mtg.FTD."Gift of the Gem Dragon"]
-font_size = 8.5
-
-[cards.feats.mtg.FTD."Gift of the Metallic Dragon"]
-font_size = 8.5
-
-[cards.feats.mtg.MTF."Svirfneblin Magic"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Actor]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Alert]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Athlete]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Charger]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Crossbow Expert"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Defensive Duelist"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Dual Wielder"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Dungeon Delver"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Durable]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Elemental Adept"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Grappler]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Great Weapon Master"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Healer]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Heavily Armored"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Heavy Armor Master"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Inspiring Leader"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Keen Mind"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Lightly Armored"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Linguist]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Lucky]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Mage Slayer"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Magic Initiate"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Martial Adept"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Medium Armor Master"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Mobile]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Moderately Armored"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Mounted Combatant"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Observant]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Polearm Master"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Resilient]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Ritual Caster"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Savage Attacker"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Sentinel]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Sharpshooter]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Shield Master"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Skilled]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Skulker]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Spell Sniper"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Tavern Brawler"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB.Tough]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."War Caster"]
-font_size = 8.5
-
-[cards.feats.mtg.PHB."Weapon Master"]
-font_size = 8.5
-
-[cards.feats.mtg.PSK.Quicksmithing]
-font_size = 8.5
-
-[cards.feats.mtg.PSK."Servo Crafting"]
-font_size = 8.5
-
-[cards.feats.mtg.PSX."Vampiric Exultation"]
-font_size = 8.5
-
-[cards.feats.mtg.SCC."Strixhaven Initiate"]
-font_size = 8.5
-
-[cards.feats.mtg.SCC."Strixhaven Mascot"]
-font_size = 8.5
-
-[cards.feats.mtg.SatO."Agent of Order"]
-font_size = 8.5
-
-[cards.feats.mtg.SatO."Baleful Scion"]
-font_size = 8.5
-
-[cards.feats.mtg.SatO."Cohort of Chaos"]
-font_size = 8.5
-
-[cards.feats.mtg.SatO."Outlands Envoy"]
-font_size = 8.5
-
-[cards.feats.mtg.SatO."Planar Wanderer"]
-font_size = 8.5
-
-[cards.feats.mtg.SatO."Righteous Heritor"]
-font_size = 8.5
-
-[cards.feats.mtg.SatO."Scion of the Outer Planes"]
-font_size = 8.5
-
-[cards.feats.mtg.TCE."Artificer Initiate"]
-font_size = 8.5
-
-[cards.feats.mtg.TCE.Chef]
-font_size = 8.5
-
-[cards.feats.mtg.TCE.Crusher]
-font_size = 8.5
-
-[cards.feats.mtg.TCE."Eldritch Adept"]
-font_size = 8.5
-
-[cards.feats.mtg.TCE."Fey Touched"]
-font_size = 8.5
-
-[cards.feats.mtg.TCE."Fighting Initiate"]
-font_size = 8.5
-
-[cards.feats.mtg.TCE.Gunner]
-font_size = 8.5
-
-[cards.feats.mtg.TCE."Metamagic Adept"]
-font_size = 8.5
-
-[cards.feats.mtg.TCE.Piercer]
-font_size = 8.5
-
-[cards.feats.mtg.TCE.Poisoner]
-font_size = 8.5
-
-[cards.feats.mtg.TCE."Shadow Touched"]
-font_size = 8.5
-
-[cards.feats.mtg.TCE."Skill Expert"]
-font_size = 8.5
-
-[cards.feats.mtg.TCE.Slasher]
-font_size = 8.5
-
-[cards.feats.mtg.TCE.Telekinetic]
-font_size = 8.5
-
-[cards.feats.mtg.TCE.Telepathic]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Bountiful Luck"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Dragon Fear"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Dragon Hide"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Drow High Magic"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Dwarven Fortitude"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Elven Accuracy"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Fade Away"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Fey Teleportation"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Flames of Phlegethos"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Infernal Constitution"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Orcish Fury"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE.Prodigy]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Second Chance"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Squat Nimbleness"]
-font_size = 8.5
-
-[cards.feats.mtg.XGE."Wood Elf Magic"]
-font_size = 8.5
-
 [cards.features.mtg.BGG."Demiurgic Colossus"]
 font_size = 8.5
 
@@ -11606,6 +10082,1071 @@ font_size = 8.5
 font_size = 8.5
 
 [cards.features.mtg.XGE."Zealous Presence"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG.Amorphous]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Armored Casing"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Astral Fire"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Astral Spark"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Astral Trance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Built for Success"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Chameleon Carapace"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Dexterous Feet"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Fey Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Firearms Mastery"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG.Glide]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Hadozee Dodge"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Healing Machine"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Hippo Build"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Hold Breath"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Keen Senses"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Mechanical Nature"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Natural Resilience"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Secondary Arms"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Sentry's Rest"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Shape Self"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG.Sleepless]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Specialized Design"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Starlight Step"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AAG."Thri-kreen Telepathy"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AI."Black Blood Healing"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AI."Limited Telepathy"]
+font_size = 8.5
+
+[cards.racial_features.3x5.AI.Persuasive]
+font_size = 8.5
+
+[cards.racial_features.3x5.AI."Telepathic Insight"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Aggressive]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Ambusher]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Amphibious]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Bite]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Blindsight]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Brittle Bones"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Celestial Legacy"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Celestial Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Chameleon Skin"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Dive Attack"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Gnome Cunning"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Hold Breath"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Innate Spellcasting"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Keen Hearing and Smell"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Martial Advantage"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Mimicry]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Natural Armor"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Nimble Escape"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Otherworldly Perception"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Pack Tactics"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Rampage]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Slippery]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Speak with Frogs and Toads"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Standing Leap"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Stench]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Stone Camouflage"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Sunlight Sensitivity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Superior Darkvision"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Swamp Camouflage"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG.Talons]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Undead Fortitude"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DMG."Undead Nature"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DSotDQ.Fearless]
+font_size = 8.5
+
+[cards.racial_features.3x5.DSotDQ."Kender Curiosity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.DSotDQ.Taunt]
+font_size = 8.5
+
+[cards.racial_features.3x5.EEPC.Flight]
+font_size = 8.5
+
+[cards.racial_features.3x5.EEPC.Talons]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW.Aggressive]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Changeling Instincts"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Constructed Resilience"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Dual Mind"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Integrated Protection"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW.Long-Limbed]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Mental Discipline"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Mind Link"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Powerful Build"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Primal Intuition"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Sentry's Rest"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Severed from Dreams"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW.Shapechanger]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW.Shifting]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW.Sneaky]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Specialized Design"]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW.Speed]
+font_size = 8.5
+
+[cards.racial_features.3x5.ERLW."Surprise Attack"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Breath Weapon"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Chromatic Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Chromatic Warding"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Draconic Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Gem Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Gem Flight"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Metallic Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Metallic Breath Weapon"]
+font_size = 8.5
+
+[cards.racial_features.3x5.FTD."Psionic Mind"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Animal Enhancement"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR.Charge]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Equine Build"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR.Fey]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Goring Rush"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Hammering Horns"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR.Hooves]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR.Horns]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Imposing Presence"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Keen Smell"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Loxodon Serenity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Natural Armor"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Partially Amphibious"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Powerful Build"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR.Survivor]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Tireless Precision"]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR.Trunk]
+font_size = 8.5
+
+[cards.racial_features.3x5.GGR."Vedalken Dispassion"]
+font_size = 8.5
+
+[cards.racial_features.3x5.LR."Leviathan Will"]
+font_size = 8.5
+
+[cards.racial_features.3x5.LR."Limited Amphibiousness"]
+font_size = 8.5
+
+[cards.racial_features.3x5.LR."Natural Armor"]
+font_size = 8.5
+
+[cards.racial_features.3x5.LR."Observant & Athletic"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT.Claws]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT."Daunting Roar"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT.Fey]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT."Hunter's Instincts"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT."Magic Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT."Mirthful Leaps"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT.Ram]
+font_size = 8.5
+
+[cards.racial_features.3x5.MOT.Reveler]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Adrenaline Rush"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Amphibious]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Astral Knowledge"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Bestial Instincts"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Bite]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Blessing of the Raven Queen"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Cat's Claws"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Cat's Talent"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Celestial Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Celestial Revelation"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Changeling Instincts"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Charge]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Child of the Sea"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Claws]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Control Air and Water"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Draconic Cry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Duergar Magic"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Dwarven Resilience"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Emissary of the Sea"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Equine Build"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Expert Duplication"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Fairy Magic"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Feline Agility"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Fey Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Fey Gift"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Fey Step"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Firbolg Magic"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Flight]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Fortune from the Many"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Friend of the Sea"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Fury of the Small"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Gift of the Svirfneblin"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Githyanki Psionics"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Githzerai Psionics"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Gnomish Magic Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Goring Rush"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Guardian of the Depths"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Hammering Horns"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Hare-Trigger]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Healing Hands"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Hidden Step"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Hold Breath"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Hooves]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Horns]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Hungry Jaws"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Keen Senses"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Kenku Recall"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Kobold Legacy"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Labyrinthine Recall"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Leporine Senses"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Light Bearer"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Little Giant"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Long-Limbed]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Lucky Footwork"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Magic Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Mental Discipline"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Mimicry]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Mirthful Leaps"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Mountain Born"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Natural Affinity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Natural Armor"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Nature's Intuition"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Necrotic Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Nimble Escape"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Poison Resilience"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Powerful Build"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Psionic Fortitude"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Psychic Resilience"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Rabbit Hop"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Ram]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Relentless Endurance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Reveler]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Serpentine Spellcasting"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Shapechanger]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Shell Defense"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Shifting]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Sneaky]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Speech of Beast and Leaf"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Speed]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Stone's Endurance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Surprise Attack"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Svirfneblin Camouflage"]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Talons]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM.Trance]
+font_size = 8.5
+
+[cards.racial_features.3x5.MPMM."Wind Caller"]
+font_size = 8.5
+
+[cards.racial_features.3x5.OGA.Amphibious]
+font_size = 8.5
+
+[cards.racial_features.3x5.OGA."Arboreal Alertness"]
+font_size = 8.5
+
+[cards.racial_features.3x5.OGA."Poison Immunity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.OGA."Poisonous Skin"]
+font_size = 8.5
+
+[cards.racial_features.3x5.OGA."Standing Leap"]
+font_size = 8.5
+
+[cards.racial_features.3x5.OGA."Water Dependency"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB.Brave]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Breath Weapon"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Damage Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Draconic Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Dwarven Combat Training"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Dwarven Resilience"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Fey Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Gnome Cunning"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Halfling Nimbleness"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Hellish Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Infernal Legacy"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Keen Senses"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB.Lucky]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB.Menacing]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Relentless Endurance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Savage Attacks"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Skill Versatility"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB.Speed]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB.Stonecunning]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB."Tool Proficiency"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PHB.Trance]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA.Flight]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Khenra Twins"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Khenra Weapon Training"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA.Menacing]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Natural Weapon"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Natural Weapons"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Poison Affinity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Poison Immunity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Relentless Endurance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Savage Attacks"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSA."Speed Burst"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSD.Flight]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSD.Hawkeyed]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Aether Lore"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Artisan's Expertise"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Born of Aether"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Dwarven Resilience"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Dwarven Toughness"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Elf Culture"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Elf Weapon Training"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Fey Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Gift of the Aetherborn"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Keen Senses"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK.Menacing]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK.Speed]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK.Trance]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSK."Vedalken Cunning"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSX.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSX.Flight]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSX.Menacing]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSX."Relentless Endurance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSX."Savage Attacks"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSX."Siren's Song"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ.Amphibious]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ."Blood Thirst"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ.Brave]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ.Climbing]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ."Fey Ancestry"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ.Grit]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ."Keen Senses"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ."Kor Climbing"]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ.Lucky]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ.Swimming]
+font_size = 8.5
+
+[cards.racial_features.3x5.PSZ."Vampiric Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.SCC.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.SCC.Flight]
+font_size = 8.5
+
+[cards.racial_features.3x5.SCC."Silent Feathers"]
+font_size = 8.5
+
+[cards.racial_features.3x5.TCE.Feat]
+font_size = 8.5
+
+[cards.racial_features.3x5.TCE."Variable Trait"]
+font_size = 8.5
+
+[cards.racial_features.3x5.TTP.Claws]
+font_size = 8.5
+
+[cards.racial_features.3x5.TTP."Hold Breath"]
+font_size = 8.5
+
+[cards.racial_features.3x5.TTP."Natural Armor"]
+font_size = 8.5
+
+[cards.racial_features.3x5.TTP."Shell Defense"]
+font_size = 8.5
+
+[cards.racial_features.3x5.TTP."Survival Instinct"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM.Aggressive]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM.Amphibious]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM.Bite]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Cat's Claws"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Cat's Talents"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Celestial Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Control Air and Water"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Cunning Artisan"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Emissary of the Sea"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Expert Forgery"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Feline Agility"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Firbolg Magic"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Fury of the Small"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Grovel, Cower, and Beg"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Guardians of the Depths"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Healing Hands"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Hidden Step"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Hold Breath"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Hungry Jaws"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Hunter's Lore"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Innate Spellcasting"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Kenku Training"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Light Bearer"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM.Long-Limbed]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Magic Resistance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Martial Training"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM.Mimicry]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Mountain Born"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Natural Armor"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Natural Athlete"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Nimble Escape"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Pack Tactics"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Poison Immunity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Powerful Build"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Primal Intuition"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Saving Face"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM.Sneaky]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Speech of Beast and Leaf"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Stone's Endurance"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Sunlight Sensitivity"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Surprise Attack"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VGM."Swim Speed"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VRGR."Ancestral Legacy"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VRGR.Darkvision]
+font_size = 8.5
+
+[cards.racial_features.3x5.VRGR."Deathless Nature"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VRGR."Eerie Token"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VRGR."Hex Magic"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VRGR."Knowledge from a Past Life"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VRGR."Spider Climb"]
+font_size = 8.5
+
+[cards.racial_features.3x5.VRGR."Vampiric Bite"]
+font_size = 8.5
+
+[cards.racial_features.3x5.WBtW."Fairy Magic"]
+font_size = 8.5
+
+[cards.racial_features.3x5.WBtW.Flight]
+font_size = 8.5
+
+[cards.racial_features.3x5.WBtW.Hare-Trigger]
+font_size = 8.5
+
+[cards.racial_features.3x5.WBtW."Leporine Senses"]
+font_size = 8.5
+
+[cards.racial_features.3x5.WBtW."Lucky Footwork"]
+font_size = 8.5
+
+[cards.racial_features.3x5.WBtW."Rabbit Hop"]
 font_size = 8.5
 
 [cards.racial_features.mtg.AAG.Amorphous]
