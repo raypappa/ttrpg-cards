@@ -20,11 +20,17 @@ Usage:
     uv run scripts/check_overflow.py --generate feats --source PHB
     uv run scripts/check_overflow.py --generate class-features --class Fighter
     uv run scripts/check_overflow.py --generate racial-features --race Elf
+
+    # JSON output (machine-readable, suppresses human-readable output):
+    uv run scripts/check_overflow.py --generate spells --source PHB --json
+    uv run scripts/check_overflow.py cards/ --json
 """
 
 from __future__ import annotations
 
+import json
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -225,6 +231,13 @@ def _extract_card_title(card_el: object) -> str:
     is_flag=True,
     help="Keep the browser open at the end until Enter is pressed",
 )
+@click.option(
+    "--json",
+    "-j",
+    "json_output",
+    is_flag=True,
+    help="Output results as JSON (suppresses human-readable output)",
+)
 def main(
     input_path: str | None,
     generate_type: str | None,
@@ -236,6 +249,7 @@ def main(
     font_size: float | None,
     headful: bool,
     pause: bool,
+    json_output: bool,
 ) -> None:
     """Check card HTML for text overflow using a headless browser."""
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
@@ -245,7 +259,7 @@ def main(
 
     generated_tmp: Path | None = None
     if generate_type:
-        click.echo(f"Generating HTML for {generate_type} ({card_size})...")
+        click.echo(f"Generating HTML for {generate_type} ({card_size})...", err=json_output)
         generated_tmp = _generate_html(
             card_type=generate_type,
             size=card_size,
@@ -259,7 +273,7 @@ def main(
         html = _patch_fonts_for_browser(html)
         generated_tmp.write_text(html, encoding="utf-8")
         html_files: list[Path] = [generated_tmp]
-        click.echo(f"Generated {generated_tmp.name}.")
+        click.echo(f"Generated {generated_tmp.name}.", err=json_output)
     elif input_path:
         html_files = _resolve_html_path(input_path)
         if not html_files:
@@ -275,19 +289,20 @@ def main(
         click.echo("Error: provide an INPUT_PATH or use --generate.", err=True)
         sys.exit(1)
 
-    click.echo(f"Checking {len(html_files)} HTML file(s)...")
+    click.echo(f"Checking {len(html_files)} HTML file(s)...", err=json_output)
 
     total_overflow = 0
     total_cards = 0
+    file_results: list[dict] = []
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not headful)
         page = browser.new_page()
 
         for html_file in html_files:
-            click.echo(f"\n--- {html_file.name} ---")
+            click.echo(f"\n--- {html_file.name} ---", err=json_output)
 
-            overflow_results: list[dict] = []
+            overflow_results: list[dict[str, int | str]] = []
 
             page.goto(f"file://{html_file.resolve()}")
             page.wait_for_load_state("networkidle")
@@ -310,16 +325,28 @@ def main(
                         }
                     )
 
+            file_result: dict[str, object] = {
+                "file": html_file.name,
+                "total_cards": card_count,
+                "overflow_count": len(overflow_results),
+                "overflow_cards": overflow_results,
+            }
+            file_results.append(file_result)
+
             if overflow_results:
                 total_overflow += len(overflow_results)
-                click.echo(f"OVERFLOW: {len(overflow_results)} of {card_count} cards:")
+                click.echo(
+                    f"OVERFLOW: {len(overflow_results)} of {card_count} cards:", err=json_output
+                )
                 for result in overflow_results:
-                    click.echo(f'  #{result["index"] + 1}: "{result["title"]}"')
+                    click.echo(
+                        f'  #{int(result["index"]) + 1}: "{result["title"]}"', err=json_output
+                    )
                     last_vis = result.get("last_visible", "")
                     if last_vis:
-                        click.echo(f'      ends at: "{last_vis}"')
+                        click.echo(f'      ends at: "{last_vis}"', err=json_output)
             else:
-                click.echo(f"OK — all {card_count} cards fit.")
+                click.echo(f"OK — all {card_count} cards fit.", err=json_output)
 
         if pause:
             click.echo("\nBrowser is open. Press Enter to close and exit...")
@@ -329,17 +356,30 @@ def main(
 
     # Cleanup temp file if generated
     if generated_tmp:
-        generated_tmp.parent.rmdir()
+        shutil.rmtree(generated_tmp.parent)
 
-    click.echo("")
-    if total_overflow:
-        click.echo(
-            f"TOTAL: {total_overflow} of {total_cards} cards overflow across {len(html_files)} file(s)."
-        )
-        sys.exit(1)
+    # Build final output
+    output: dict[str, object] = {
+        "files": file_results,
+        "summary": {
+            "total_files": len(html_files),
+            "total_cards": total_cards,
+            "total_overflow": total_overflow,
+        },
+    }
+
+    if json_output:
+        click.echo(json.dumps(output, indent=2))
     else:
-        click.echo(f"OK — all {total_cards} cards fit across {len(html_files)} file(s).")
-        sys.exit(0)
+        click.echo("")
+        if total_overflow:
+            click.echo(
+                f"TOTAL: {total_overflow} of {total_cards} cards overflow across {len(html_files)} file(s)."
+            )
+        else:
+            click.echo(f"OK — all {total_cards} cards fit across {len(html_files)} file(s).")
+
+    sys.exit(1 if total_overflow else 0)
 
 
 if __name__ == "__main__":
