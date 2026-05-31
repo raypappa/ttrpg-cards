@@ -93,7 +93,15 @@ LAST_VISIBLE_WORDS_JS = """el => {
     if (lastSpace > 0) {
         lastVisible = lastVisible.substring(0, lastSpace);
     }
-    return lastVisible.length > 60 ? "..." + lastVisible.slice(-60) : lastVisible;
+    if (lastVisible.length > 60) {
+        var tail = lastVisible.slice(-60);
+        var firstSpace = tail.indexOf(' ');
+        if (firstSpace > 0) {
+            return tail.substring(firstSpace);
+        }
+        return tail;
+    }
+    return lastVisible;
 }"""
 
 

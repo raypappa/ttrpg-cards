@@ -602,7 +602,7 @@ class _GenConfig[T]:
     filter_fn: Callable[[list[dict], str | None, str | None], list[dict]]
     sort_key: Callable[[dict], Any]
     model_converter: Callable[[dict], T]
-    slots_builder: Callable[[T, CardSize, CardConfig | None], list[CardSlot]]
+    slots_builder: Callable[[T, CardSize, CardConfig], list[CardSlot]]
     entries_fn: Callable[[T], list[Entry]]
     name_source_fn: Callable[[T], tuple[str, str]]
     card_type: CardType
