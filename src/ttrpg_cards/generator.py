@@ -49,7 +49,7 @@ from .models import (
 )
 from .renderer import render_document
 from .renderer import write_pdf as _write_pdf
-from .renderer.layout import baselineskip_for, pick_font_size
+from .renderer.layout import baselineskip_for
 from .text import strip_5etools_tags
 
 if TYPE_CHECKING:
@@ -91,17 +91,6 @@ def _clean_entry_text(text: str) -> str:
     """Strip 5etools tags, collapse whitespace."""
     cleaned = strip_5etools_tags(text)
     return re.sub(r"\s+", " ", cleaned).strip()
-
-
-def _entries_text(entries: list[Entry]) -> str:
-    """Join all entry text into one string for font/layout estimation."""
-    parts: list[str] = []
-    for e in entries:
-        if isinstance(e, TextEntry):
-            parts.append(e.text)
-        elif isinstance(e, ListEntry):
-            parts.extend(e.items)
-    return "  ".join(parts)
 
 
 def _entry_text(entry: Entry) -> str:
@@ -414,10 +403,8 @@ def _output_stem(
 def _build_slots_generic(
     entries: list[Entry],
     name: str,
-    size: CardSize,
     card_type: CardType,
-    card_config: CardConfig | None,
-    font_kwargs: dict[str, Any],
+    card_config: CardConfig,
     build_slot: Callable[[int, bool, str, list[Entry], float, float], CardSlot],
 ) -> list[CardSlot]:
     """Generic slot-building pipeline.
@@ -428,29 +415,22 @@ def _build_slots_generic(
         The entry list to split.
     name
         Card name used for continuation tags (e.g. "Fireball").
-    size, card_type, card_config
-        Layout parameters.
-    font_kwargs
-        Extra kwargs forwarded to pick_font_size (e.g. has_material).
+    card_type, card_config
+        Layout parameters.  *card_config.font_size* must be set —
+        no dynamic auto-sizing fallback.
     build_slot
         Callback called once per chunk:
         (chunk_index, is_last, card_name, chunk_entries, font_pt, baseline_pt) → CardSlot
     """
-    n_paragraphs = sum(1 for e in entries if isinstance(e, TextEntry))
-    n_list_items = sum(len(e.items) for e in entries if isinstance(e, ListEntry))
-
-    if card_config and card_config.font_size is not None:
-        font_pt = card_config.font_size
-        baseline_pt = baselineskip_for(font_pt)
-    else:
-        font_pt, baseline_pt = pick_font_size(
-            _entries_text(entries),
-            size=size,
-            card_type=card_type,
-            n_paragraphs=n_paragraphs,
-            n_list_items=n_list_items,
-            **font_kwargs,
+    if card_config.font_size is None:
+        msg = (
+            f"No font size configured for {card_type.value} card. "
+            "Set --font-size, add a [defaults] section, or add a per-card config."
         )
+        raise ValueError(msg)
+
+    font_pt = card_config.font_size
+    baseline_pt = baselineskip_for(font_pt)
 
     forced_split_strings = card_config.split_after if card_config else None
     chunks = _split_entries(entries, forced_split_strings=forced_split_strings)
@@ -465,7 +445,7 @@ def _build_slots_generic(
 def _slots_for_spell(
     sp: Spell,
     size: CardSize,
-    card_config: CardConfig | None = None,
+    card_config: CardConfig,
 ) -> list[CardSlot]:
     m_val = sp.components.m
     m_text = m_val if isinstance(m_val, str) and m_val not in ("", "false") else ""
@@ -497,10 +477,8 @@ def _slots_for_spell(
     return _build_slots_generic(
         entries=sp.entries,
         name=sp.name,
-        size=size,
         card_type=card_type,
         card_config=card_config,
-        font_kwargs={"has_material": has_material, "material_text": m_text},
         build_slot=_make,
     )
 
@@ -508,13 +486,11 @@ def _slots_for_spell(
 def _slots_for_feat(
     feat: Feat,
     size: CardSize,
-    card_config: CardConfig | None = None,
+    card_config: CardConfig,
 ) -> list[CardSlot]:
     source_name = SOURCE_NAMES.get(feat.source, feat.source)
     prereq = format_prerequisite(feat.prerequisite) if feat.prerequisite else ""
     ability = format_ability(feat.ability) if feat.ability else ""
-    has_prereq = bool(prereq)
-    has_ability = bool(ability)
 
     flat_strs = flatten_feat_entries(feat.entries)
     entries: list[Entry] = [TextEntry(text=s) for s in flat_strs if s.strip()]
@@ -538,10 +514,8 @@ def _slots_for_feat(
     return _build_slots_generic(
         entries=entries,
         name=feat.name,
-        size=size,
         card_type=CardType.FEAT,
         card_config=card_config,
-        font_kwargs={"has_prereq": has_prereq, "has_ability": has_ability},
         build_slot=_make,
     )
 
@@ -549,7 +523,7 @@ def _slots_for_feat(
 def _slots_for_feature(
     feature: ClassFeature,
     size: CardSize,
-    card_config: CardConfig | None = None,
+    card_config: CardConfig,
 ) -> list[CardSlot]:
     source_name = SOURCE_NAMES.get(feature.source, feature.source)
     subclass = f" ({feature.subclassName})" if feature.subclassName else ""
@@ -576,10 +550,8 @@ def _slots_for_feature(
     return _build_slots_generic(
         entries=entries,
         name=feature.name,
-        size=size,
         card_type=CardType.FEATURE,
         card_config=card_config,
-        font_kwargs={},
         build_slot=_make,
     )
 
@@ -587,7 +559,7 @@ def _slots_for_feature(
 def _slots_for_racial_feature(
     feature: RacialFeature,
     size: CardSize,
-    card_config: CardConfig | None = None,
+    card_config: CardConfig,
 ) -> list[CardSlot]:
     source_name = SOURCE_NAMES.get(feature.source, feature.source)
     race_line = feature.raceName or ""
@@ -613,10 +585,8 @@ def _slots_for_racial_feature(
     return _build_slots_generic(
         entries=entries,
         name=feature.name,
-        size=size,
         card_type=CardType.RACIAL_FEATURE,
         card_config=card_config,
-        font_kwargs={},
         build_slot=_make,
     )
 
