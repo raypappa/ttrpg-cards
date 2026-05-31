@@ -6315,7 +6315,6 @@ font_size = 7
 
 [cards.spells.mtg.AI."Fast Friends"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.AI."Gift of Gab"]
 font_size = 7.5
@@ -6328,32 +6327,29 @@ font_size = 8.5
 
 [cards.spells.mtg.AI."Jim's Magic Missile"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.AI."Motivational Speech"]
 font_size = 8
 
 [cards.spells.mtg.AitFR-AVT."Linked Glyphs"]
 font_size = 7
-split_after = []
+split_after = [" or reading the glyph. Once a glyph is triggered, this spell"]
 
 [cards.spells.mtg.BMT.Antagonize]
 font_size = 7
 
 [cards.spells.mtg.BMT."Spirit of Death"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.BMT."Spray of Cards"]
 font_size = 8.5
 
 [cards.spells.mtg.EGW."Dark Star"]
 font_size = 7
-split_after = []
+split_after = [" on a failed save, or half as much damage on a successful"]
 
 [cards.spells.mtg.EGW."Fortune's Favor"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.EGW."Gift of Alacrity"]
 font_size = 8.5
@@ -6366,7 +6362,7 @@ font_size = 8
 
 [cards.spells.mtg.EGW."Immovable Object"]
 font_size = 7
-split_after = []
+split_after = [" spell for 1 minute.If the object is fixed in the air, it"]
 
 [cards.spells.mtg.EGW."Magnify Gravity"]
 font_size = 7.5
@@ -6376,7 +6372,7 @@ font_size = 7.5
 
 [cards.spells.mtg.EGW."Ravenous Void"]
 font_size = 7
-split_after = []
+split_after = [" force damage and is restrained until it is no longer in the"]
 
 [cards.spells.mtg.EGW."Reality Break"]
 font_size = 8.5
@@ -6416,30 +6412,26 @@ font_size = 8.5
 
 [cards.spells.mtg.FTD."Summon Draconic Spirit"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.GGR."Encode Thoughts"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.IDRotF."Create Magen"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.IDRotF."Frost Fingers"]
 font_size = 8.5
 
 [cards.spells.mtg.LLK."Flock of Familiars"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.LLK."Galder's Speedy Courier"]
 font_size = 7
-split_after = []
+split_after = [" creature orders it to return the items to you. When the"]
 
 [cards.spells.mtg.LLK."Galder's Tower"]
 font_size = 7
-split_after = []
+split_after = [" containers, and cooking utensilsA lounge with couches,"]
 
 [cards.spells.mtg.PHB."Acid Splash"]
 font_size = 8.5
@@ -6458,19 +6450,17 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Animal Messenger"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Animal Shapes"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Animate Dead"]
 font_size = 7
-split_after = []
+split_after = [" follow it until its task is complete.The creature is under"]
 
 [cards.spells.mtg.PHB."Animate Objects"]
 font_size = 7
-split_after = []
+split_after = [" such as a chain bolted to a wall, its speed is 0. It has"]
 
 [cards.spells.mtg.PHB."Antilife Shell"]
 font_size = 8.5
@@ -6486,7 +6476,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Arcane Gate"]
 font_size = 7
-split_after = []
+split_after = [" rings as a bonus action so that the active side faces in a"]
 
 [cards.spells.mtg.PHB."Arcane Lock"]
 font_size = 8
@@ -6499,11 +6489,11 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Astral Projection"]
 font_size = 7
-split_after = []
+split_after = [" used against an astral or physical body ends the spell"]
 
 [cards.spells.mtg.PHB.Augury]
 font_size = 7
-split_after = []
+split_after = [" first that you get a random reading. The DM makes this roll"]
 
 [cards.spells.mtg.PHB."Aura of Life"]
 font_size = 8.5
@@ -6516,7 +6506,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Awaken]
 font_size = 7
-split_after = []
+split_after = [" friendly to you, based on how you treated it while it"]
 
 [cards.spells.mtg.PHB.Bane]
 font_size = 8.5
@@ -6526,7 +6516,6 @@ font_size = 8
 
 [cards.spells.mtg.PHB.Banishment]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Barkskin]
 font_size = 8.5
@@ -6539,11 +6528,10 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Bestow Curse"]
 font_size = 7
-split_after = []
+split_after = [" made with that ability score.While cursed, the target"]
 
 [cards.spells.mtg.PHB."Bigby's Hand"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Blade Barrier"]
 font_size = 8.5
@@ -6565,7 +6553,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Blink]
 font_size = 7
-split_after = []
+split_after = [""]
 
 [cards.spells.mtg.PHB.Blur]
 font_size = 8.5
@@ -6578,11 +6566,9 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Call Lightning"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Calm Emotions"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Chain Lightning"]
 font_size = 7.5
@@ -6604,33 +6590,29 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Clairvoyance]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Clone]
 font_size = 7
-split_after = []
+split_after = [" willing to return. The clone is physically identical to the"]
 
 [cards.spells.mtg.PHB."Cloud of Daggers"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB.Cloudkill]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Color Spray"]
 font_size = 8.5
-split_after = []
 
 [cards.spells.mtg.PHB.Command]
 font_size = 7
 
 [cards.spells.mtg.PHB.Commune]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Commune with Nature"]
 font_size = 7
-split_after = []
+split_after = [" sources of safe drinking water, and the location of any"]
 
 [cards.spells.mtg.PHB."Compelled Duel"]
 font_size = 7.5
@@ -6649,7 +6631,6 @@ font_size = 7
 
 [cards.spells.mtg.PHB."Conjure Animals"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Conjure Barrage"]
 font_size = 8.5
@@ -6659,33 +6640,28 @@ font_size = 7.5
 
 [cards.spells.mtg.PHB."Conjure Elemental"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Conjure Fey"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Conjure Minor Elementals"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Conjure Volley"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Conjure Woodland Beings"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Contact Other Plane"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Contagion]
 font_size = 8
 
 [cards.spells.mtg.PHB.Contingency]
 font_size = 7
-split_after = []
+split_after = [" can use only one contingency spell at a time. If you cast"]
 
 [cards.spells.mtg.PHB."Continual Flame"]
 font_size = 8.5
@@ -6695,11 +6671,9 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Control Weather"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Cordon of Arrows"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Counterspell]
 font_size = 8.5
@@ -6709,14 +6683,13 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Create Undead"]
 font_size = 7
-split_after = []
+split_after = [" creatures.)As a bonus action on each of your turns, you"]
 
 [cards.spells.mtg.PHB."Create or Destroy Water"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB.Creation]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Crown of Madness"]
 font_size = 7.5
@@ -6732,7 +6705,6 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Darkness]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Darkvision]
 font_size = 8.5
@@ -6745,11 +6717,9 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Delayed Blast Fireball"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Demiplane]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Destructive Wave"]
 font_size = 8.5
@@ -6765,19 +6735,17 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Detect Thoughts"]
 font_size = 7
-split_after = []
+split_after = [" the duration as described above, even if you can't see it,"]
 
 [cards.spells.mtg.PHB."Dimension Door"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Disguise Self"]
 font_size = 7
-split_after = []
+split_after = [" and must succeed on an Intelligence (Investigation)"]
 
 [cards.spells.mtg.PHB.Disintegrate]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Dispel Evil and Good"]
 font_size = 8.5
@@ -6790,41 +6758,35 @@ font_size = 8
 
 [cards.spells.mtg.PHB.Divination]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Divine Favor"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Divine Word"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Dominate Beast"]
 font_size = 7
-split_after = []
+split_after = [" requires you to use your own reaction as well.Each time the"]
 
 [cards.spells.mtg.PHB."Dominate Monster"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Dominate Person"]
 font_size = 7
-split_after = []
+split_after = [" requires you to use your own reaction as well.Each time the"]
 
 [cards.spells.mtg.PHB."Drawmij's Instant Summons"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Dream]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Druidcraft]
 font_size = 7.5
 
 [cards.spells.mtg.PHB.Earthquake]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Eldritch Blast"]
 font_size = 8.5
@@ -6849,11 +6811,10 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Etherealness]
 font_size = 7
-split_after = []
+split_after = [" you can occupy and take force damage equal to twice the"]
 
 [cards.spells.mtg.PHB."Evard's Black Tentacles"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Expeditious Retreat"]
 font_size = 8.5
@@ -6863,7 +6824,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Fabricate]
 font_size = 7
-split_after = []
+split_after = [" glass, or armor, unless you have proficiency with the type"]
 
 [cards.spells.mtg.PHB."Faerie Fire"]
 font_size = 8.5
@@ -6879,25 +6840,23 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Feeblemind]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Feign Death"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Find Familiar"]
 font_size = 7
-split_after = []
+split_after = [" Your familiar transforms into the chosen creature.Finally,"]
 
 [cards.spells.mtg.PHB."Find Steed"]
 font_size = 7
-split_after = []
+split_after = [" steed drops to 0 hit points, it disappears, leaving behind"]
 
 [cards.spells.mtg.PHB."Find Traps"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Find the Path"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Finger of Death"]
 font_size = 8.5
@@ -6922,11 +6881,10 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Flaming Sphere"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Flesh to Stone"]
 font_size = 7
-split_after = []
+split_after = [" for the entire possible duration, the creature is turned"]
 
 [cards.spells.mtg.PHB.Fly]
 font_size = 8.5
@@ -6936,11 +6894,11 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Forbiddance]
 font_size = 7
-split_after = []
+split_after = [" you cast this spell, you can designate a password. A"]
 
 [cards.spells.mtg.PHB.Forcecage]
 font_size = 7
-split_after = []
+split_after = [" teleportation or interplanar travel to leave the cage, it"]
 
 [cards.spells.mtg.PHB.Foresight]
 font_size = 8.5
@@ -6953,22 +6911,20 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Gaseous Form"]
 font_size = 7
-split_after = []
+split_after = [" it was carrying or holding can't be dropped, used, or"]
 
 [cards.spells.mtg.PHB.Gate]
 font_size = 7
-split_after = []
+split_after = [" a plane other than the one you are on, the portal opens in"]
 
 [cards.spells.mtg.PHB.Geas]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Gentle Repose"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Giant Insect"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Glibness]
 font_size = 8.5
@@ -6978,7 +6934,7 @@ font_size = 7.5
 
 [cards.spells.mtg.PHB."Glyph of Warding"]
 font_size = 7
-split_after = []
+split_after = [" inscribed. For glyphs inscribed within an object, the most"]
 
 [cards.spells.mtg.PHB.Goodberry]
 font_size = 8.5
@@ -7000,7 +6956,6 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Guards and Wards"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Guidance]
 font_size = 8.5
@@ -7010,18 +6965,16 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Gust of Wind"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Hail of Thorns"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB.Hallow]
 font_size = 7
-split_after = []
+split_after = [" area; you can designate whether the effect applies to all"]
 
 [cards.spells.mtg.PHB."Hallucinatory Terrain"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Harm]
 font_size = 8.5
@@ -7049,6 +7002,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Hex]
 font_size = 7
+split_after = [" creature.A remove curse cast on the target ends this spell"]
 
 [cards.spells.mtg.PHB."Hold Monster"]
 font_size = 8.5
@@ -7061,7 +7015,6 @@ font_size = 8
 
 [cards.spells.mtg.PHB."Hunger of Hadar"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Hunter's Mark"]
 font_size = 8
@@ -7077,11 +7030,10 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Illusory Script"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Imprisonment]
 font_size = 7
-split_after = []
+split_after = [" special component for this version of the spell is a"]
 
 [cards.spells.mtg.PHB."Incendiary Cloud"]
 font_size = 8
@@ -7103,22 +7055,20 @@ font_size = 8
 
 [cards.spells.mtg.PHB."Legend Lore"]
 font_size = 7
-split_after = []
+split_after = [""]
 
 [cards.spells.mtg.PHB."Leomund's Secret Chest"]
 font_size = 7
-split_after = []
+split_after = [" again, if the smaller replica chest is destroyed, or if"]
 
 [cards.spells.mtg.PHB."Leomund's Tiny Hut"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Lesser Restoration"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB.Levitate]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB.Light]
 font_size = 8.5
@@ -7134,7 +7084,6 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Locate Creature"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Locate Object"]
 font_size = 8
@@ -7150,25 +7099,25 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Magic Circle"]
 font_size = 7
-split_after = []
+split_after = [" first succeed on a Charisma saving throw.The creature has"]
 
 [cards.spells.mtg.PHB."Magic Jar"]
 font_size = 7
-split_after = []
+split_after = [" Otherwise, you die.If the container is destroyed or the"]
 
 [cards.spells.mtg.PHB."Magic Missile"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Magic Mouth"]
 font_size = 7
-split_after = []
+split_after = [" after it delivers its message, or it can remain and repeat"]
 
 [cards.spells.mtg.PHB."Magic Weapon"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Major Image"]
 font_size = 7
-split_after = []
+split_after = [" check against your spell save DC. If a creature"]
 
 [cards.spells.mtg.PHB."Mass Cure Wounds"]
 font_size = 8.5
@@ -7181,14 +7130,13 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Mass Suggestion"]
 font_size = 7
-split_after = []
+split_after = [" met before the spell ends, the activity isn't performed.If"]
 
 [cards.spells.mtg.PHB.Maze]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Meld into Stone"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.PHB."Melf's Acid Arrow"]
 font_size = 8.5
@@ -7207,48 +7155,49 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Minor Illusion"]
 font_size = 7
-split_after = []
+split_after = [" than a 5-foot cube. The image can't create sound, light,"]
 
 [cards.spells.mtg.PHB."Mirage Arcane"]
 font_size = 7
-split_after = []
+split_after = [" tactile, and olfactory elements, so it can turn clear"]
 
 [cards.spells.mtg.PHB."Mirror Image"]
 font_size = 7
-split_after = []
+split_after = [" you must roll an 11 or higher.A duplicate's AC equals 10 +"]
 
 [cards.spells.mtg.PHB.Mislead]
 font_size = 8
+split_after = [" senses, you are blinded and deafened in regard to your own"]
 
 [cards.spells.mtg.PHB."Misty Step"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Modify Memory"]
 font_size = 7
-split_after = []
+split_after = [" the target to describe how its memories are affected, and"]
 
 [cards.spells.mtg.PHB.Moonbeam]
 font_size = 7
-split_after = []
+split_after = [" If it fails, it also instantly reverts to its original"]
 
 [cards.spells.mtg.PHB."Mordenkainen's Faithful Hound"]
 font_size = 7
-split_after = []
+split_after = [" the hound attempts to bite one creature within 5 feet of it"]
 
 [cards.spells.mtg.PHB."Mordenkainen's Magnificent Mansion"]
 font_size = 7
-split_after = []
+split_after = [" dissipate into smoke if removed from the mansion. When"]
 
 [cards.spells.mtg.PHB."Mordenkainen's Private Sanctum"]
 font_size = 7
-split_after = []
+split_after = [" the spell provides, choosing any or all of the following"]
 
 [cards.spells.mtg.PHB."Mordenkainen's Sword"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Move Earth"]
 font_size = 7
-split_after = []
+split_after = [" deep, and so on. It takes 10 minutes for these changes to"]
 
 [cards.spells.mtg.PHB.Nondetection]
 font_size = 8.5
@@ -7258,11 +7207,11 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Otiluke's Freezing Sphere"]
 font_size = 7
-split_after = []
+split_after = [" globe down without shattering it. After 1 minute, if the"]
 
 [cards.spells.mtg.PHB."Otiluke's Resilient Sphere"]
 font_size = 7
-split_after = []
+split_after = [" from outside, nor can a creature inside the sphere damage"]
 
 [cards.spells.mtg.PHB."Otto's Irresistible Dance"]
 font_size = 8.5
@@ -7275,35 +7224,37 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Phantasmal Force"]
 font_size = 7
-split_after = []
+split_after = [" phantasm can deal 1d6 psychic damage to the target if it is"]
 
 [cards.spells.mtg.PHB."Phantasmal Killer"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Phantom Steed"]
 font_size = 8
+split_after = [" giving the rider 1 minute to dismount. The spell ends"]
 
 [cards.spells.mtg.PHB."Planar Ally"]
 font_size = 7
-split_after = []
+split_after = [" to perform a service in exchange for payment, but it isn't"]
 
 [cards.spells.mtg.PHB."Planar Binding"]
 font_size = 7
-split_after = []
+split_after = [" your words to achieve its own objectives. If the creature"]
 
 [cards.spells.mtg.PHB."Plane Shift"]
 font_size = 7
-split_after = []
+split_after = [" Sea of Fire, at the DM's discretion.Alternatively, if you"]
 
 [cards.spells.mtg.PHB."Plant Growth"]
 font_size = 8
+split_after = [" enriched for 1 year. The plants yield twice the normal"]
 
 [cards.spells.mtg.PHB."Poison Spray"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB.Polymorph]
 font_size = 7
-split_after = []
+split_after = [" chosen beast. It retains its alignment and personality.The"]
 
 [cards.spells.mtg.PHB."Power Word Heal"]
 font_size = 8.5
@@ -7319,25 +7270,25 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Prestidigitation]
 font_size = 7
-split_after = []
+split_after = [" trinket or an illusory image that can fit in your"]
 
 [cards.spells.mtg.PHB."Prismatic Spray"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Prismatic Wall"]
 font_size = 7
-split_after = []
+split_after = [" cast the spell can pass through and remain near the wall"]
 
 [cards.spells.mtg.PHB."Produce Flame"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Programmed Illusion"]
 font_size = 7
-split_after = []
+split_after = [" After this time, the illusion can be activated again.The"]
 
 [cards.spells.mtg.PHB."Project Image"]
 font_size = 7
-split_after = []
+split_after = [" can see through its eyes and hear through its ears as if"]
 
 [cards.spells.mtg.PHB."Protection from Energy"]
 font_size = 8.5
@@ -7353,7 +7304,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Raise Dead"]
 font_size = 7
-split_after = []
+split_after = [" to life. The spell can't return an undead creature to"]
 
 [cards.spells.mtg.PHB."Rary's Telepathic Bond"]
 font_size = 8.5
@@ -7372,7 +7323,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Reincarnate]
 font_size = 7
-split_after = []
+split_after = [" to life, or the DM chooses a form.The reincarnated creature"]
 
 [cards.spells.mtg.PHB."Remove Curse"]
 font_size = 8.5
@@ -7382,18 +7333,18 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Resurrection]
 font_size = 7
-split_after = []
+split_after = [" wounds and restores any missing body parts.Coming back"]
 
 [cards.spells.mtg.PHB."Reverse Gravity"]
 font_size = 7
-split_after = []
+split_after = [" anything, it remains there, oscillating slightly, for the"]
 
 [cards.spells.mtg.PHB.Revivify]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Rope Trick"]
 font_size = 7
-split_after = []
+split_after = [" space, but those inside can see out of it as if"]
 
 [cards.spells.mtg.PHB."Sacred Flame"]
 font_size = 8.5
@@ -7406,31 +7357,33 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Scrying]
 font_size = 7
-split_after = []
+split_after = [" sensor within 10 feet of the target. You can see and"]
 
 [cards.spells.mtg.PHB."Searing Smite"]
 font_size = 7
+split_after = [" save, the spell ends. If the target or a creature within 5"]
 
 [cards.spells.mtg.PHB."See Invisibility"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB.Seeming]
 font_size = 7
-split_after = []
+split_after = [" of the illusion is up to you. The spell lasts for the"]
 
 [cards.spells.mtg.PHB.Sending]
 font_size = 8.5
 
 [cards.spells.mtg.PHB.Sequester]
 font_size = 7
-split_after = []
+split_after = [" can be anything you choose, but it must occur or be"]
 
 [cards.spells.mtg.PHB.Shapechange]
 font_size = 7
-split_after = []
+split_after = [" Wisdom, and Charisma scores. You also retain all of your"]
 
 [cards.spells.mtg.PHB.Shatter]
 font_size = 8
+split_after = [" nonmagical object that isn't being worn or carried also"]
 
 [cards.spells.mtg.PHB.Shield]
 font_size = 8.5
@@ -7449,22 +7402,23 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Silent Image"]
 font_size = 7
-split_after = []
+split_after = [" to be walking.Physical interaction with the image reveals"]
 
 [cards.spells.mtg.PHB.Simulacrum]
 font_size = 7
-split_after = []
+split_after = [" without any equipment. Otherwise, the illusion uses all the"]
 
 [cards.spells.mtg.PHB.Sleep]
 font_size = 7
-split_after = []
+split_after = [" on to the creature with the next lowest hit points. A"]
 
 [cards.spells.mtg.PHB."Sleet Storm"]
 font_size = 8
+split_after = [" saving throw against your spell save DC or lose"]
 
 [cards.spells.mtg.PHB.Slow]
 font_size = 7
-split_after = []
+split_after = [" On an 11 or higher, the spell doesn't take effect until the"]
 
 [cards.spells.mtg.PHB."Spare the Dying"]
 font_size = 8.5
@@ -7474,11 +7428,11 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Speak with Dead"]
 font_size = 7
-split_after = []
+split_after = [" you as an enemy. This spell doesn't return the creature's"]
 
 [cards.spells.mtg.PHB."Speak with Plants"]
 font_size = 7
-split_after = []
+split_after = [" for example.Plants might be able to perform other tasks on"]
 
 [cards.spells.mtg.PHB."Spider Climb"]
 font_size = 8.5
@@ -7488,17 +7442,18 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Spirit Guardians"]
 font_size = 7
+split_after = [" when the creature enters the area for the first time on a"]
 
 [cards.spells.mtg.PHB."Spiritual Weapon"]
 font_size = 7
-split_after = []
+split_after = [" and Thor for his hammer) make this spell's effect resemble"]
 
 [cards.spells.mtg.PHB."Staggering Smite"]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Stinking Cloud"]
 font_size = 7
-split_after = []
+split_after = [" hour) disperses the cloud after 4 rounds. A strong wind (at"]
 
 [cards.spells.mtg.PHB."Stone Shape"]
 font_size = 8.5
@@ -7511,20 +7466,22 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Suggestion]
 font_size = 7
-split_after = []
+split_after = [" saving throw. On a failed save, it pursues the course of"]
 
 [cards.spells.mtg.PHB.Sunbeam]
 font_size = 8
 
 [cards.spells.mtg.PHB.Sunburst]
 font_size = 8
+split_after = [" dispels any darkness in its area that was created by a"]
 
 [cards.spells.mtg.PHB."Swift Quiver"]
 font_size = 8
+split_after = [" disintegrate when the spell ends. If the quiver leaves your"]
 
 [cards.spells.mtg.PHB.Symbol]
 font_size = 7
-split_after = []
+split_after = [" that don't trigger the glyph, such as those who say a"]
 
 [cards.spells.mtg.PHB."Tasha's Hideous Laughter"]
 font_size = 8.5
@@ -7534,22 +7491,23 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Telepathy]
 font_size = 8
+split_after = [" and take in the scope of any sensory messages you send to"]
 
 [cards.spells.mtg.PHB.Teleport]
 font_size = 7
-split_after = []
+split_after = [" carefully studied, or a place you can see when you cast"]
 
 [cards.spells.mtg.PHB."Teleportation Circle"]
 font_size = 7
-split_after = []
+split_after = [" space is occupied.Many major temples, guilds, and other"]
 
 [cards.spells.mtg.PHB."Tenser's Floating Disk"]
 font_size = 7
-split_after = []
+split_after = [" slopes and the like, but it can't cross an elevation change"]
 
 [cards.spells.mtg.PHB.Thaumaturgy]
 font_size = 7
-split_after = []
+split_after = [" appearance of your eyes for 1 minute.If you cast this spell"]
 
 [cards.spells.mtg.PHB."Thorn Whip"]
 font_size = 8.5
@@ -7559,6 +7517,7 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Thunderwave]
 font_size = 8
+split_after = [" you by the spell's effect, and the spell emits a thunderous"]
 
 [cards.spells.mtg.PHB."Time Stop"]
 font_size = 8.5
@@ -7571,14 +7530,15 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Tree Stride"]
 font_size = 8
+split_after = [" you entered.You can use this transportation ability once"]
 
 [cards.spells.mtg.PHB."True Polymorph"]
 font_size = 7
-split_after = []
+split_after = [" remain friendly to you, depending on how you have treated"]
 
 [cards.spells.mtg.PHB."True Resurrection"]
 font_size = 7
-split_after = []
+split_after = [" if the original no longer exists, in which case you must"]
 
 [cards.spells.mtg.PHB."True Seeing"]
 font_size = 8.5
@@ -7588,11 +7548,11 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Tsunami]
 font_size = 7
-split_after = []
+split_after = [" succeed on a Strength saving throw or take 5d10 bludgeoning"]
 
 [cards.spells.mtg.PHB."Unseen Servant"]
 font_size = 7
-split_after = []
+split_after = [" mending, folding clothes, lighting fires, serving food, and"]
 
 [cards.spells.mtg.PHB."Vampiric Touch"]
 font_size = 8.5
@@ -7602,26 +7562,27 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB."Wall of Fire"]
 font_size = 7
-split_after = []
+split_after = [" feet of that side or inside the wall. A creature takes the"]
 
 [cards.spells.mtg.PHB."Wall of Force"]
 font_size = 7
-split_after = []
+split_after = [" If the wall cuts through a creature's space when it"]
 
 [cards.spells.mtg.PHB."Wall of Ice"]
 font_size = 7
-split_after = []
+split_after = [" air in the space the wall occupied. A creature moving"]
 
 [cards.spells.mtg.PHB."Wall of Stone"]
 font_size = 7
-split_after = []
+split_after = [" the wall becomes permanent and can't be dispelled."]
 
 [cards.spells.mtg.PHB."Wall of Thorns"]
 font_size = 7
-split_after = []
+split_after = [" save.A creature can move through the wall, albeit slowly"]
 
 [cards.spells.mtg.PHB."Warding Bond"]
 font_size = 8
+split_after = [" again on either of the connected creatures. You can also"]
 
 [cards.spells.mtg.PHB."Water Breathing"]
 font_size = 8.5
@@ -7631,25 +7592,26 @@ font_size = 8.5
 
 [cards.spells.mtg.PHB.Web]
 font_size = 7
-split_after = []
+split_after = [" creature is restrained as long as it remains in the webs or"]
 
 [cards.spells.mtg.PHB.Weird]
 font_size = 8.5
 
 [cards.spells.mtg.PHB."Wind Walk"]
 font_size = 7
-split_after = []
+split_after = [" in cloud form and flying when the effect ends, the creature"]
 
 [cards.spells.mtg.PHB."Wind Wall"]
 font_size = 7
-split_after = []
+split_after = [" can't pass through the wall. Loose, lightweight materials"]
 
 [cards.spells.mtg.PHB.Wish]
 font_size = 7
-split_after = []
+split_after = [" above examples. State your wish to the DM as precisely as"]
 
 [cards.spells.mtg.PHB."Witch Bolt"]
 font_size = 7
+split_after = [" automatically. The spell ends if you use your action to do"]
 
 [cards.spells.mtg.PHB."Word of Recall"]
 font_size = 8.5
@@ -7674,27 +7636,30 @@ font_size = 8.5
 
 [cards.spells.mtg.SCC."Wither and Bloom"]
 font_size = 7
+split_after = [" addition, one creature of your choice in that area can"]
 
 [cards.spells.mtg.SatO."Gate Seal"]
 font_size = 8.5
 
 [cards.spells.mtg.SatO."Warp Sense"]
 font_size = 8
+split_after = [" of common metal, a thin sheet of lead, or 3 feet of wood or"]
 
 [cards.spells.mtg.TCE."Blade of Disaster"]
 font_size = 7
-split_after = []
+split_after = [" space you can see and then make up to two melee spell"]
 
 [cards.spells.mtg.TCE."Booming Blade"]
 font_size = 7.5
+split_after = [" for moving increases to 2d8. Both damage rolls increase by"]
 
 [cards.spells.mtg.TCE."Dream of the Blue Veil"]
 font_size = 7
-split_after = []
+split_after = [" on the world you wish to reach, and you must be aware of"]
 
 [cards.spells.mtg.TCE."Green-Flame Blade"]
 font_size = 7
-split_after = []
+split_after = [" fire damage to the second creature increases to 1d8 + your"]
 
 [cards.spells.mtg.TCE."Intellect Fortress"]
 font_size = 8.5
@@ -7707,42 +7672,38 @@ font_size = 8.5
 
 [cards.spells.mtg.TCE."Spirit Shroud"]
 font_size = 7
+split_after = [" next turn.In addition, any creature of your choice that you"]
 
 [cards.spells.mtg.TCE."Summon Aberration"]
 font_size = 7
-split_after = []
+split_after = [""]
 
 [cards.spells.mtg.TCE."Summon Beast"]
 font_size = 7
-split_after = []
+split_after = [""]
 
 [cards.spells.mtg.TCE."Summon Celestial"]
 font_size = 7
-split_after = []
+split_after = [" by you). If you don't issue any, it takes the Dodge"]
 
 [cards.spells.mtg.TCE."Summon Construct"]
 font_size = 7
-split_after = []
+split_after = [""]
 
 [cards.spells.mtg.TCE."Summon Elemental"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.TCE."Summon Fey"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.TCE."Summon Fiend"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.TCE."Summon Shadowspawn"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.TCE."Summon Undead"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.TCE."Sword Burst"]
 font_size = 8.5
@@ -7752,10 +7713,11 @@ font_size = 8.5
 
 [cards.spells.mtg.TCE."Tasha's Mind Whip"]
 font_size = 8
+split_after = [" a successful save, the target takes half as much damage and"]
 
 [cards.spells.mtg.TCE."Tasha's Otherworldly Guise"]
 font_size = 7
-split_after = []
+split_after = [" AC.All your weapon attacks are magical, and when you make a"]
 
 [cards.spells.mtg.XGE."Abi-Dalzim's Horrid Wilting"]
 font_size = 8.5
@@ -7771,13 +7733,15 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Bones of the Earth"]
 font_size = 7
-split_after = []
+split_after = [" hand.If a pillar is created under a creature, that creature"]
 
 [cards.spells.mtg.XGE.Catapult]
 font_size = 7.5
+split_after = [" the target and stops moving. When the object strikes"]
 
 [cards.spells.mtg.XGE.Catnap]
 font_size = 8
+split_after = [" can't be affected by this spell again until it finishes a"]
 
 [cards.spells.mtg.XGE."Cause Fear"]
 font_size = 8.5
@@ -7787,14 +7751,14 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Chaos Bolt"]
 font_size = 7
-split_after = []
+split_after = [" of your choice within 30 feet of it. Make a new attack roll"]
 
 [cards.spells.mtg.XGE."Charm Monster"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Control Flames"]
 font_size = 7
-split_after = []
+split_after = [" last for 1 hour.If you cast this spell multiple times, you"]
 
 [cards.spells.mtg.XGE."Control Winds"]
 font_size = 8.5
@@ -7804,14 +7768,15 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Create Homunculus"]
 font_size = 7
-split_after = []
+split_after = [" spend up to half your Hit Dice if the homunculus is on the"]
 
 [cards.spells.mtg.XGE."Crown of Stars"]
 font_size = 7.5
+split_after = [" four or more motes remaining, they shed bright light in"]
 
 [cards.spells.mtg.XGE."Danse Macabre"]
 font_size = 7
-split_after = []
+split_after = [" action the creatures will take and where they will move"]
 
 [cards.spells.mtg.XGE.Dawn]
 font_size = 8.5
@@ -7821,11 +7786,11 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Druid Grove"]
 font_size = 7
-split_after = []
+split_after = [" You can also specify a password that, when spoken aloud,"]
 
 [cards.spells.mtg.XGE."Dust Devil"]
 font_size = 7
-split_after = []
+split_after = [" loose dirt, or light gravel, it sucks up the material and"]
 
 [cards.spells.mtg.XGE."Earth Tremor"]
 font_size = 8.5
@@ -7835,12 +7800,15 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Elemental Bane"]
 font_size = 8
+split_after = [" Moreover, the target loses any resistance to that damage"]
 
 [cards.spells.mtg.XGE."Enemies Abound"]
 font_size = 7.5
+split_after = [" ability it's using. If an enemy provokes an opportunity"]
 
 [cards.spells.mtg.XGE.Enervation]
 font_size = 7
+split_after = [" to the target. The spell ends if you use your action to do"]
 
 [cards.spells.mtg.XGE."Erupting Earth"]
 font_size = 8.5
@@ -7850,7 +7818,7 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Find Greater Steed"]
 font_size = 7
-split_after = []
+split_after = [" control the mount in combat. While the mount is within"]
 
 [cards.spells.mtg.XGE."Flame Arrows"]
 font_size = 8.5
@@ -7860,46 +7828,51 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Guardian of Nature"]
 font_size = 7.5
+split_after = [" the ground, the ground within 15 feet of you is 3 for your"]
 
 [cards.spells.mtg.XGE.Gust]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Healing Spirit"]
 font_size = 7
-split_after = []
+split_after = [" number of times, the spirit disappears.As a bonus action on"]
 
 [cards.spells.mtg.XGE."Holy Weapon"]
 font_size = 7
-split_after = []
+split_after = [" and it is blinded for 1 minute. On a successful save, a"]
 
 [cards.spells.mtg.XGE."Ice Knife"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Illusory Dragon"]
 font_size = 7
-split_after = []
+split_after = [" to 60 feet. At any point during its movement, you can cause"]
 
 [cards.spells.mtg.XGE.Immolation]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Infernal Calling"]
 font_size = 7
-split_after = []
+split_after = [" You make the check with advantage if you say the devil's"]
 
 [cards.spells.mtg.XGE.Infestation]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Investiture of Flame"]
 font_size = 7.5
+split_after = [" fire damage on a failed save, or half as much damage on a"]
 
 [cards.spells.mtg.XGE."Investiture of Ice"]
 font_size = 7.5
+split_after = [" damage on a successful one. A creature that fails its save"]
 
 [cards.spells.mtg.XGE."Investiture of Stone"]
 font_size = 7
+split_after = [" you do so, you are ejected to the nearest unoccupied space,"]
 
 [cards.spells.mtg.XGE."Investiture of Wind"]
 font_size = 7.5
+split_after = [" fails the save, that creature is also pushed up to 10"]
 
 [cards.spells.mtg.XGE.Invulnerability]
 font_size = 8.5
@@ -7918,37 +7891,37 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Mass Polymorph"]
 font_size = 7
-split_after = []
+split_after = [" scores, are replaced by the statistics of the chosen beast,"]
 
 [cards.spells.mtg.XGE."Maximilian's Earthen Grasp"]
 font_size = 7
-split_after = []
+split_after = [" the restrained target can use its action to make a Strength"]
 
 [cards.spells.mtg.XGE."Melf's Minute Meteors"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.XGE."Mental Prison"]
 font_size = 7
-split_after = []
+split_after = [" the illusion takes, the target can't see or hear anything"]
 
 [cards.spells.mtg.XGE."Mighty Fortress"]
 font_size = 7
-split_after = []
+split_after = [" given to them by creatures you designate when you cast the"]
 
 [cards.spells.mtg.XGE."Mind Spike"]
 font_size = 8
+split_after = [" you, and if it's invisible, it gains no benefit from that"]
 
 [cards.spells.mtg.XGE."Mold Earth"]
 font_size = 7
-split_after = []
+split_after = [" to become normal terrain if it is already 3. This change"]
 
 [cards.spells.mtg.XGE."Negative Energy Flood"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Power Word Pain"]
 font_size = 7
-split_after = []
+split_after = [" or the casting fails and the spell is wasted.A target"]
 
 [cards.spells.mtg.XGE."Primal Savagery"]
 font_size = 8.5
@@ -7967,14 +7940,13 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Shadow Blade"]
 font_size = 7
-split_after = []
 
 [cards.spells.mtg.XGE."Shadow of Moil"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Shape Water"]
 font_size = 7
-split_after = []
+split_after = [" in it. The water unfreezes in 1 hour.If you cast this"]
 
 [cards.spells.mtg.XGE."Sickening Radiance"]
 font_size = 8.5
@@ -7987,43 +7959,45 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE.Snare]
 font_size = 7
-split_after = []
+split_after = [" above the ground or the floor. The creature is restrained"]
 
 [cards.spells.mtg.XGE."Snilloc's Snowball Swarm"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Soul Cage"]
 font_size = 8
+split_after = [" (such as one using see invisibility or truesight) sees a"]
 
 [cards.spells.mtg.XGE."Steel Wind Strike"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Storm Sphere"]
 font_size = 7
-split_after = []
+split_after = [" to cause a bolt of lightning to leap from the center of"]
 
 [cards.spells.mtg.XGE."Summon Greater Demon"]
 font_size = 7
-split_after = []
+split_after = [" nearest non-demons to the best of its ability. If you stop"]
 
 [cards.spells.mtg.XGE."Summon Lesser Demons"]
 font_size = 7
-split_after = []
+split_after = [" component in this manner consumes it when the spell"]
 
 [cards.spells.mtg.XGE."Synaptic Static"]
 font_size = 8
+split_after = [" make an Intelligence saving throw at the end of each of its"]
 
 [cards.spells.mtg.XGE."Temple of the Gods"]
 font_size = 7
-split_after = []
+split_after = [" can open or close the door.The temple's interior is an"]
 
 [cards.spells.mtg.XGE."Tenser's Transformation"]
 font_size = 7
-split_after = []
+split_after = [" can attack twice, instead of once, when you take the Attack"]
 
 [cards.spells.mtg.XGE."Thunder Step"]
 font_size = 7
-split_after = []
+split_after = [" be within 5 feet of you when you cast this spell, and there"]
 
 [cards.spells.mtg.XGE.Thunderclap]
 font_size = 8.5
@@ -8033,39 +8007,40 @@ font_size = 8.5
 
 [cards.spells.mtg.XGE."Tiny Servant"]
 font_size = 7
-split_after = []
+split_after = [" where it will move during its next turn, or you can issue a"]
 
 [cards.spells.mtg.XGE."Toll the Dead"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Transmute Rock"]
 font_size = 7
-split_after = []
+split_after = [" though it can use an action to end the restrained"]
 
 [cards.spells.mtg.XGE."Vitriolic Sphere"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Wall of Light"]
 font_size = 7
-split_after = []
+split_after = [" you hit or miss, reduce the length of the wall by 10"]
 
 [cards.spells.mtg.XGE."Wall of Sand"]
 font_size = 8.5
 
 [cards.spells.mtg.XGE."Wall of Water"]
 font_size = 7
-split_after = []
+split_after = [" solid (at least a 5-foot-square section is frozen). Each"]
 
 [cards.spells.mtg.XGE."Warding Wind"]
 font_size = 8
+split_after = [" have disadvantage if the attacks pass in or out of the"]
 
 [cards.spells.mtg.XGE."Watery Sphere"]
 font_size = 7
-split_after = []
+split_after = [" knocked prone in the space where it falls. The water then"]
 
 [cards.spells.mtg.XGE.Whirlwind]
 font_size = 7
-split_after = []
+split_after = [" first appears. A creature takes 10d6 bludgeoning damage on"]
 
 [cards.spells.mtg.XGE."Word of Radiance"]
 font_size = 8.5
