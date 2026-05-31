@@ -51,7 +51,7 @@ LAST_VISIBLE_WORDS_JS = """el => {
     var containerHeight = el.clientHeight;
     var containerScrollHeight = el.scrollHeight;
 
-    if (containerScrollHeight <= containerHeight + 2) return "";
+    if (containerScrollHeight <= containerHeight) return "";
 
     // Scroll element into viewport so getClientRects works reliably
     el.scrollIntoView({block: 'start'});
@@ -115,7 +115,7 @@ LAST_VISIBLE_WORDS_JS = """el => {
 
     if (lastVisibleGlobal < 0) return "";
 
-    // Extract text up to lastVisibleGlobal, snap to word boundary
+    // Extract text up to lastVisibleGlobal
     var fullText = el.textContent;
     var cutoff = lastVisibleGlobal;
 
@@ -130,11 +130,39 @@ LAST_VISIBLE_WORDS_JS = """el => {
     // Return tail of last visible text (up to ~80 chars, word-aligned)
     if (lastVisible.length > 80) {
         var tail = lastVisible.slice(-80);
+        // Snap to word boundary at start
         var firstSpace = tail.indexOf(' ');
         if (firstSpace > 0) {
-            return tail.substring(firstSpace);
+            tail = tail.substring(firstSpace + 1);
+        }
+        // Fix merged sentence boundaries
+        tail = tail.replace(/([.!?;:])([A-Z])/g, '$1 $2');
+        // Stop on punctuation: return everything after the FIRST punctuation mark
+        // (the end of the last complete visible sentence)
+        var firstPunct = -1;
+        for (var i = 0; i < tail.length; i++) {
+            var ch = tail[i];
+            if (ch === '.' || ch === '!' || ch === '?' || ch === ';' || ch === ':') {
+                firstPunct = i;
+                break;
+            }
+        }
+        if (firstPunct >= 0 && firstPunct < tail.length - 1) {
+            return tail.substring(firstPunct + 1).trim();
         }
         return tail;
+    }
+    // For short text, also stop on first punctuation
+    var firstPunct = -1;
+    for (var i = 0; i < lastVisible.length; i++) {
+        var ch = lastVisible[i];
+        if (ch === '.' || ch === '!' || ch === '?' || ch === ';' || ch === ':') {
+            firstPunct = i;
+            break;
+        }
+    }
+    if (firstPunct >= 0 && firstPunct < lastVisible.length - 1) {
+        return lastVisible.substring(firstPunct + 1).trim();
     }
     return lastVisible;
 }"""

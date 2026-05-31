@@ -6285,7 +6285,7 @@ font_size = 8.5
 [cards.spells.mtg.PHB."Animal Messenger"]
 font_size = 7
 split_after = [
-  " or 25 miles for other animals.When the messenger arrives, it delivers your",
+  " or 25 miles for other animals. When the messenger arrives, it delivers your",
 ]
 
 [cards.spells.mtg.PHB."Animal Shapes"]
@@ -6776,9 +6776,7 @@ split_after = [
 
 [cards.spells.mtg.PHB."Find Steed"]
 font_size = 7
-split_after = [
-  " only you also target your steed. When the steed drops to 0 hit points, it",
-]
+split_after = ["When the steed drops to 0 hit points, it"]
 
 [cards.spells.mtg.PHB."Find Traps"]
 font_size = 8.5
